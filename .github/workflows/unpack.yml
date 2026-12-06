@@ -1,0 +1,22 @@
+name: unpack
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          mkdir -p allskin-lp-preview
+          cat payload/part-* | base64 -d | tar xz -C allskin-lp-preview
+          rm -f allskin-lp-preview/.nojekyll
+          touch .nojekyll
+          git rm -rq payload
+          git config user.name "digitalbpoint"
+          git config user.email "dbreakpoint@gmail.com"
+          git add -A
+          git commit -m "Add allskin-lp-preview"
+          git push
