@@ -1,6 +1,11 @@
 /* ===== הגדרות: המקום היחיד לשנות ===== */
 window.LP_CONFIG = {
-  LEAD_ENDPOINT: "",      // TODO: webhook של HighLevel / Make. ריק = שום דבר לא נשלח (מצב בדיקה)
+  // כתובת ה-webhook (HighLevel inbound webhook / Make). שימי לב: הכתובת הזו גלויה לכל מי שפותח את קוד הדף, אז היא לא סוד.
+  // אל תכניסי לכאן טוקנים או מפתחות. ריק = שום דבר לא נשלח (מצב בדיקה).
+  LEAD_ENDPOINT: "https://services.leadconnectorhq.com/hooks/5BluEuEwTzLTOzyQWpF4/webhook-trigger/282001a4-0edb-4b9c-9e4e-9166a3c92fca",
+  // מזהה הפיקסל של מטא (Dataset). ריק = הפיקסל לא נטען ושום אירוע לא נשלח. בדף אין שום טוקן; CAPI רץ רק בצד שרת.
+  PIXEL_ID: "2598007364047381",
+  TAG: "landing-page",
   SHOW_PENDING: true,     // false = מסתיר כל מה שמסומן data-approval="pending" (לפרודקשן לפני אישור)
   WHATSAPP_NUMBER: "972547400315",
   WHATSAPP_TEXT: "היי, הגעתי מדף הנחיתה ואשמח לבדוק אם Biodermalift מתאים לי.",
@@ -90,16 +95,24 @@ window.LP_CONFIG = {
   D.querySelectorAll("[data-dialog]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var d = D.getElementById("dlg-" + a.dataset.dialog); if (d.showModal) d.showModal(); else d.setAttribute("open", ""); }); });
   D.querySelectorAll("dialog [data-close]").forEach(function (b) { b.addEventListener("click", function () { b.closest("dialog").close(); }); });
 
-  // tracking hook: Pixel (fbq) / GTM (dataLayer). event_id משותף ל-Pixel ול-CAPI לדה-דופליקציה.
+  // Meta Pixel: נטען רק אם הוגדר PIXEL_ID. אין ?notrack=1 = לא נטען (לבדיקות).
   function uuid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : "ev-" + Date.now() + "-" + Math.random().toString(16).slice(2); }
+  var pixelOn = !!C.PIXEL_ID && qs.get("notrack") !== "1" && !review;
+  if (pixelOn) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, D, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", C.PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+  // tracking hook: Pixel (fbq) / GTM (dataLayer). event_id משותף ל-Pixel ול-CAPI לדה-דופליקציה.
   function track(name, data, eventId) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({ event: name, event_id: eventId || null }, data || {}));
-    if (typeof window.fbq === "function") {
+    if (pixelOn && typeof window.fbq === "function") {
       var std = name === "Lead";
       window.fbq(std ? "track" : "trackCustom", name, data || {}, eventId ? { eventID: eventId } : undefined);
     }
   }
+  function cookie(k) { var m = D.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
   D.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("CTAClick", { cta: a.dataset.cta }); }); });
 
   // form
@@ -118,13 +131,23 @@ window.LP_CONFIG = {
     var payload = {
       full_name: n.value.trim(), phone: digits, email: m.value.trim(),
       q_location: f.q_location.value, q_availability: f.q_availability.value, q_fee: f.q_fee.value,
-      marketing_consent: f.marketing_consent.checked, event_id: eventId, source: C.SOURCE,
-      page_url: location.href, utm: Object.fromEntries(qs.entries()), submitted_at: new Date().toISOString()
+      marketing_consent: f.marketing_consent.checked, event_id: eventId, source: C.SOURCE, tag: C.TAG,
+      page_url: location.href, referrer: D.referrer || "", utm: Object.fromEntries(qs.entries()),
+      fbp: cookie("_fbp"), fbc: cookie("_fbc") || (qs.get("fbclid") ? "fb.1." + Date.now() + "." + qs.get("fbclid") : ""),
+      user_agent: navigator.userAgent, submitted_at: new Date().toISOString()
     };
-    track("Lead", { content_name: "Biodermalift LP" }, eventId);
-    var done = function () { fc.classList.add("done"); fc.scrollIntoView({ behavior: "smooth", block: "center" }); };
-    if (C.LEAD_ENDPOINT) {
-      fetch(C.LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(function () {}).finally(done);
-    } else { console.info("[LP] LEAD_ENDPOINT ריק – לא נשלח כלום. payload:", payload); window.__lastLead = payload; done(); }
+    var btn = f.querySelector("button[type=submit]"), errBox = D.getElementById("formErr");
+    errBox.hidden = true;
+    var done = function (real) {
+      if (real) track("Lead", { content_name: "Biodermalift LP" }, eventId);   // Lead נשלח לפיקסל רק אחרי שליחה אמיתית
+      fc.classList.add("done"); fc.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    if (!C.LEAD_ENDPOINT) { console.info("[LP] LEAD_ENDPOINT ריק – לא נשלח כלום. payload:", payload); window.__lastLead = payload; done(false); return; }
+    btn.disabled = true;
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    fetch(C.LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("http " + r.status); done(true); })
+      .catch(function () { errBox.hidden = false; btn.disabled = false; (window.dataLayer = window.dataLayer || []).push({ event: "LeadError" }); })
+      .finally(function () { clearTimeout(to); });
   });
 })();
