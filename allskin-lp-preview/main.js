@@ -4,7 +4,7 @@ window.LP_CONFIG = {
   // אל תכניסי לכאן טוקנים או מפתחות. ריק = שום דבר לא נשלח (מצב בדיקה).
   LEAD_ENDPOINT: "https://services.leadconnectorhq.com/hooks/5BluEuEwTzLTOzyQWpF4/webhook-trigger/282001a4-0edb-4b9c-9e4e-9166a3c92fca",
   // מזהה הפיקסל של מטא (Dataset). ריק = הפיקסל לא נטען ושום אירוע לא נשלח. בדף אין שום טוקן; CAPI רץ רק בצד שרת.
-  PIXEL_ID: "2598007364047381",
+  PIXEL_ID: "1053617004440939",
   TAG: "landing-page",
   SHOW_PENDING: true,     // false = מסתיר כל מה שמסומן data-approval="pending" (לפרודקשן לפני אישור)
   WHATSAPP_NUMBER: "972547400315",
