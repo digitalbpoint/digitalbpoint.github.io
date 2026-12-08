@@ -9,7 +9,9 @@ window.LP_CONFIG = {
   SHOW_PENDING: true,     // false = מסתיר כל מה שמסומן data-approval="pending" (לפרודקשן לפני אישור)
   WHATSAPP_NUMBER: "972547400315",
   WHATSAPP_TEXT: "היי, הגעתי מדף הנחיתה ואשמח לבדוק אם Biodermalift מתאים לי.",
-  SOURCE: "lp-biodermalift-inhouse-v1"
+  SOURCE: "lp-biodermalift-inhouse-v1",
+  // תשובות השאלון: false = לא נשלחות ב-payload (הוורקפלואו במור דן לא ממפה אותן עדיין). true = נשלחות כ-quiz + quiz_summary.
+  SEND_QUIZ: false
 };
 /* ===================================== */
 (function () {
@@ -115,11 +117,67 @@ window.LP_CONFIG = {
   function cookie(k) { var m = D.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
   D.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("CTAClick", { cta: a.dataset.cta }); }); });
 
-  // form
+  // questionnaire wizard + form
   var f = D.getElementById("leadForm"), fc = D.getElementById("fcard");
+  var steps = [].slice.call(f.querySelectorAll(".step")), cur = 0;
+  var prevBtn = D.getElementById("prevBtn"), nextBtn = D.getElementById("nextBtn"), navRow = D.getElementById("navRow");
+  var bar = D.getElementById("progBar"), cnt = D.getElementById("stepCount");
   function bad(el, on) { el.classList.toggle("bad", on); return on; }
+  function showIf() {
+    f.querySelectorAll("[data-show-if]").forEach(function (el) {
+      var kv = el.dataset.showIf.split("="), inp = f.querySelector('input[name="' + kv[0] + '"]:checked');
+      el.hidden = !(inp && inp.value === kv[1]);
+    });
+  }
+  function go(i, focus) {
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function (st, k) { st.classList.toggle("on", k === cur); st.setAttribute("aria-hidden", k === cur ? "false" : "true"); });
+    var last = cur === steps.length - 1;
+    navRow.classList.toggle("last", last); prevBtn.hidden = cur === 0; nextBtn.hidden = last;
+    bar.style.width = Math.round(((cur + 1) / steps.length) * 100) + "%";
+    var part = steps[cur].dataset.part;
+    cnt.textContent = part === "C" ? "שלב אחרון · פרטים ליצירת קשר" : (part === "A" ? "חלק א׳ · " : "חלק ב׳ · ") + "שאלה " + (cur + 1) + " מתוך " + (steps.length - 1);
+    showIf();
+    if (focus) { var t = steps[cur].querySelector("legend, .final-intro"); if (t) { t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); } fc.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+  }
+  function stepOk(st) {
+    var ok = true;
+    st.querySelectorAll("fieldset.qz").forEach(function (fs) { if (bad(fs, !fs.querySelector("input:checked"))) ok = false; });
+    return ok;
+  }
+  nextBtn.addEventListener("click", function () { if (stepOk(steps[cur])) { track("QuizStep", { step: cur + 1 }); go(cur + 1, true); } });
+  prevBtn.addEventListener("click", function () { go(cur - 1, true); });
+  f.addEventListener("change", function (e) {
+    showIf();
+    var fs = e.target.closest("fieldset.qz"); if (fs) bad(fs, false);
+    // "לא מרגישה רפיון" is exclusive
+    if (e.target.name === "b2") {
+      var none = f.querySelector('input[name="b2"][value="לא מרגישה רפיון"]');
+      if (e.target === none && none.checked) f.querySelectorAll('input[name="b2"]').forEach(function (x) { if (x !== none) x.checked = false; });
+      else if (e.target !== none && e.target.checked) none.checked = false;
+    }
+    // single-choice questions advance gently
+    if (e.target.type === "radio" && fs && steps[cur].contains(fs) && !steps[cur].querySelector("[data-show-if]") && cur < steps.length - 1) {
+      setTimeout(function () { if (stepOk(steps[cur])) { track("QuizStep", { step: cur + 1 }); go(cur + 1, true); } }, 260);
+    }
+  });
+  go(0, false);
+  function vals(name) { return [].map.call(f.querySelectorAll('input[name="' + name + '"]:checked'), function (x) { return x.value; }); }
+  function quizData() {
+    var q = {}, lines = [];
+    steps.forEach(function (st) {
+      st.querySelectorAll("fieldset.qz").forEach(function (fs) {
+        var inp = fs.querySelector("input"), name = inp.name, v = vals(name).join(", ");
+        if (name === "b3" && f.b3_text.value.trim()) v += " (" + f.b3_text.value.trim() + ")";
+        q[name] = v; lines.push(fs.querySelector("legend").childNodes[0].textContent.trim() + " " + v);
+      });
+    });
+    return { quiz: q, quiz_summary: lines.join(" | ") };
+  }
+
   f.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (cur !== steps.length - 1) { nextBtn.click(); return; }
     var n = f.full_name, p = f.phone, m = f.email, err = false;
     err = bad(n.closest(".field"), n.value.trim().length < 2) || err;
     var digits = p.value.replace(/\D/g, "");
@@ -136,13 +194,15 @@ window.LP_CONFIG = {
       fbp: cookie("_fbp"), fbc: cookie("_fbc") || (qs.get("fbclid") ? "fb.1." + Date.now() + "." + qs.get("fbclid") : ""),
       user_agent: navigator.userAgent, submitted_at: new Date().toISOString()
     };
+    var qd = quizData(); window.__lastQuiz = qd;
+    if (C.SEND_QUIZ) { payload.quiz = qd.quiz; payload.quiz_summary = qd.quiz_summary; }
     var btn = f.querySelector("button[type=submit]"), errBox = D.getElementById("formErr");
     errBox.hidden = true;
     var done = function (real) {
       if (real) track("Lead", { content_name: "Biodermalift LP" }, eventId);   // Lead נשלח לפיקסל רק אחרי שליחה אמיתית
       fc.classList.add("done"); fc.scrollIntoView({ behavior: "smooth", block: "center" });
     };
-    if (!C.LEAD_ENDPOINT) { console.info("[LP] LEAD_ENDPOINT ריק – לא נשלח כלום. payload:", payload); window.__lastLead = payload; done(false); return; }
+    if (!C.LEAD_ENDPOINT || qs.get("nosubmit") === "1") { console.info("[LP] לא נשלח (מצב בדיקה). payload:", payload); window.__lastLead = payload; done(false); return; }
     btn.disabled = true;
     var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
     fetch(C.LEAD_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
