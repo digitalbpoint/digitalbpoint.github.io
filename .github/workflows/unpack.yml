@@ -8,14 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: remove the wrong About portrait files (live + v1 + v3 backups)
+      - name: add Orian's real photo (live + v1 + v3 backups), ensure old portrait files are gone
         run: |
           set -e
-          git rm -q allskin-lp-preview/assets/img/orian-520.webp allskin-lp-preview/assets/img/orian-780.webp allskin-lp-preview/assets/img/orian-1040.webp
-          git rm -q allskin-lp-preview-v1/assets/img/orian-520.webp allskin-lp-preview-v1/assets/img/orian-780.webp allskin-lp-preview-v1/assets/img/orian-1040.webp
-          git rm -q allskin-lp-preview-v3/assets/img/orian-520.webp allskin-lp-preview-v3/assets/img/orian-780.webp allskin-lp-preview-v3/assets/img/orian-1040.webp
-          if git diff --cached --quiet; then echo "nothing to delete"; exit 0; fi
+          base64 -d payload/new.b64 > /tmp/new.tgz
+          echo "826c11e9f5e77d9b3645ea572ba4a7e6bf3bef2fc979605307d418d7a437fd4d  /tmp/new.tgz" | sha256sum -c
+          for d in allskin-lp-preview allskin-lp-preview-v1 allskin-lp-preview-v3; do
+            tar xzf /tmp/new.tgz -C $d/assets/img
+            rm -f $d/assets/img/orian-520.webp $d/assets/img/orian-780.webp $d/assets/img/orian-1040.webp
+          done
+          git rm -rq payload
           git config user.name "digitalbpoint"
           git config user.email "dbreakpoint@gmail.com"
-          git commit -m "allskin: remove orian-*.webp portrait files (not Orian) from live and v1/v3 backups"
+          git add -A
+          git commit -m "allskin: add Orian's real photo (orian-real-*.webp) to live and v1/v3 backups"
           git push
