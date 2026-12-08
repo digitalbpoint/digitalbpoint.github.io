@@ -8,17 +8,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: backup v1 and deploy v3
+      - name: backups (v3, v1 neutralized) and deploy v4
         run: |
           set -e
-          if [ ! -d allskin-lp-preview-v1 ]; then cp -r allskin-lp-preview allskin-lp-preview-v1; fi
-          grep -q 'noindex' allskin-lp-preview-v1/index.html || sed -i 's#<head>#<head><meta name="robots" content="noindex,nofollow">#' allskin-lp-preview-v1/index.html
-          base64 -d payload/v3.b64 > /tmp/v3.tgz
-          echo "f0dc1c58f48e45bf4e362a032d1e56f0045736993ec32329f5194f412af80f33  /tmp/v3.tgz" | sha256sum -c
-          tar xzf /tmp/v3.tgz -C allskin-lp-preview
+          # 1) backup of today's v3 (only if not yet there), noindex kept, lead submit + pixel disabled
+          if [ ! -d allskin-lp-preview-v3 ]; then
+            grep -q 'class="hero-visual"' allskin-lp-preview/index.html
+            cp -r allskin-lp-preview allskin-lp-preview-v3
+            rm -f allskin-lp-preview-v3/assets/img/pen.png allskin-lp-preview-v3/assets/img/pen.webp
+          fi
+          grep -q 'noindex' allskin-lp-preview-v3/index.html
+          sed -i -E 's#LEAD_ENDPOINT: *"[^"]*"#LEAD_ENDPOINT: ""#; s#PIXEL_ID: *"[^"]*"#PIXEL_ID: ""#' allskin-lp-preview-v3/main.js
+          # 2) v1 backup: keep URL, disable lead submit + pixel so it cannot send real leads
+          grep -q 'noindex' allskin-lp-preview-v1/index.html
+          sed -i -E 's#LEAD_ENDPOINT: *"[^"]*"#LEAD_ENDPOINT: ""#; s#PIXEL_ID: *"[^"]*"#PIXEL_ID: ""#' allskin-lp-preview-v1/main.js
+          # 3) deploy v4 (v1 original + soft palette + new content) over the live folder
+          base64 -d payload/v4.b64 > /tmp/v4.tgz
+          echo "28f7d6bc2bc8c39245d3cdbffd3175f4ce10fc95527531f0a25393bba8204adc  /tmp/v4.tgz" | sha256sum -c
+          rm -f allskin-lp-preview/assets/img/pen.png allskin-lp-preview/assets/img/pen.webp
+          tar xzf /tmp/v4.tgz -C allskin-lp-preview
           git rm -rq payload
           git config user.name "digitalbpoint"
           git config user.email "dbreakpoint@gmail.com"
           git add -A
-          git commit -m "allskin-lp-preview v3 soft redesign + quiz; backup v1 in allskin-lp-preview-v1"
+          git commit -m "allskin-lp-preview v4: original v1 layout, soft palette, Orian's texts, research + questionnaire; v3 backup in allskin-lp-preview-v3"
           git push
