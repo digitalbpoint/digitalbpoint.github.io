@@ -8,15 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: unpack
+      - name: backup v1 and deploy v3
         run: |
-          mkdir -p allskin-lp-preview
-          cat payload/part-* | base64 -d | tar xz -C allskin-lp-preview
-          rm -f allskin-lp-preview/.nojekyll
-          touch .nojekyll
+          set -e
+          if [ ! -d allskin-lp-preview-v1 ]; then cp -r allskin-lp-preview allskin-lp-preview-v1; fi
+          grep -q 'noindex' allskin-lp-preview-v1/index.html || sed -i 's#<head>#<head><meta name="robots" content="noindex,nofollow">#' allskin-lp-preview-v1/index.html
+          base64 -d payload/v3.b64 > /tmp/v3.tgz
+          echo "f0dc1c58f48e45bf4e362a032d1e56f0045736993ec32329f5194f412af80f33  /tmp/v3.tgz" | sha256sum -c
+          tar xzf /tmp/v3.tgz -C allskin-lp-preview
           git rm -rq payload
           git config user.name "digitalbpoint"
           git config user.email "dbreakpoint@gmail.com"
           git add -A
-          git commit -m "Add allskin-lp-preview"
+          git commit -m "allskin-lp-preview v3 soft redesign + quiz; backup v1 in allskin-lp-preview-v1"
           git push
