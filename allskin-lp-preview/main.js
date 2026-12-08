@@ -10,7 +10,7 @@ window.LP_CONFIG = {
   WHATSAPP_NUMBER: "972547400315",
   WHATSAPP_TEXT: "היי, הגעתי מדף הנחיתה ואשמח לבדוק אם Biodermalift מתאים לי.",
   SOURCE: "lp-biodermalift-inhouse-v1",
-  // תשובות השאלון: false = לא נשלחות ב-payload (הוורקפלואו במור דן לא ממפה אותן עדיין). true = נשלחות כ-quiz + quiz_summary.
+  // תשובות השאלון: false = לא נשלחות למור דן (אין בוורקפלואו שדה הערות). true רק אחרי שממפים שדה בוורקפלואו.
   SEND_QUIZ: false
 };
 /* ===================================== */
@@ -117,12 +117,12 @@ window.LP_CONFIG = {
   function cookie(k) { var m = D.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ""; }
   D.querySelectorAll("[data-cta]").forEach(function (a) { a.addEventListener("click", function () { track("CTAClick", { cta: a.dataset.cta }); }); });
 
-  // questionnaire wizard + form
+  // form
   var f = D.getElementById("leadForm"), fc = D.getElementById("fcard");
+  function bad(el, on) { el.classList.toggle("bad", on); return on; }
   var steps = [].slice.call(f.querySelectorAll(".step")), cur = 0;
   var prevBtn = D.getElementById("prevBtn"), nextBtn = D.getElementById("nextBtn"), navRow = D.getElementById("navRow");
   var bar = D.getElementById("progBar"), cnt = D.getElementById("stepCount");
-  function bad(el, on) { el.classList.toggle("bad", on); return on; }
   function showIf() {
     f.querySelectorAll("[data-show-if]").forEach(function (el) {
       var kv = el.dataset.showIf.split("="), inp = f.querySelector('input[name="' + kv[0] + '"]:checked');
@@ -195,7 +195,7 @@ window.LP_CONFIG = {
       user_agent: navigator.userAgent, submitted_at: new Date().toISOString()
     };
     var qd = quizData(); window.__lastQuiz = qd;
-    if (C.SEND_QUIZ) { payload.quiz = qd.quiz; payload.quiz_summary = qd.quiz_summary; }
+    if (C.SEND_QUIZ) { payload.quiz = qd.quiz; payload.quiz_summary = qd.quiz_summary; }   // כבוי עד שממפים שדה בוורקפלואו
     var btn = f.querySelector("button[type=submit]"), errBox = D.getElementById("formErr");
     errBox.hidden = true;
     var done = function (real) {
