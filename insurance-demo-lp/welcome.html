@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מה קורה מכאן | Digital Breakpoint</title>
+<meta name="description" content="שלושה שלבים, שיחה טלפונית קצרה בזמן שנוח לך, ובלי התחייבות.">
+<meta name="theme-color" content="#071a33">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="flow.css">
+<style>
+section.blk{padding:54px 0}
+section.blk.alt{background:#fff}
+.kick{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin-bottom:8px}
+h2{font-size:clamp(26px,6.6vw,40px);margin-bottom:10px;text-wrap:balance}
+.lead2{color:var(--ink2);font-size:clamp(16px,4.2vw,18.5px);max-width:620px;text-wrap:pretty}
+.msgbox{margin-top:20px;max-width:620px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:17px;line-height:1.5;color:#fff}
+.msgbox b{color:var(--gold)}
+.hero .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .cta a.ghost{color:#fff;font-weight:800;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:2px}
+/* steps */
+.steps{display:grid;gap:14px;margin-top:26px}
+.step{display:flex;gap:16px;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 30px -22px rgba(6,20,42,.4)}
+.step .n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--navy2),var(--teal));color:#fff;font-weight:900;font-size:22px}
+.step h3{font-size:19px;margin-bottom:3px}
+.step p{font-size:15.5px;color:var(--ink2);line-height:1.5}
+.step small{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--teal);background:#e6f6f4;border-radius:999px;padding:2px 10px}
+/* picker */
+.pick{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 24px 48px -32px rgba(6,20,42,.5)}
+.blk.alt .pick{background:var(--bg)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;min-width:78px;padding:9px 12px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:center;font-weight:800;line-height:1.2}
+.day small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.day.on{background:var(--navy);color:#fff;border-color:var(--navy)}.day.on small{color:var(--gold)}
+.win{margin-top:14px}
+.win h4{font-size:13.5px;color:var(--ink2);font-weight:800;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.win h4 em{font-style:normal;background:#fdf1d6;color:#9a6200;border-radius:999px;padding:0 9px;font-size:11.5px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:46px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;font-size:16px;background:#fff;transition:.15s}
+.slot:hover{background:#e6f6f4}
+.slot.sel{background:var(--teal);color:#fff}
+.slot[disabled]{border-color:var(--line);color:#a9b4c0;background:#f1f4f7;text-decoration:line-through;cursor:default}
+.conf{display:none;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--navy);color:#fff;font-weight:700;line-height:1.5}
+.conf.on{display:block;animation:pop .4s}
+.conf b{color:var(--gold)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.picknote{margin-top:12px;font-size:13px;color:var(--mut)}
+/* trust */
+.trust{display:grid;gap:12px;margin-top:24px}
+.tr{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.tr i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#e6f6f4;color:var(--teal)}
+.tr i svg{width:21px;height:21px}
+.tr b{display:block;font-size:16.5px}.tr span{font-size:14.5px;color:var(--ink2);line-height:1.45}
+details{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:0 16px}
+details+details{margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 14px;color:var(--ink2);font-size:15px;line-height:1.5}
+.faq{margin-top:10px}
+.again{text-align:center;padding:26px 0 8px;font-size:15px}
+.again a{color:var(--teal);font-weight:800}
+@media (min-width:860px){
+ .hero{padding:56px 0 76px}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .step{flex-direction:column}
+ .trust{grid-template-columns:repeat(2,1fr)}
+ .pick{padding:26px}
+ .slots{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="journey.html"><i>DB</i><span>Digital Breakpoint<small>מה קורה מכאן</small></span></a>
+  <a class="back" href="questionnaire.html">← לשאלון</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">מה קורה מכאן</span>
+  <h1 id="h1">תודה! <em>הנה מה שקורה עכשיו.</em></h1>
+  <p class="lead">שלושה שלבים קצרים, שיחה בטלפון בזמן שנוח לך, ובלי התחייבות.</p>
+  <div class="msgbox" id="msgbox">נחזור אליך לשיחה טלפונית קצרה. אפשר לבחור למטה מתי נוח לך.</div>
+  <div class="cta"><a class="btn" href="#pick">בחירת שעה לשיחה <span aria-hidden="true">↓</span></a><a class="ghost" href="#how">איך זה עובד</a></div>
+</div></section>
+
+<section class="blk" id="steps"><div class="wrap">
+  <span class="kick">שלושה שלבים</span>
+  <h2>ככה זה ממשיך</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>שיחה טלפונית קצרה</h3><p>מכירים, מבינים מה חשוב לך ומה כבר יש לך. טלפון רגיל, לא זום.</p><small>כ-15 דקות</small></div></div>
+    <div class="step"><div class="n">2</div><div><h3>בדיקת המצב הקיים</h3><p>עוברים יחד על מה שיש היום. אם צריך מסמך או מידע, מבקשים רק את מה שנחוץ ובאישורך.</p><small>בלי לרוץ לשום מקום</small></div></div>
+    <div class="step"><div class="n">3</div><div><h3>סיכום והצעה ברורה</h3><p>מקבלים סיכום קצר והצעה להחלטה שלך. אפשר לקחת זמן, ואפשר לעצור בכל שלב.</p><small>הערכה, לא התחייבות</small></div></div>
+  </div>
+</div></section>
+
+<section class="blk alt" id="pick"><div class="wrap">
+  <span class="kick">שיחה בטלפון</span>
+  <h2 id="pickH">מתי נוח שנתקשר?</h2>
+  <p class="lead2" id="pickP">בחרו יום ושעה. השעות בשעון ישראל.</p>
+  <div class="pick">
+    <div class="days" id="days" role="tablist" aria-label="יום"></div>
+    <div id="wins"></div>
+    <div class="conf" id="conf" role="status"></div>
+    <p class="picknote">שיחה בטלפון בלבד. אפשר לשנות או לדחות בכל רגע.</p>
+  </div>
+</div></section>
+
+<section class="blk" id="how"><div class="wrap">
+  <span class="kick">איך אנחנו עובדים</span>
+  <h2>שקוף ופשוט</h2>
+  <div class="trust">
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><div><b>שיחה אנושית בטלפון</b><span>לא בוט ולא זום. מדברים עם אדם, בזמן שבחרת.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><div><b>בלי התחייבות</b><span>כל תוצאה והצעה הן הערכה בלבד. ההחלטה שלך, ובקצב שלך.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b>הפרטים משמשים לחזרה אליך</b><span>שם וטלפון נועדו לקבוע את השיחה ולהכין אותה.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><div><b>תהליך מסודר</b><span>כל פנייה נרשמת במערכת, מקבלת סדר טיפול, ולא נופלת בין הכיסאות.</span></div></div>
+  </div>
+  <div class="faq">
+    <details><summary>צריך להכין משהו לשיחה?</summary><p>לא חובה. אם יש פוליסה קיימת בהישג יד, זה יעזור, אבל אפשר גם בלי.</p></details>
+    <details><summary>מה אם עכשיו לא מתאים לי?</summary><p>אין בעיה. אפשר לדחות או לבקש שנחזור בעוד כמה שבועות, ונשלח בינתיים חומר שימושי.</p></details>
+    <details><summary>מה קורה אם לא אענה?</summary><p>ננסה שוב, ונשלח הודעה עם שעות נוספות לבחירה.</p></details>
+  </div>
+  <p class="again"><a href="questionnaire.html">למילוי השאלון מחדש</a> · <a href="journey.html">חזרה למסע הליד</a></p>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap"><b>Digital Breakpoint International</b> · שיווק שמביא לידים שנסגרים<span class="disc">הערכה, לא התחייבות. הדף פועל בדפדפן בלבד: לא נשלחים נתונים ולא נקבעת שיחה אמיתית.</span></div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var D={};try{D=JSON.parse(sessionStorage.getItem('dbiDemo')||'{}')||{}}catch(e){D={}}
+var g=D.g==='A'||D.g==='B'||D.g==='C'?D.g:'B';
+var name=typeof D.n==='string'?D.n.slice(0,24):'';
+var intr=typeof D.i==='string'?D.i.slice(0,20):'';
+
+/* personalised intro: textContent only */
+if(name){$('#h1').textContent='';$('#h1').appendChild(document.createTextNode('תודה, '+name+'. '));$('#h1').appendChild(el('em','','הנה מה שקורה עכשיו.'))}
+var MSG={
+ A:'לפי התשובות שלך'+(intr?' ב'+intr:'')+' כדאי להתקדם בקרוב. נחזור אליך בהקדם, ואפשר לבחור למטה שעה שנוחה לך.',
+ B:'יש מקום לבדיקה'+(intr?' ב'+intr:'')+'. נשלח לך הודעה קצרה עם מידע שימושי, ואז נתאם שיחה. אפשר לבחור שעה כבר עכשיו.',
+ C:'אין שום לחץ. נשלח לך חומר שימושי'+(intr?' בנושא '+intr:'')+' ונחזור כשיהיה רלוונטי. אם תרצו לדבר מוקדם יותר, אפשר לבחור שעה למטה.'
+};
+$('#msgbox').textContent=MSG[g];
+if(g==='C'){$('#pickH').textContent='רוצים לדבר קודם? אפשר.';$('#pickP').textContent='לא חובה. אם בא לכם, בחרו יום ושעה. השעות בשעון ישראל.'}
+
+/* slot picker: visual only, nothing is saved or sent */
+var WINS=[['בוקר',['09:30','10:30','11:30']],['צהריים',['13:00','14:30','15:30']],['ערב',['17:00','18:00','19:00']]];
+var PREF={'בוקר':'בוקר','צהריים':'צהריים','ערב':'ערב'}[D.w]||'';
+var TAKEN={0:['09:30','14:30'],1:['10:30','18:00'],2:['13:00'],3:['11:30','17:00'],4:['15:30','19:00']};
+function days(){
+  var out=[],f=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',day:'numeric',month:'numeric'});
+  var wd=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short'});
+  var t=Date.now()+864e5;
+  while(out.length<5){var w=wd.format(new Date(t));if(w!=='Fri'&&w!=='Sat'){var p={};f.formatToParts(new Date(t)).forEach(function(x){p[x.type]=x.value});out.push([p.weekday,p.day+'.'+p.month])}t+=864e5}
+  return out;
+}
+var DAYS=days(),cur=0,sel=null;
+function drawDays(){var r=$('#days');r.innerHTML='';DAYS.forEach(function(d,i){var b=el('button','day'+(i===cur?' on':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===cur);b.appendChild(document.createTextNode(d[0]));b.appendChild(el('small','',d[1]));b.onclick=function(){cur=i;drawDays();drawSlots()};r.appendChild(b)})}
+function drawSlots(){
+  var r=$('#wins');r.innerHTML='';
+  WINS.forEach(function(w){
+    var box=el('div','win');var h=el('h4','',w[0]);if(PREF===w[0])h.appendChild(el('em','','לפי מה שבחרת'));box.appendChild(h);
+    var s=el('div','slots');
+    w[1].forEach(function(t){var b=el('button','slot',t);b.type='button';
+      if((TAKEN[cur]||[]).indexOf(t)>-1){b.disabled=true;b.setAttribute('aria-label',t+' תפוס')}
+      else{if(sel&&sel[0]===cur&&sel[1]===t)b.className+=' sel';b.onclick=function(){sel=[cur,t];drawSlots();confirmSlot()}}
+      s.appendChild(b)});
+    box.appendChild(s);r.appendChild(box)});
+}
+function confirmSlot(){
+  var c=$('#conf');c.innerHTML='';var d=DAYS[sel[0]];
+  c.appendChild(document.createTextNode('✓ נבחרה שעה: '));c.appendChild(el('b','','יום '+d[0].replace('יום ','')+' '+d[1]+' ב-'+sel[1]));
+  c.appendChild(document.createTextNode('. נתקשר אליך בטלפון, שיחה של כ-15 דקות.'));c.classList.add('on');
+}
+drawDays();drawSlots();
+})();
+</script>
+</body>
+</html>

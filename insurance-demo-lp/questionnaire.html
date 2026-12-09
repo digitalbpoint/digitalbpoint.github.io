@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>בדיקת תיק ביטוחי | Digital Breakpoint</title>
+<meta name="description" content="שאלון קצר בצ'אט: שאלה אחת בכל מסך, תוצאה ראשונית ושיחה טלפונית קצרה.">
+<meta name="theme-color" content="#071a33">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="flow.css">
+<style>
+.stage{display:grid;gap:22px;margin-top:-40px;padding-bottom:44px;position:relative;z-index:2}
+.chat{background:#fff;border-radius:26px;box-shadow:0 30px 60px -34px rgba(6,20,42,.6);border:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;height:min(680px,calc(100svh - 76px));min-height:540px}
+.chat-top{flex:none;padding:12px 16px 12px;border-bottom:1px solid var(--line)}
+.chat-top .row{display:flex;align-items:center;gap:10px}
+.av{flex:none;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:15px}
+.chat-top b{display:block;font-size:15.5px;line-height:1.15}
+.chat-top small{display:block;font-size:12px;color:var(--teal);font-weight:700}
+.chat-top .step{margin-inline-start:auto;font-size:12.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.prog{height:6px;border-radius:6px;background:#e6edf3;margin-top:11px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--gold));border-radius:6px;transition:width .5s}
+.msgs{position:relative;flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:10px;background:#f7f9fb;scroll-behavior:smooth;overscroll-behavior:contain}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:16px;line-height:1.45;animation:pop .35s ease both}
+.m.bot{background:#fff;border:1px solid var(--line);border-end-start-radius:4px;align-self:flex-start}
+.m.me{background:var(--teal);color:#fff;border-end-end-radius:4px;align-self:flex-end;font-weight:700}
+.m.typing{display:flex;gap:4px;padding:13px 15px}
+.m.typing i{width:7px;height:7px;border-radius:50%;background:#9aa8b8;animation:blink 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.opts{flex:none;padding:12px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:9px;background:#fff;border-top:1px solid var(--line);min-height:84px;align-content:flex-start;max-height:46%;overflow-y:auto}
+.opt{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;font-size:15.5px;background:#fff;transition:.15s}
+.opt:hover,.opt:active{background:var(--teal);color:#fff}
+.fields{display:grid;gap:7px;width:100%}
+.fields input{width:100%;min-height:44px;border:1.5px solid #cfd8e2;border-radius:14px;padding:0 14px;font-size:16px;direction:rtl;background:#fff}
+.fields input[type=tel]{direction:ltr;text-align:right}
+.fields input:focus{outline:none;border-color:var(--teal)}
+.fields input.bad{border-color:#c2410c}
+.fields .err{color:#c2410c;font-size:13.5px;font-weight:700}.fields .err:empty{display:none}
+.fields .go{min-height:48px;border-radius:14px;background:var(--gold);color:var(--navy);font-weight:900;font-size:16.5px}
+.fields .go:active{transform:scale(.99)}
+.fields .fine{font-size:11.5px;color:var(--mut);line-height:1.4}
+.res{display:grid;gap:7px}
+.res .gr{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:16.5px}
+.res .gr i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font-style:normal;font-size:14px}
+.res.A .gr i{background:var(--teal)}.res.B .gr i{background:#d99a1c}.res.C .gr i{background:#64748b}
+.res .dis{font-size:12.5px;color:var(--mut);font-weight:700;border-top:1px dashed var(--line);padding-top:7px;margin-top:2px}
+.restart{display:none;margin:2px auto 0;color:var(--teal);font-weight:800;font-size:13.5px;text-decoration:underline}
+.restart.on{display:block}
+/* backstage panel */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 20px 40px -30px rgba(6,20,42,.45)}
+.panel h2{font-size:20px;margin-bottom:4px}
+.panel .sub{font-size:14px;color:var(--ink2);margin-bottom:14px}
+.chip{display:inline-block;padding:3px 12px;border-radius:999px;background:#e6f6f4;color:var(--teal);font-size:13px;font-weight:800;vertical-align:middle;margin-inline-start:6px}
+.chip.gold{background:#fdf1d6;color:#9a6200}.chip.gray{background:#eaeef3;color:#516070}
+.meter{position:relative;height:10px;border-radius:10px;background:linear-gradient(270deg,#cbd5e1 0 35%,#f2b544 35% 65%,var(--teal) 65% 100%);margin:14px 0 6px}
+.meter i{position:absolute;top:-5px;width:6px;height:20px;border-radius:4px;background:var(--navy);right:0;transition:right .5s;box-shadow:0 0 0 3px #fff}
+.mlab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--ink2)}
+.scrows{display:grid;gap:6px;margin-top:14px}
+.scrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--bg);font-weight:700}
+.scrow.off{opacity:.45}
+.route{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:600;line-height:1.45}
+.route small{display:block;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.05em;margin-bottom:2px}
+.rules{margin-top:14px;font-size:13px;color:var(--ink2);line-height:1.5}
+.rules b{color:var(--ink)}
+@media (min-width:900px){
+ .hero{padding:48px 0 90px}
+ .stage{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:32px;margin-top:-56px}
+ .panel{position:sticky;top:78px}
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="journey.html"><i>DB</i><span>Digital Breakpoint<small>שאלון חכם</small></span></a>
+  <a class="back" href="journey.html">← למסע הליד</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">בדיקת תיק ביטוחי</span>
+  <h1>שש שאלות קצרות. <em>דקה אחת.</em></h1>
+  <p class="lead">שאלה אחת בכל מסך. בסוף תקבלו תוצאה ראשונית, ואז נבקש שם וטלפון לשיחה קצרה.</p>
+</div></section>
+
+<div class="wrap stage">
+  <section class="chat" aria-label="שאלון בצ'אט">
+    <div class="chat-top">
+      <div class="row"><div class="av">ב</div><div><b>בדיקת תיק ביטוחי</b><small>● מקוון</small></div><span class="step" id="step" aria-live="polite">שאלה 1 מתוך 6</span></div>
+      <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progbar"><i id="prog"></i></div>
+    </div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="opts" id="opts"></div>
+  </section>
+
+  <aside class="panel" aria-label="מאחורי הקלעים">
+    <h2>מאחורי הקלעים <span class="chip" id="chip">ליד מדורג</span></h2>
+    <p class="sub">כך הצוות רואה את התשובות. כל תשובה מוסיפה לציון, ואף אחד לא נדחה.</p>
+    <div class="meter" aria-hidden="true"><i id="needle"></i></div>
+    <div class="mlab"><span>A · שיחה מיידית</span><span>B · חימום</span><span style="color:#8896a8">C · תוכן</span></div>
+    <div class="scrows" id="scrows"></div>
+    <div class="route" id="route"><small>המסלול</small>ענו על השאלות, והמסלול יתעדכן כאן.</div>
+    <p class="rules"><b>איך מדרגים:</b> תחום, כיסוי קיים, מועד וצורך מרכזי. הציון הוא רק לקביעת סדר טיפול. הערכה, לא התחייבות.</p>
+    <button class="restart" id="restart" type="button">להתחיל מחדש</button>
+  </aside>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap"><b>Digital Breakpoint International</b> · שיווק שמביא לידים שנסגרים<span class="disc">הערכה, לא התחייבות. הדף פועל בדפדפן בלבד: לא נשלחים נתונים ולא נקבעת שיחה אמיתית.</span></div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+/* scoring: 4 scored questions, max 11. A>=8, B 5-7, C<5. Call-time and contact details are not scored. */
+var MAX=11;
+var Q=[
+ {id:'interest',lab:'תחום',q:'היי! נתחיל בבדיקה קצרה. מה הכי מעניין אותך לבדוק?',o:[['בריאות',3],['חיים וריסק',3],['פנסיה וחיסכון',3],['דירה',2],['עסק',2],['רכב',1]]},
+ {id:'cover',lab:'כיסוי קיים',q:'יש לך היום ביטוח בתחום הזה?',o:[['לא, אין',3],['כן, יש',2],['לא בטוח',1]]},
+ {id:'timing',lab:'מועד',q:function(){return S.cover==='לא, אין'?'מתי רלוונטי להתחיל?':'מתי הביטוח הקיים מתחדש?'},o:[['עד 30 יום',3],['1–3 חודשים',2],['מעל 3 חודשים',1],['לא יודע',0]]},
+ {id:'matter',lab:'הכי חשוב',q:'מה הכי חשוב לך בבדיקה?',o:[['כיסוי טוב',2],['שירות אישי',2],['מחיר',1],['בדיקה כללית',1]]},
+ {id:'when',lab:'זמן נוח',q:'מתי נוח שנתקשר אליך?',o:[['בוקר',0],['צהריים',0],['ערב',0],['לא משנה',0]]}
+];
+var S={},pts={},runId=0,busy=false,qi=0;
+var msgs=$('#msgs'),opts=$('#opts');
+function total(){var t=0;for(var k in pts)t+=pts[k];return t}
+function grade(t){return t>=8?'A':t>=5?'B':'C'}
+var RES={
+ A:['התאמה גבוהה לבדיקה בקרוב','לפי התשובות שלך כדאי להתקדם מהר. נתאם איתך שיחה טלפונית קצרה בהקדם.'],
+ B:['יש מקום לבדיקה','נשלח לך הודעה קצרה עם מידע שימושי, ואז נתאם שיחה בזמן שנוח לך.'],
+ C:['אין לחץ, ויש לנו מה להציע','עדיין לא דחוף, וזה בסדר גמור. נשלח לך חומר שימושי ונחזור כשיהיה רלוונטי. אפשר גם לקבוע שיחה בכל רגע.']
+};
+var ROUTE={A:['שיחה בעדיפות','שיחה טלפונית עוד היום או מחר.'],B:['חימום ואז שיחה','הודעות קצרות, ואז נקבעת שיחה.'],C:['מסלול תוכן','חומר שימושי ומעקב בעוד שבועיים. לא נדחה.']};
+
+function setProg(n){$('#prog').style.width=Math.round(n/6*100)+'%';$('#progbar').setAttribute('aria-valuenow',n);$('#step').textContent=n>=6?'שלב אחרון':'שאלה '+(n+1)+' מתוך 6'}
+function addMsg(t,c){var m=el('div','m '+c,t);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
+async function bot(t,id){var ty=el('div','m bot typing');ty.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;await wait(550);if(id!==runId)return false;ty.remove();addMsg(t,'bot');return true}
+function panel(){
+  var t=total(),n=Object.keys(pts).length;
+  $('#needle').style.right=Math.min(100,t/MAX*100)+'%';
+  var rows=$('#scrows');rows.innerHTML='';
+  Q.slice(0,4).forEach(function(q){var a=pts[q.id]!=null;var r=el('div','scrow'+(a?'':' off'));r.appendChild(el('span','',q.lab+(a?': '+S[q.id]:'')));r.appendChild(el('span','',a?'+'+pts[q.id]:'·'));rows.appendChild(r)});
+  var g=grade(t),c=$('#chip');
+  if(n){c.textContent='דירוג '+g+' · '+t+'/'+MAX;c.className='chip'+(g==='B'?' gold':g==='C'?' gray':'')}else{c.textContent='ליד מדורג';c.className='chip'}
+  if(n>=4){$('#route').innerHTML='<small>המסלול: '+ROUTE[g][0]+'</small>'+ROUTE[g][1]}
+}
+function ask(){
+  var id=runId,q=Q[qi];
+  if(!q)return result(id);
+  setProg(qi);
+  var txt=typeof q.q==='function'?q.q():q.q;
+  bot(txt,id).then(function(ok){
+    if(!ok)return;
+    opts.innerHTML='';busy=false;
+    q.o.forEach(function(o){
+      var b=el('button','opt',o[0]);b.type='button';
+      b.onclick=function(){if(busy)return;busy=true;if(qi===0)$('.chat').scrollIntoView({behavior:'smooth',block:'end'});opts.innerHTML='';S[q.id]=o[0];if(q.id!=='when')pts[q.id]=o[1];addMsg(o[0],'me');panel();qi++;ask()};
+      opts.appendChild(b)});
+  });
+}
+async function result(id){
+  setProg(5);
+  var g=grade(total());
+  if(!await bot('תודה! לפי התשובות שלך, זו התוצאה הראשונית:',id))return;
+  var m=el('div','m bot');var r=el('div','res '+g);
+  var h=el('div','gr');h.appendChild(el('i','','✓'));h.appendChild(document.createTextNode(RES[g][0]));
+  r.appendChild(h);r.appendChild(el('span','',RES[g][1]));r.appendChild(el('span','dis','הערכה, לא התחייבות.'));
+  m.appendChild(r);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;
+  await wait(400);
+  setProg(6);
+  if(!await bot('כדי שנחזור אליך: איך קוראים לך, ולאיזה מספר נייד?',id))return;
+  form(id,g);$('#restart').classList.add('on');setTimeout(function(){msgs.scrollTop=Math.max(0,m.offsetTop-70)},60);
+}
+function form(id,g){busy=false;
+  opts.innerHTML='';
+  var f=el('div','fields');
+  var n=el('input');n.type='text';n.placeholder='שם פרטי';n.autocomplete='given-name';n.maxLength=24;n.setAttribute('aria-label','שם פרטי');
+  var p=el('input');p.type='tel';p.inputMode='tel';p.placeholder='מספר נייד';p.autocomplete='tel';p.maxLength=14;p.setAttribute('aria-label','מספר נייד');
+  var e=el('div','err');e.setAttribute('role','alert');
+  var b=el('button','go','שלחו לי ←');b.type='button';
+  var fine=el('div','fine','בלחיצה אני מאשר/ת שיחזרו אליי בטלפון. אפשר לבקש להפסיק בכל רגע.');
+  [n,p,e,b,fine].forEach(function(x){f.appendChild(x)});opts.appendChild(f);
+  function done(){
+    var name=n.value.replace(/[<>]/g,'').trim().slice(0,24);var ph=p.value.replace(/[\s-]/g,'');
+    n.classList.toggle('bad',!name);p.classList.toggle('bad',!/^0\d{8,9}$/.test(ph));
+    if(!name){e.textContent='נא למלא שם פרטי.';n.focus();return}
+    if(!/^0\d{8,9}$/.test(ph)){e.textContent='נא להזין מספר נייד תקין, למשל 0501234567.';p.focus();return}
+    if(busy)return;busy=true;e.textContent='';
+    /* demo mode: nothing is sent anywhere. Only grade, first name, interest and call window stay in this browser tab for welcome.html. The phone number is not stored. */
+    try{sessionStorage.setItem('dbiDemo',JSON.stringify({g:g,n:name,i:S.interest,w:S.when,t:total()}))}catch(x){}
+    addMsg(name,'me');opts.innerHTML='';
+    bot('מעולה, '+name+'. עוברים לדף "מה קורה מכאן".',id).then(function(ok){if(ok)setTimeout(function(){location.href='welcome.html'},700)});
+  }
+  b.onclick=done;
+  [n,p].forEach(function(x){x.onkeydown=function(ev){if(ev.key==='Enter'){ev.preventDefault();done()}}});
+}
+function reset(){runId++;qi=0;busy=false;S={};pts={};msgs.innerHTML='';opts.innerHTML='';$('#restart').classList.remove('on');$('#route').innerHTML='<small>המסלול</small>ענו על השאלות, והמסלול יתעדכן כאן.';panel();ask()}
+$('#restart').onclick=reset;
+panel();ask();
+})();
+</script>
+</body>
+</html>
