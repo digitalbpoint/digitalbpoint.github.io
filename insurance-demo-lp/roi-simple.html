@@ -173,7 +173,6 @@ h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1.1}
       <li><i>6</i><span><b>לקוחות פעילים:</b> לא נכנסים לחישוב בגרסה הזו. הם נאספים כדי להבין את גודל הסוכנות.</span></li>
     </ol>
 
-    <div class="pendbox"><b>אחוזי הסגירה בטבלה הם ערכי מקום שמרניים, לא נתון שנבדק.</b> הם ממתינים לאישור של אופק. מחירי הלידים לפי רמה נלקחו משיחת 8.12.</div>
   </div>
 </section>
 </main>
@@ -248,7 +247,7 @@ var CONFIG = {
       if (mk.indexOf(i) !== -1) tags += '<span class="tag" style="background:var(--navy2)">רמת שיווק בחישוב</span>';
       html += '<tr class="' + (i === ci ? 'cur' : '') + '"><td><b>' + t.name + '</b>' + tags + '</td>' +
         '<td><span class="num">' + priceTxt(t.price) + '</span></td>' +
-        '<td><span class="num">' + pct(t.close[0]) + (t.close[0] === t.close[1] ? '' : '–' + pct(t.close[1])) + '</span><br><span class="pend">ממתין לאישור אופק</span></td></tr>';
+        '<td><span class="num">' + pct(t.close[0]) + (t.close[0] === t.close[1] ? '' : '–' + pct(t.close[1])) + '</span></td></tr>';
     });
     $('tierRows').innerHTML = html;
   }
