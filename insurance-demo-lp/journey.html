@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>מסע הליד | Digital Breakpoint</title>
+<meta name="description" content="איך ליד איכותי מגיע לסוכן ביטוח: ממודעה ועד פוליסה, בשש תחנות.">
+<meta name="theme-color" content="#071a33">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{--navy:#071a33;--navy2:#0c2a4d;--teal:#0f766e;--teal2:#14b8a6;--gold:#f2b544;--gold2:#ffd37a;--ink:#0d1b2e;--ink2:#46566b;--mut:#6b7a8d;--line:#e3e9ef;--bg:#f5f8fa;--wa:#075e54;--wabg:#e7ddd0;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.6;direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:20px}
+h1,h2,h3{font-weight:900;letter-spacing:-.025em;line-height:1.08}
+h2{font-size:clamp(30px,7.4vw,50px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,4.3vw,20px);color:var(--ink2);line-height:1.55;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:900;font-size:18px;text-decoration:none;box-shadow:0 16px 30px -14px rgba(0,0,0,.45);transition:transform .15s,background .2s}
+.btn:hover{background:var(--gold2)}.btn:active{transform:scale(.98)}
+.btn--sm{min-height:40px;padding:0 18px;font-size:14.5px;box-shadow:none}
+.btn--teal{background:var(--teal);color:#fff}.btn--teal:hover{background:#0b5f58}
+
+/* header + rail */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(7,26,51,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:-.02em}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),var(--gold));color:var(--navy);font-style:normal;font-size:15px;font-weight:900}
+.logo span small{display:block;font-size:11px;font-weight:600;opacity:.65;letter-spacing:.02em;margin-top:-2px}
+.rail{background:var(--navy2);border-top:1px solid rgba(255,255,255,.08)}
+.rail ol{list-style:none;display:flex;gap:6px;overflow-x:auto;padding:8px 20px;max-width:1180px;margin-inline:auto;scrollbar-width:none}
+.rail ol::-webkit-scrollbar{display:none}
+.rail a{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 12px 6px 14px;border-radius:999px;color:rgba(255,255,255,.7);font-size:13.5px;font-weight:700;text-decoration:none;transition:.2s;border:1px solid transparent}
+.rail a b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);font-size:12px}
+.rail a.on{background:rgba(242,181,68,.14);color:#fff;border-color:rgba(242,181,68,.5)}
+.rail a.on b{background:var(--gold);color:var(--navy)}
+.hdr-wrap{position:sticky;top:0;z-index:50}
+.hdr-wrap .hdr{position:static}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(165deg,#051427 0%,var(--navy2) 60%,#0b4a52 100%);padding:70px 0 90px}
+.hero .bl{position:absolute;border-radius:50%;filter:blur(60px);z-index:-1;opacity:.7}
+.hero .b1{width:520px;height:520px;right:-120px;top:-160px;background:radial-gradient(closest-side,#14b8a6aa,transparent)}
+.hero .b2{width:480px;height:480px;left:-140px;bottom:-200px;background:radial-gradient(closest-side,#f2b54466,transparent)}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--gold);margin-bottom:14px}
+.eyebrow::before{content:"";width:24px;height:2px;background:currentColor;border-radius:2px}
+.hero h1{font-size:clamp(40px,11vw,76px);margin-bottom:18px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{color:rgba(255,255,255,.82);max-width:560px;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ghost{color:#fff;font-weight:800;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:2px}
+.path{display:grid;gap:10px;position:relative}
+.path::before{content:"";position:absolute;inset-block:14px;inset-inline-start:23px;width:2px;background:linear-gradient(var(--teal2),var(--gold));opacity:.5}
+.path a{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);text-decoration:none;transition:.2s}
+.path a:hover{background:rgba(255,255,255,.13);transform:translateX(-4px)}
+.path a b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:900;font-size:15px;z-index:1}
+.path a span{font-weight:800;font-size:17px}
+.path a small{display:block;font-weight:500;font-size:13.5px;opacity:.72;line-height:1.3}
+
+/* stations */
+.st{padding:84px 0;position:relative;scroll-margin-top:110px}
+.st:nth-of-type(even){background:var(--bg)}
+.st-grid{display:grid;gap:40px;align-items:center}
+.num{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--navy2),var(--teal));color:#fff;font-weight:900;font-size:26px;margin-bottom:14px;box-shadow:0 14px 26px -12px rgba(15,118,110,.7)}
+.kick{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin-bottom:8px;display:block}
+.pts{list-style:none;display:grid;gap:10px;margin-top:20px}
+.pts li{display:flex;gap:12px;align-items:flex-start;font-weight:600;color:var(--ink)}
+.pts li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* phone */
+.phone{width:min(312px,100%);margin-inline:auto;border-radius:42px;background:#0a1220;padding:11px;box-shadow:0 40px 70px -30px rgba(6,20,42,.65),inset 0 0 0 2px #25314a;position:relative}
+.phone::before{content:"";position:absolute;top:17px;left:50%;transform:translateX(-50%);width:84px;height:20px;border-radius:12px;background:#0a1220;z-index:5}
+.screen{background:#fff;border-radius:32px;overflow:hidden;height:570px;display:flex;flex-direction:column;position:relative}
+.sbar{height:34px;flex:none;display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 4px;font-size:11px;font-weight:700;color:var(--ink)}
+
+/* ad */
+.ad-h{display:flex;align-items:center;gap:9px;padding:8px 12px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy2));display:grid;place-items:center;color:#fff;font-weight:900;font-size:14px}
+.ad-h b{display:block;font-size:13.5px;line-height:1.1}.ad-h small{font-size:11.5px;color:var(--mut)}
+.ad-t{padding:2px 14px 10px;font-size:13.5px;line-height:1.45}
+.adimg{position:relative;flex:1;min-height:0;background:linear-gradient(150deg,#0c2a4d 0%,#0f766e 70%,#14b8a6 100%);overflow:hidden;background-size:cover;background-position:center}
+.adimg svg{position:absolute;inset:0;margin:auto;width:46%;opacity:.95}
+.adimg::before,.adimg::after{content:"";position:absolute;border-radius:50%;background:#ffffff14}
+.adimg::before{width:210px;height:210px;right:-60px;top:-60px}.adimg::after{width:150px;height:150px;left:-40px;bottom:-30px}
+.ad-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#f1f4f7}
+.ad-cta b{font-size:13px;line-height:1.2}.ad-cta small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.ad-cta span{background:var(--teal);color:#fff;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:9px;white-space:nowrap}
+.ad-r{display:flex;gap:16px;padding:8px 14px 10px;font-size:12px;color:var(--mut);font-weight:700}
+.tags3{display:grid;gap:12px;margin-top:22px}
+.tag3{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(6,20,42,.35)}
+.tag3 i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e6f6f4;color:var(--teal)}
+.tag3 i svg{width:22px;height:22px}
+.tag3 b{display:block;font-size:16.5px}.tag3 span{font-size:14.5px;color:var(--ink2);line-height:1.4}
+
+/* chat questionnaire */
+.chat-top{flex:none;padding:6px 14px 10px;border-bottom:1px solid var(--line)}
+.chat-top .row{display:flex;align-items:center;gap:9px}
+.chat-top b{font-size:14px;line-height:1.1}.chat-top small{display:block;font-size:11px;color:var(--teal);font-weight:700}
+.prog{height:5px;border-radius:5px;background:#e6edf3;margin-top:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--gold));border-radius:5px;transition:width .5s}
+.msgs{flex:1;overflow-y:auto;padding:14px 12px 8px;display:flex;flex-direction:column;gap:9px;background:#f7f9fb;scroll-behavior:smooth}
+.msgs::-webkit-scrollbar{width:0}
+.m{max-width:86%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.4;animation:pop .35s ease both}
+.m.bot{background:#fff;border:1px solid var(--line);border-end-start-radius:4px;align-self:flex-start}
+.m.me{background:var(--teal);color:#fff;border-end-end-radius:4px;align-self:flex-end;font-weight:700}
+.m.typing{display:flex;gap:4px;padding:12px 14px}
+.m.typing i{width:6px;height:6px;border-radius:50%;background:#9aa8b8;animation:blink 1s infinite}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.opts{flex:none;padding:10px 12px 14px;display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-top:1px solid var(--line);min-height:70px;align-content:flex-start}
+.opt{padding:9px 14px;border-radius:999px;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;font-size:13.5px;background:#fff;transition:.15s}
+.opt:hover{background:var(--teal);color:#fff}
+.field{display:flex;gap:8px;width:100%}
+.field input{flex:1;min-width:0;border:1.5px solid #cfd8e2;border-radius:12px;padding:10px 12px;font-size:15px;direction:rtl;background:#fff}
+.field input:focus{outline:none;border-color:var(--teal)}
+.field button{background:var(--teal);color:#fff;border-radius:12px;padding:0 16px;font-weight:800;font-size:14px}
+.resultcard{display:grid;gap:8px;text-align:center}
+.resultcard .gr{display:inline-grid;place-items:center;margin:0 auto;width:62px;height:62px;border-radius:20px;font-size:32px;font-weight:900;color:#fff}
+.g-A{background:linear-gradient(135deg,#0f766e,#14b8a6)}.g-B{background:linear-gradient(135deg,#d99a1c,#f2b544);color:#3a2800}.g-C{background:linear-gradient(135deg,#64748b,#94a3b8)}
+.resultcard b{font-size:15px}
+.steps3{display:grid;gap:7px;text-align:right;margin-top:2px}
+.steps3 div{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.35}
+.steps3 b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--navy);font-size:11.5px}
+.note{font-size:12.5px;color:var(--mut);text-align:center;margin-top:12px}
+.restart{display:block;margin:8px auto 0;color:var(--teal);font-weight:800;font-size:13.5px;text-decoration:underline;opacity:0;pointer-events:none;transition:.3s}
+.restart.on{opacity:1;pointer-events:auto}
+
+/* score panel */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 20px 40px -28px rgba(6,20,42,.45)}
+.panel h3{font-size:16px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:800;background:#e6f6f4;color:var(--teal)}
+.chip.gold{background:#fff4dc;color:#8a5a00}.chip.gray{background:#eef2f6;color:#52627a}.chip.navy{background:#e3ecf7;color:#10407a}
+.meter{position:relative;height:16px;border-radius:10px;background:linear-gradient(90deg,#cbd5e1 0 45%,#f2b544 45% 73%,#14b8a6 73% 100%);margin:10px 0 6px}
+.meter i{position:absolute;top:-5px;width:6px;height:26px;border-radius:4px;background:var(--navy);right:0;transition:right .6s cubic-bezier(.3,1.4,.5,1);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.mlab{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--mut)}
+.mlab span:first-child{color:var(--teal)}
+.scrows{display:grid;gap:7px;margin:14px 0 6px}
+.scrow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:8px 12px;border-radius:12px;background:var(--bg);font-weight:600}
+.scrow span:last-child{font-weight:900;color:var(--teal)}
+.scrow.off{opacity:.45}
+.route{margin-top:14px;padding:12px 14px;border-radius:14px;background:#0c2a4d;color:#fff;font-size:14.5px;line-height:1.4}
+.route small{display:block;color:var(--gold);font-weight:800;margin-bottom:2px;letter-spacing:.04em}
+.grades{display:grid;gap:10px;margin-top:18px}
+.gcard{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.gcard .gr{flex:none;width:44px;height:44px;border-radius:14px;font-size:22px;font-weight:900;display:grid;place-items:center;color:#fff}
+.gcard b{display:block;font-size:15.5px}.gcard span{font-size:14px;color:var(--ink2);line-height:1.35}
+
+/* CRM */
+.crm{background:#fff;border-radius:var(--r);border:1px solid var(--line);box-shadow:0 30px 60px -34px rgba(6,20,42,.5);overflow:hidden;max-width:560px;margin-inline:auto;width:100%}
+.crm-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--navy);color:#fff;font-size:13.5px;font-weight:700}
+.crm-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57;box-shadow:-16px 0 #febc2e,-32px 0 #28c840;margin-inline-end:46px}
+.crm-bar span{opacity:.75;font-weight:600}
+.crm-body{padding:20px;display:grid;gap:16px}
+.crm-head{display:flex;gap:14px;align-items:center}
+.crm-av{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy2));color:#fff;display:grid;place-items:center;font-size:23px;font-weight:900}
+.crm-head h3{font-size:21px}
+.crm-head small{color:var(--mut);font-weight:600;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.live{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:livep 1.6s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 #22c55e88}100%{box-shadow:0 0 0 9px transparent}}
+.score{margin-inline-start:auto;text-align:center}
+.ring{--p:80;width:70px;height:70px;border-radius:50%;background:conic-gradient(var(--teal2) calc(var(--p)*1%),#e6edf3 0);display:grid;place-items:center;position:relative}
+.ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#fff}
+.ring b{position:relative;font-size:22px;font-weight:900;color:var(--teal)}
+.score small{display:block;font-size:11px;color:var(--mut);font-weight:800;margin-top:3px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv div{padding:9px 12px;border-radius:12px;background:var(--bg);font-size:13px;color:var(--mut);font-weight:600;line-height:1.3}
+.kv b{display:block;font-size:14.5px;color:var(--ink);font-weight:800}
+.tagrow{display:flex;flex-wrap:wrap;gap:7px}
+.stagebar{display:flex;gap:4px}
+.stagebar i{flex:1;height:7px;border-radius:5px;background:#e6edf3}
+.stagebar i.on{background:var(--teal2)}
+.task{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff8e8;border:1px solid #f6dfa8;font-size:14px;font-weight:700}
+.task::before{content:"";width:18px;height:18px;border-radius:5px;border:2px solid var(--gold);flex:none}
+.auto{display:grid;gap:10px;margin-top:22px}
+.auto div{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:15.5px}
+.auto b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e6f6f4;color:var(--teal);font-size:14px}
+
+/* whatsapp */
+.wa-top{flex:none;background:var(--wa);color:#fff;padding:6px 14px 10px;display:flex;align-items:center;gap:10px}
+.wa-top .av{background:#fff;color:var(--wa);width:34px;height:34px}
+.wa-top b{font-size:14px;line-height:1.1;display:block}.wa-top small{font-size:11px;opacity:.8}
+.wa-body{flex:1;overflow:hidden;background:var(--wabg);padding:12px 10px;display:flex;flex-direction:column;gap:8px;background-image:radial-gradient(#d9cfc0 1px,transparent 1.2px);background-size:16px 16px}
+.wm{max-width:88%;background:#fff;border-radius:12px;border-start-start-radius:3px;padding:8px 11px 6px;font-size:13px;line-height:1.38;box-shadow:0 1px 1px rgba(0,0,0,.12);align-self:flex-start;opacity:0;transform:translateY(10px);transition:.5s}
+.wm.in{opacity:1;transform:none}
+.wm .tm{display:block;text-align:left;font-size:10.5px;color:#8a949e;margin-top:3px}
+.wm ul{margin:5px 14px 0;font-size:12.5px}
+.wm .day{display:inline-block;font-size:10.5px;font-weight:800;color:var(--wa);margin-bottom:3px}
+.wa-in{flex:none;background:#f0f0f0;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.wa-in i{flex:1;height:32px;border-radius:16px;background:#fff}
+.timeline{display:grid;gap:0;margin-top:22px}
+.tl{display:flex;gap:14px;position:relative;padding-bottom:18px}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;inset-inline-start:15px;top:32px;bottom:0;width:2px;background:var(--line)}
+.tl:last-child::before{display:none}
+.tl b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:14px;z-index:1}
+.tl strong{display:block;font-size:16px}.tl span{font-size:14.5px;color:var(--ink2);line-height:1.4}
+.mail{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;font-size:14.5px}
+.mail i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e3ecf7;color:#10407a}
+.mail b{display:block;font-size:15px}
+
+/* AI agent + calendar */
+.duo{display:grid;gap:26px;align-items:start}
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 48px -30px rgba(6,20,42,.5);overflow:hidden}
+.cal-h{padding:14px 18px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.cal-h small{font-weight:600;opacity:.75;font-size:12.5px}
+.cal-b{padding:16px;display:grid;gap:8px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.day{display:grid;gap:7px}
+.day>b{text-align:center;font-size:13px;color:var(--mut);font-weight:800}
+.slot{padding:9px 6px;border-radius:11px;background:var(--bg);border:1.5px solid transparent;font-weight:800;font-size:14.5px;text-align:center;transition:.15s;color:var(--ink)}
+.slot:hover{border-color:var(--teal)}
+.slot.taken{opacity:.35;text-decoration:line-through;pointer-events:none}
+.slot.sel{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 10px 18px -10px rgba(15,118,110,.8)}
+.calnote{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.calconf{display:none;margin:4px 0 0;padding:12px 14px;border-radius:14px;background:#e6f6f4;color:#0b5f58;font-weight:800;font-size:15px;line-height:1.35}
+.calconf.on{display:block;animation:pop .4s}
+.flow3{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.fl{padding:12px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:800;font-size:15.5px;text-align:center}
+.fl.hot{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 14px 26px -14px rgba(7,26,51,.8)}
+.fl.hot small{display:block;color:var(--gold);font-size:11.5px;letter-spacing:.04em}
+.arrow{color:var(--teal);font-weight:900;font-size:20px}
+
+/* pipeline */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,1fr);gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
+.col{background:#eaf0f5;border-radius:16px;padding:10px;min-height:220px;display:flex;flex-direction:column;gap:8px}
+.col h4{font-size:13px;font-weight:800;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;gap:6px;line-height:1.2;min-height:34px}
+.col h4 em{font-style:normal;background:#fff;border-radius:8px;padding:0 7px;font-size:12px;color:var(--mut)}
+.col.k{background:#dcf3ef}
+.col.k h4{color:#0b5f58}
+.card{background:#fff;border-radius:12px;padding:10px 11px;box-shadow:0 2px 6px rgba(6,20,42,.08);font-size:13px;line-height:1.3;border:2px solid transparent;transition:.4s}
+.card b{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px}
+.card small{color:var(--mut);font-weight:600}
+.gp{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:900;color:#fff}
+.card.me{border-color:var(--gold);box-shadow:0 12px 24px -10px rgba(242,181,68,.9);animation:glow 1.8s infinite}
+@keyframes glow{50%{box-shadow:0 12px 30px -6px rgba(242,181,68,1)}}
+.boardctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px}
+.signal{display:none;margin-top:6px;padding:14px 18px;border-radius:16px;background:var(--navy);color:#fff;font-weight:700;line-height:1.4;animation:pop .5s}
+.signal.on{display:block}.signal b{color:var(--gold)}
+.loop{display:grid;gap:10px;margin-top:26px}
+.loop .lp{display:flex;gap:14px;align-items:center;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.loop .lp b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff}
+.loop .lp strong{display:block;font-size:16px}.loop .lp span{font-size:14.5px;color:var(--ink2)}
+.loopback{text-align:center;color:var(--teal);font-weight:900;font-size:15px;padding:6px;border:2px dashed #7fd6cc;border-radius:14px}
+.bonus{margin-top:28px;padding:14px 18px;border-radius:14px;background:#fff;border:1px dashed #c4d0dc;font-weight:700;color:var(--ink2);text-align:center;font-size:15.5px}
+
+/* compare */
+.cmp{background:linear-gradient(165deg,#051427,var(--navy2));color:#fff;padding:90px 0}
+.cmp h2{color:#fff}.cmp .lead{color:rgba(255,255,255,.8)}
+.ladder{display:grid;gap:14px;margin-top:36px}
+.rung{border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);padding:20px;display:grid;gap:10px;transition:.25s;position:relative;overflow:hidden}
+.rung:hover{transform:translateY(-4px);background:rgba(255,255,255,.11)}
+.rung .pr{white-space:nowrap;font-size:clamp(30px,8vw,40px);font-weight:900;letter-spacing:-.03em;color:var(--gold);line-height:1}
+.rung .pr small{font-size:16px;font-weight:700;color:#fff;opacity:.8;margin-inline-start:4px}
+.rung h3{font-size:18px}
+.rung p{font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.45}
+.rung .bar{height:8px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.rung .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--teal2),var(--gold));width:0;transition:width 1.2s ease}
+.rung.top{border-color:var(--gold);background:rgba(242,181,68,.1)}
+.ctrl{margin-top:24px;padding:18px 22px;border-radius:18px;background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.4);font-weight:700;font-size:17px;line-height:1.5}
+.ctrl b{color:var(--gold)}
+
+/* CTA */
+.cta{padding:90px 0;background:var(--bg)}
+.cta-card{background:#fff;border-radius:30px;box-shadow:0 40px 80px -40px rgba(6,20,42,.55);padding:34px 22px;display:grid;gap:28px;align-items:center;border:1px solid var(--line)}
+.cta h2{margin-bottom:12px}
+.foot{padding:30px 0 40px;text-align:center;color:var(--mut);font-size:14px;background:#fff}
+.foot b{color:var(--ink)}
+
+@media (min-width:880px){
+  .hero-grid{grid-template-columns:1.1fr .9fr}
+  .st-grid{grid-template-columns:1fr 1fr;gap:64px}
+  .st-grid.flip .st-vis{order:-1}
+  .duo{grid-template-columns:auto 1fr}
+  .ladder{grid-template-columns:repeat(4,1fr)}
+  .cta-card{grid-template-columns:1.1fr .9fr;padding:48px}
+  .rail a{font-size:14.5px}
+}
+@media (max-width:600px){.hero{padding:44px 0 60px}.st{padding:58px 0}.kv{grid-template-columns:1fr}.score{margin-inline-start:0}.crm-head{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="hdr-wrap">
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#top"><i>DB</i><span>Digital Breakpoint<small>מסע הליד</small></span></a>
+  <a class="btn btn--sm" href="#cta">לשיחה טלפונית</a>
+</div></header>
+<nav class="rail" aria-label="תחנות המסע"><ol id="rail">
+  <li><a href="#s1" data-i="1"><b>1</b>מודעה</a></li>
+  <li><a href="#s2" data-i="2"><b>2</b>שאלון חכם</a></li>
+  <li><a href="#s3" data-i="3"><b>3</b>ליד ב-CRM</a></li>
+  <li><a href="#s4" data-i="4"><b>4</b>בניית אמון</a></li>
+  <li><a href="#s5" data-i="5"><b>5</b>שיחה</a></li>
+  <li><a href="#s6" data-i="6"><b>6</b>סגירה ולמידה</a></li>
+</ol></nav>
+</div>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <i class="bl b1"></i><i class="bl b2"></i>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">DIGITAL BREAKPOINT</span>
+      <h1>מסע הליד.<br><em>ממודעה ועד פוליסה.</em></h1>
+      <p class="lead">לא עוד לידים שמתקשרים אליהם בחושך. שש תחנות, מערכת אחת, וכל תחנה בודקת דבר אחד: שהאדם שמולך באמת מתקדם לעסקה.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#s1">מתחילים את המסע <span aria-hidden="true">←</span></a>
+        <a class="ghost" href="#cmp">כמה עולה ליד, ומה מקבלים</a>
+      </div>
+    </div>
+    <div class="path rv" aria-label="שש התחנות">
+      <a href="#s1"><b>1</b><span>מודעה<small>הקהל הנכון עוצר לקרוא</small></span></a>
+      <a href="#s2"><b>2</b><span>דף ושאלון חכם<small>מסנן ומדרג, שאלה אחת בכל פעם</small></span></a>
+      <a href="#s3"><b>3</b><span>ליד ב-CRM עם ציון<small>נכנס מדורג, מוכן לטיפול</small></span></a>
+      <a href="#s4"><b>4</b><span>הודעות שבונות אמון<small>וואטסאפ ומייל עד השיחה</small></span></a>
+      <a href="#s5"><b>5</b><span>סוכן AI קובע שיחה<small>שיחה טלפונית, ואז המסלקה</small></span></a>
+      <a href="#s6"><b>6</b><span>סגירה והקמפיין לומד<small>הצעה, חתימה, פוליסה, ואות חוזר</small></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 1 AD -->
+<section class="st" id="s1" data-i="1">
+  <div class="wrap st-grid">
+    <div class="rv">
+      <span class="num">1</span><span class="kick">תחנה 1 · המודעה</span>
+      <h2>מודעה שעוצרת <span style="color:var(--teal)">את הקהל הנכון</span></h2>
+      <p class="lead">הכל מתחיל לפני הקליק. קהל מוגדר, קריאייטיב שעוצר גלילה ופיקסל שלומד, כדי שמי שמגיע לדף כבר קרוב להחלטה.</p>
+      <div class="tags3">
+        <div class="tag3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></i><div><b>קהל מדויק</b><span>אנשים בגיל ובשלב חיים שבהם מחפשים ביטוח, לא כל מי שגולל.</span></div></div>
+        <div class="tag3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></i><div><b>קריאייטיב וקופי</b><span>תמונה אחת ברורה והבטחה אחת, שמחברות ישר לדף.</span></div></div>
+        <div class="tag3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></i><div><b>פיקסל שלומד</b><span>מקבל בחזרה מי הפך ללקוח, ומחפש עוד כאלה.</span></div></div>
+      </div>
+    </div>
+    <div class="st-vis rv">
+      <div class="phone"><div class="screen">
+        <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="ad-h"><div class="av">מ</div><div><b>מגן ביטוחים</b><small>ממומן</small></div></div>
+        <div class="ad-t">מחפשים ביטוח שמתאים לכם באמת? בדיקה קצרה ומסודרת, בלי התחייבות.</div>
+        <div class="adimg" id="adImage"><svg viewBox="0 0 200 220" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M100 10 184 40v60c0 52-35 90-84 108C51 190 16 152 16 100V40z" fill="#ffffff12"/><path d="M62 108 89 135 140 82" stroke="#f2b544" stroke-width="12"/></svg></div>
+        <div class="ad-cta"><div><b>בדיקה חינם</b><small>insurance.example</small></div><span>לבדיקה ←</span></div>
+        <div class="ad-r"><span>♡ 214</span><span>💬 18</span><span>↗ שיתוף</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 QUESTIONNAIRE -->
+<section class="st" id="s2" data-i="2">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:40px">
+      <span class="num">2</span><span class="kick">תחנה 2 · דף נחיתה ושאלון חכם</span>
+      <h2>שאלה אחת בכל מסך. <span style="color:var(--teal)">ליד מדורג בסוף.</span></h2>
+      <p class="lead">במקום טופס ארוך, שיחה קצרה. כל תשובה מוסיפה לציון, ומי שעוד לא בשל לא נזרק: הוא מקבל מסלול אחר. אפשר לנסות. ענו על השאלון, וראו איך הציון נבנה.</p>
+    </div>
+    <div class="st-grid">
+      <div class="st-vis rv">
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+          <div class="chat-top"><div class="row"><div class="av">מ</div><div><b>בדיקת תיק ביטוחי</b><small>● מקוון</small></div></div><div class="prog"><i id="prog"></i></div></div>
+          <div class="msgs" id="msgs"></div>
+          <div class="opts" id="opts"></div>
+        </div></div>
+        <p class="note">הנתונים שמוזנים כאן נשארים בדפדפן שלכם.</p>
+        <button class="restart" id="restart" type="button">להתחיל מחדש</button>
+      </div>
+      <div class="rv">
+        <div class="panel" id="panel">
+          <h3>הציון נבנה בזמן אמת <span class="chip" id="gradeChip">ליד מדורג</span></h3>
+          <div class="meter" aria-hidden="true"><i id="needle"></i></div>
+          <div class="mlab"><span>A · שיחה מיידית</span><span>B · חימום</span><span style="color:#8896a8">C · תוכן</span></div>
+          <div class="scrows" id="scrows"></div>
+          <div class="route" id="route"><small>המסלול</small>ענו על השאלות, והמסלול של הליד יתעדכן כאן.</div>
+        </div>
+        <div class="grades">
+          <div class="gcard"><span class="gr g-A">A</span><div><b>ליד חם</b><span>מועד קרוב וצורך ברור. נכנס לשיחה בעדיפות עליונה.</span></div></div>
+          <div class="gcard"><span class="gr g-B">B</span><div><b>ליד מתחמם</b><span>יש עניין. הודעות קצרות מקדמות אותו, ואז נקבעת שיחה.</span></div></div>
+          <div class="gcard"><span class="gr g-C">C</span><div><b>ליד שעוד לא בשל</b><span>מקבל תוכן שימושי ונשאר בקשר. הצוות לא מבזבז עליו זמן.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CRM -->
+<section class="st" id="s3" data-i="3">
+  <div class="wrap st-grid flip">
+    <div class="rv">
+      <span class="num">3</span><span class="kick">תחנה 3 · ה-CRM</span>
+      <h2>הליד נכנס <span style="color:var(--teal)">עם ציון ביד</span></h2>
+      <p class="lead">ברגע שהשאלון נגמר, הליד כבר ב-GoHighLevel: מדורג, מתויג, עם כל התשובות על הכרטיס. הסוכן לא מנחש, הוא רואה.</p>
+      <div class="auto">
+        <div><b>1</b>כרטיס לקוח נפתח אוטומטית</div>
+        <div><b>2</b>ציון ותגיות נקבעים לפי התשובות</div>
+        <div><b>3</b>משימה לסוכן נוצרת בזמן הנכון</div>
+        <div><b>4</b>מקור הקמפיין נשמר, לצורך הלמידה בתחנה 6</div>
+      </div>
+    </div>
+    <div class="st-vis rv">
+      <div class="crm">
+        <div class="crm-bar"><i></i><span>GoHighLevel</span> · אנשי קשר</div>
+        <div class="crm-body">
+          <div class="crm-head">
+            <div class="crm-av" id="crmAv">ד</div>
+            <div><h3 id="crmName">דנה</h3><small><i class="live"></i>ליד חדש · הרגע</small></div>
+            <div class="score"><div class="ring" id="ring" style="--p:82"><b id="ringGr">A</b></div><small>ציון <span id="ringN">9</span>/11</small></div>
+          </div>
+          <div class="kv">
+            <div>תחום<b id="kvInt">בריאות וחיים</b></div>
+            <div>כיסוי קיים<b id="kvCov">אין לי</b></div>
+            <div>מועד<b id="kvTim">עד 30 יום</b></div>
+            <div>הכי חשוב<b id="kvMat">כיסוי טוב</b></div>
+          </div>
+          <div class="tagrow" id="crmTags"></div>
+          <div class="stagebar" aria-label="שלב בפייפליין"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="task" id="crmTask">משימה: שיחה טלפונית עוד היום</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 TRUST -->
+<section class="st" id="s4" data-i="4">
+  <div class="wrap st-grid">
+    <div class="rv">
+      <span class="num">4</span><span class="kick">תחנה 4 · אחרי הליד</span>
+      <h2>בין הפנייה לשיחה, <span style="color:var(--teal)">בונים אמון</span></h2>
+      <p class="lead">הליד לא נשאר לבד. סדרת הודעות קצרות בוואטסאפ ובמייל: קודם אישור, אחר כך ערך, ואז תזכורת. הוא מגיע לשיחה כשהוא כבר מכיר, מבין וסומך.</p>
+      <div class="timeline">
+        <div class="tl"><b>1</b><div><strong>ברגע הפנייה</strong><span>אישור שהבקשה התקבלה, ומה קורה עכשיו.</span></div></div>
+        <div class="tl"><b>2</b><div><strong>אחרי שעות ספורות</strong><span>ערך אמיתי: מה כדאי לבדוק לפני שחותמים.</span></div></div>
+        <div class="tl"><b>3</b><div><strong>לפני השיחה</strong><span>תזכורת עם שעה, ומה כדאי להכין.</span></div></div>
+      </div>
+      <div class="mail"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg></i><div><b>ובמקביל, מייל מסודר</b>עם סיכום הבקשה ופרטי השיחה.</div></div>
+    </div>
+    <div class="st-vis rv">
+      <div class="phone"><div class="screen">
+        <div class="sbar" style="background:var(--wa);color:#fff"><span>9:41</span><span>●●● 5G</span></div>
+        <div class="wa-top"><div class="av">מ</div><div><b>מגן ביטוחים</b><small>חשבון עסקי</small></div></div>
+        <div class="wa-body" id="wa">
+          <div class="wm"><span class="day">עכשיו</span><br>היי <span class="nm">דנה</span> 👋 תודה! קיבלנו את הבקשה שלך לבדיקה בנושא <span class="it">בריאות וחיים</span>.<br>מה קורה עכשיו: בעוד רגע נציע לך שעה לשיחה קצרה בטלפון.<span class="tm">09:41</span></div>
+          <div class="wm"><span class="day">אחרי שעתיים</span><br>3 דברים שכדאי לבדוק לפני שחותמים על ביטוח:<ul><li>כפל כיסויים</li><li>תנאי החידוש</li><li>דמי הניהול</li></ul>נעבור עליהם יחד בשיחה.<span class="tm">11:42</span></div>
+          <div class="wm"><span class="day">יום לפני השיחה</span><br>תזכורת: מחר בשעה <span class="sl">10:00</span> נתקשר אליך. כדאי שיהיו בהישג יד פוליסות קיימות, אם יש.<span class="tm">18:00</span></div>
+        </div>
+        <div class="wa-in"><i></i></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 AI AGENT + CALL -->
+<section class="st" id="s5" data-i="5">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:40px">
+      <span class="num">5</span><span class="kick">תחנה 5 · סוכן AI ושיחה</span>
+      <h2>סוכן AI קובע את השיחה. <span style="color:var(--teal)">הסוכן קם לשיחות חמות.</span></h2>
+      <p class="lead">סוכן דיגיטלי מדבר עם הליד, בודק שהוא רלוונטי ומתאם שיחה טלפונית בשעה שנוחה לו. בלי רדיפה, בלי טלפונים סרק. שיחה טלפונית, לא זום. נסו לבחור שעה.</p>
+    </div>
+    <div class="duo">
+      <div class="rv">
+        <div class="phone"><div class="screen">
+          <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
+          <div class="chat-top"><div class="row"><div class="av" style="background:linear-gradient(135deg,var(--gold),#d99a1c);color:var(--navy)">AI</div><div><b>העוזר הדיגיטלי</b><small>● מתאם שיחה</small></div></div></div>
+          <div class="msgs" id="aiMsgs"></div>
+          <div class="opts" id="aiOpts"></div>
+        </div></div>
+      </div>
+      <div class="rv">
+        <div class="cal">
+          <div class="cal-h"><span>היומן של הסוכן</span><small>שיחה טלפונית · 15 דקות</small></div>
+          <div class="cal-b">
+            <div class="days" id="days"></div>
+            <div class="calnote"><span class="chip">📞 טלפון, לא זום</span><span class="chip navy">מתעדכן אוטומטית</span><span class="chip gold">תזכורת נשלחת בוואטסאפ</span></div>
+            <div class="calconf" id="calConf"></div>
+          </div>
+        </div>
+        <div class="flow3">
+          <div class="fl">שיחה ראשונה</div><span class="arrow">←</span>
+          <div class="fl hot"><small>שלב בפייפליין</small>מסלקה פנסיונית</div><span class="arrow">←</span>
+          <div class="fl">הצעה נשלחה</div>
+        </div>
+        <p class="lead" style="margin-top:14px;font-size:16.5px">אחרי השיחה הראשונה מושכים את המסלקה הפנסיונית, ורק אז מכינים הצעה. ככה ההצעה נשענת על התמונה המלאה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 PIPELINE -->
+<section class="st" id="s6" data-i="6">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:30px">
+      <span class="num">6</span><span class="kick">תחנה 6 · סגירה ולמידה</span>
+      <h2>מליד ועד פוליסה, <span style="color:var(--teal)">והקמפיין לומד</span></h2>
+      <p class="lead">כל ליד נראה בלוח אחד. כשהפוליסה מופקת, אות חוזר למטא ולגוגל, וכך הקמפיין לומד איך נראה ליד טוב ומביא עוד כאלה.</p>
+    </div>
+    <div class="rv">
+      <div class="board" id="board"></div>
+      <div class="boardctl"><button class="btn btn--teal btn--sm" id="adv" type="button">קדמו את הליד שלב ←</button><span class="chip gold" id="advLbl">הליד שלכם: ליד חדש</span></div>
+      <div class="signal" id="signal"><b>✓ פוליסה הופקה.</b> האות נשלח חזרה לקמפיין (המרות אופליין): זה ליד שסוגר. מעכשיו מטא וגוגל מחפשות עוד אנשים כמוהו.</div>
+    </div>
+    <div class="loop rv">
+      <div class="lp"><b>1</b><div><strong>העסקה נסגרת ב-GoHighLevel</strong><span>«פוליסה הופקה» הוא האירוע שמעניין אותנו, לא הקליק.</span></div></div>
+      <div class="lp"><b>2</b><div><strong>האות חוזר לקמפיין</strong><span>המרות אופליין לפלטפורמות הפרסום, עם הערך האמיתי של הליד.</span></div></div>
+      <div class="lp"><b>3</b><div><strong>הקמפיין לומד מה זה ליד טוב</strong><span>האלגוריתם מתרחק מלידים שלא נסגרים וקרוב ללידים שנסגרים.</span></div></div>
+      <div class="loopback">↺ וחוזר לתחנה 1: מודעה שמביאה יותר מאותם אנשים</div>
+    </div>
+    <p class="bonus rv">ובונוס אחרי המכירה: חידושים, הרחבת תיק ושימור לקוחות רצים באותה מערכת, בלי עבודה נוספת.</p>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="cmp" id="cmp">
+  <div class="wrap">
+    <span class="eyebrow">ליד זול מול ליד מסונן</span>
+    <h2 class="rv">לא כל ליד שווה אותו דבר</h2>
+    <p class="lead rv" style="max-width:720px">ליד של 15 שקלים נראה נהדר בדוח, עד שמתקשרים אליו. ככל שהסינון והחימום חזקים יותר, הליד מגיע לשיחה כשהוא מוכן.</p>
+    <div class="ladder">
+      <div class="rung rv"><div class="pr"><span dir="ltr">15–20</span><small>₪</small></div><h3>ליד מטופס רגיל</h3><p>כל מי שהשאיר פרטים נכנס. אין סינון, והצוות מתקשר לכולם.</p><div class="bar"><i data-w="18"></i></div></div>
+      <div class="rung rv"><div class="pr"><span dir="ltr">50</span><small>₪</small></div><h3>ליד מסונן</h3><p>שאלון חכם מוריד את מי שלא רלוונטי, ופחות רעש מגיע לסוכן.</p><div class="bar"><i data-w="42"></i></div></div>
+      <div class="rung rv"><div class="pr"><span dir="ltr">100–120</span><small>₪</small></div><h3>ליד מדורג</h3><p>שאלון, ציון והודעות חימום. הסוכן יודע עם מי הוא מדבר לפני שהוא מרים טלפון.</p><div class="bar"><i data-w="72"></i></div></div>
+      <div class="rung top rv"><div class="pr"><span dir="ltr">200–250</span><small>₪</small></div><h3>ליד חם, שיחה מתואמת</h3><p>סוכן AI כבר תיאם שיחה טלפונית. הסוכן מגיע לשיחה עם אדם שמחכה לו.</p><div class="bar"><i data-w="100"></i></div></div>
+    </div>
+    <div class="ctrl rv"><b>הסוכן שולט.</b> מתחילים ברמה אחת, ומשביחים בהדרגה ככל שרואים תוצאות. כל שקל הולך ללידים שמתאימים לעסק.</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-card rv">
+      <div>
+        <span class="kick">הצעד הבא</span>
+        <h2>נעבור על זה <span style="color:var(--teal)">בשיחה טלפונית</span></h2>
+        <p class="lead">15 דקות. נראה איך המסע נראה אצלכם, מה כדאי להתחיל ממנו וכמה זה יכול להחזיר.</p>
+      </div>
+      <div class="cal" style="box-shadow:none">
+        <div class="cal-h"><span>בחרו מתי נוח שנתקשר</span><small>טלפון · 15 דקות</small></div>
+        <div class="cal-b"><div class="days" id="days2"></div><div class="calconf" id="calConf2"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap"><b>Digital Breakpoint International</b> · שיווק שמביא לידים שנסגרים</div></footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+
+/* optional real ad image: drop assets/journey-ad.jpg and it appears */
+(function(){var im=new Image();im.onload=function(){var a=$('#adImage');a.style.backgroundImage='url(assets/journey-ad.jpg)';var s=$('svg',a);if(s)s.style.display='none'};im.src='assets/journey-ad.jpg'})();
+
+/* reveal + active station */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('rung')){var b=$('i',e.target);b.style.width=b.dataset.w+'%'}if(e.target.id==='waWrap'||e.target.contains($('#wa')))waPlay()}})},{threshold:.15});
+$$('.rv').forEach(function(n){io.observe(n)});
+var secs=$$('section[data-i]');
+function setActive(){var y=innerHeight*.4,cur=0;secs.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<y&&r.bottom>y)cur=+s.dataset.i});
+  $$('#rail a').forEach(function(a){a.classList.toggle('on',+a.dataset.i===cur);if(+a.dataset.i===cur&&cur)a.scrollIntoView({block:'nearest',inline:'center'})})}
+addEventListener('scroll',setActive,{passive:true});setActive();
+
+/* ---------- state ---------- */
+var S={name:'דנה',interest:'בריאות וחיים',cover:'אין לי',timing:'עד 30 יום',matter:'כיסוי טוב',pts:{interest:3,cover:3,timing:3,matter:2}};
+var MAX=11;
+function total(){var t=0;for(var k in S.pts)t+=S.pts[k];return t}
+function grade(t){return t>=8?'A':t>=5?'B':'C'}
+var GL={A:'ליד חם',B:'ליד מתחמם',C:'ליד שעוד לא בשל'};
+var ROUTE={A:['שיחה בעדיפות','הסוכן הדיגיטלי מתאם שיחה עוד היום.'],B:['חימום ואז שיחה','הודעות קצרות מקדמות את הליד, ואז נקבעת שיחה.'],C:['מסלול תוכן','תוכן שימושי והמשך קשר. הצוות לא מבזבז עליו זמן.']};
+var TASK={A:'משימה: שיחה טלפונית עוד היום',B:'משימה: שיחה אחרי הודעות חימום',C:'משימה: מעקב תוכן בעוד שבועיים'};
+
+/* ---------- questionnaire ---------- */
+var Q=[
+ {id:'name',q:'היי! כמה שאלות קצרות ונתאים לך את הבדיקה. איך קוראים לך?',text:true,ph:'השם שלך'},
+ {id:'interest',q:function(){return 'נעים להכיר, '+S.name+'. מה הכי מעניין לבדוק?'},o:[['בריאות וחיים',3],['פנסיה וחיסכון',3],['דירה',2],['עסק',2],['רכב',1]],lab:'תחום'},
+ {id:'cover',q:'יש היום ביטוח בתחום הזה?',o:[['אין לי',3],['יש, רוצה לבדוק',2],['לא בטוח',1]],lab:'כיסוי קיים'},
+ {id:'timing',q:'מתי רלוונטי להתחיל או לחדש?',o:[['עד 30 יום',3],['1–3 חודשים',2],['מעל 3 חודשים',1],['עוד לא יודע',0]],lab:'מועד'},
+ {id:'matter',q:'מה הכי חשוב לך?',o:[['כיסוי טוב',2],['שירות אישי',2],['מחיר',1],['בדיקה כללית',1]],lab:'הכי חשוב'}
+];
+var msgs=$('#msgs'),opts=$('#opts'),qi=0,busy=false,runId=0;
+function addMsg(t,c){var m=el('div','m '+c,t);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
+function typing(){var m=el('div','m bot typing');m.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;return m}
+async function bot(t,id){var ty=typing();await wait(600);if(id!==runId)return false;ty.remove();addMsg(t,'bot');return true}
+function setProg(n){$('#prog').style.width=Math.round(n/7*100)+'%'}
+function drawRows(){
+  var rows=$('#scrows');rows.innerHTML='';
+  Q.slice(1).forEach(function(q){var a=S.pts[q.id]!=null&&answered[q.id];var r=el('div','scrow'+(a?'':' off'));r.appendChild(el('span','',q.lab+(a?': '+S[q.id]:'')));r.appendChild(el('span','',a?'+'+S.pts[q.id]:'·'));rows.appendChild(r)});
+}
+var answered={};
+function updatePanel(){
+  var t=0;for(var k in answered)t+=S.pts[k];
+  $('#needle').style.right=Math.min(100,t/MAX*100)+'%';
+  var g=grade(t);var gc=$('#gradeChip');
+  if(Object.keys(answered).length){gc.textContent='דירוג '+g+' · '+t+'/'+MAX;gc.className='chip'+(g==='B'?' gold':g==='C'?' gray':'')}else{gc.textContent='ליד מדורג';gc.className='chip'}
+  drawRows();
+  if(Object.keys(answered).length>=4){var r=ROUTE[g];$('#route').innerHTML='<small>המסלול: '+r[0]+'</small>'+r[1]}
+}
+function showOpts(list,cb){opts.innerHTML='';list.forEach(function(o){var b=el('button','opt',o[0]);b.type='button';b.onclick=function(){if(busy)return;busy=true;opts.innerHTML='';cb(o)};opts.appendChild(b)})}
+async function ask(){
+  var id=runId,q=Q[qi];setProg(qi);
+  if(!q){return result(id)}
+  var txt=typeof q.q==='function'?q.q():q.q;
+  if(!await bot(txt,id))return;
+  busy=false;
+  if(q.text){
+    opts.innerHTML='';var f=el('div','field');var inp=el('input');inp.type='text';inp.maxLength=20;inp.placeholder=q.ph;inp.setAttribute('aria-label',q.ph);inp.autocomplete='off';
+    var go=el('button','','המשך');go.type='button';
+    function done(){var v=inp.value.replace(/[<>]/g,'').trim().slice(0,20);if(!v)v='דנה';if(busy)return;busy=true;S.name=v;addMsg(v,'me');opts.innerHTML='';qi++;ask()}
+    go.onclick=done;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done()}};
+    f.appendChild(inp);f.appendChild(go);opts.appendChild(f);return;
+  }
+  showOpts(q.o,function(o){S[q.id]=o[0];S.pts[q.id]=o[1];answered[q.id]=1;addMsg(o[0],'me');updatePanel();qi++;ask()});
+}
+async function result(id){
+  var t=total(),g=grade(t);setProg(5);
+  if(!await bot('מעולה, '+S.name+'. הפרופיל שלך מוכן:',id))return;
+  var m=el('div','m bot');var rc=el('div','resultcard');
+  var gr=el('span','gr g-'+g,g);rc.appendChild(gr);rc.appendChild(el('b','',GL[g]));
+  rc.appendChild(el('span','',g==='A'?'התאמה גבוהה. נתאם לך שיחה עוד היום.':g==='B'?'יש התאמה. נחמם בהודעות קצרות ואז נתאם שיחה.':'נשלח לך חומר שימושי ונחזור כשיהיה רלוונטי.'));
+  m.appendChild(rc);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;setProg(6);
+  if(!await bot('לאיזה מספר נייד לחזור אליך?',id))return;
+  busy=false;opts.innerHTML='';
+  var f=el('div','field');var inp=el('input');inp.type='tel';inp.inputMode='tel';inp.placeholder='05X-XXXXXXX';inp.autocomplete='off';inp.setAttribute('aria-label','מספר נייד');inp.maxLength=14;
+  var go=el('button','','שלחו לי');go.type='button';
+  function done(){if(busy)return;busy=true;addMsg('•••-•••••••','me');opts.innerHTML='';finish(id)}
+  go.onclick=done;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();done()}};
+  f.appendChild(inp);f.appendChild(go);opts.appendChild(f);
+}
+async function finish(id){
+  setProg(7);
+  if(!await bot('תודה! הנה מה קורה מכאן:',id))return;
+  var m=el('div','m bot');var s=el('div','steps3');
+  [['הודעה בוואטסאפ מגיעה עוד רגע'],['העוזר הדיגיטלי מציע שעה לשיחה'],['שיחה טלפונית קצרה, ללא זום']].forEach(function(x,i){var d=el('div');d.appendChild(el('b','',String(i+1)));d.appendChild(el('span','',x[0]));s.appendChild(d)});
+  m.appendChild(s);msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight;
+  var b=el('button','opt','לבחירת שעה ←');b.type='button';b.onclick=function(){location.hash='#s5'};opts.appendChild(b);
+  $('#restart').classList.add('on');
+  applyState();
+}
+function reset(){runId++;qi=0;busy=false;answered={};S.name='דנה';S.interest='בריאות וחיים';S.cover='אין לי';S.timing='עד 30 יום';S.matter='כיסוי טוב';S.pts={interest:3,cover:3,timing:3,matter:2};msgs.innerHTML='';opts.innerHTML='';$('#restart').classList.remove('on');$('#route').innerHTML='<small>המסלול</small>ענו על השאלות, והמסלול של הליד יתעדכן כאן.';updatePanel();applyState();ask()}
+$('#restart').onclick=reset;
+
+/* ---------- apply state to CRM / WhatsApp / AI ---------- */
+function applyState(){
+  var t=total(),g=grade(t);
+  $('#crmName').textContent=S.name;$('#crmAv').textContent=S.name.charAt(0);
+  $('#kvInt').textContent=S.interest;$('#kvCov').textContent=S.cover;$('#kvTim').textContent=S.timing;$('#kvMat').textContent=S.matter;
+  $('#ring').style.setProperty('--p',Math.round(t/MAX*100));$('#ringGr').textContent=g;$('#ringN').textContent=t;
+  var rg=$('#ringGr');rg.style.color=g==='A'?'var(--teal)':g==='B'?'#b9790d':'#64748b';
+  var tags=$('#crmTags');tags.innerHTML='';
+  [['דירוג '+g,g==='A'?'':g==='B'?' gold':' gray'],[S.interest,' navy'],[S.timing==='עד 30 יום'?'חידוש קרוב':'מועד גמיש',' gray'],['מקור: קמפיין','']].forEach(function(x){tags.appendChild(el('span','chip'+x[1],x[0]))});
+  $('#crmTask').textContent=TASK[g];
+  $$('#wa .nm').forEach(function(n){n.textContent=S.name});$$('#wa .it').forEach(function(n){n.textContent=S.interest});
+  aiReset();
+}
+
+/* ---------- WhatsApp sequence ---------- */
+var waDone=false;
+function waPlay(){if(waDone)return;waDone=true;$$('#wa .wm').forEach(function(m,i){setTimeout(function(){m.classList.add('in')},500+i*1100)})}
+
+/* ---------- calendar + AI agent ---------- */
+var DAYS=[['היום',['16:30','17:30','18:30']],['מחר',['10:00','13:30','16:00']],['מחרתיים',['09:30','12:00','15:30']]];
+var picked=null;
+function buildCal(root,conf,onPick){
+  var r=$(root);r.innerHTML='';
+  DAYS.forEach(function(d,di){var c=el('div','day');c.appendChild(el('b','',d[0]));d[1].forEach(function(t,ti){var b=el('button','slot',t);b.type='button';if(di===0&&ti===0)b.className+=' taken';b.onclick=function(){onPick(d[0],t,b)};c.appendChild(b)});r.appendChild(c)});
+}
+function confirmSlot(day,t){
+  picked=[day,t];
+  [['#days','#calConf'],['#days2','#calConf2']].forEach(function(p){$$('.slot',$(p[0])).forEach(function(b){b.classList.toggle('sel',b.textContent===t&&b.parentNode.firstChild.textContent===day)});var c=$(p[1]);c.textContent='✓ השיחה נקבעה: '+day+' ב-'+t+'. נתקשר אליך בטלפון, ותגיע תזכורת בוואטסאפ.';c.classList.add('on')});
+  $$('#wa .sl').forEach(function(n){n.textContent=t});
+}
+var aiM=$('#aiMsgs'),aiO=$('#aiOpts'),aiRun=0;
+async function aiReset(){
+  var id=++aiRun;aiM.innerHTML='';aiO.innerHTML='';
+  function addA(t,c){var m=el('div','m '+c,t);aiM.appendChild(m);aiM.scrollTop=aiM.scrollHeight}
+  var ty=el('div','m bot typing');ty.innerHTML='<i></i><i></i><i></i>';aiM.appendChild(ty);await wait(500);if(id!==aiRun)return;ty.remove();
+  addA('היי '+S.name+', כאן העוזר הדיגיטלי של מגן ביטוחים. ראיתי שביקשת בדיקה בנושא '+S.interest+'.','bot');
+  await wait(500);if(id!==aiRun)return;
+  addA('נקבע שיחה טלפונית קצרה עם הסוכן? איזו שעה נוחה?','bot');
+  DAYS.slice(0,2).forEach(function(d){d[1].slice(1,3).forEach(function(t){var b=el('button','opt',d[0]+' '+t);b.type='button';b.onclick=function(){aiO.innerHTML='';addA(d[0]+' '+t,'me');confirmSlot(d[0],t);setTimeout(function(){addA('סגור ✓ הסוכן יתקשר אליך '+d[0]+' ב-'+t+' (שיחה טלפונית, לא זום). שלחתי לך תזכורת בוואטסאפ.','bot')},550)};aiO.appendChild(b)})});
+}
+buildCal('#days','#calConf',function(d,t){aiO.innerHTML='';confirmSlot(d,t);var m=el('div','m me',d+' '+t);aiM.appendChild(m);var b=el('div','m bot','סגור ✓ הסוכן יתקשר אליך '+d+' ב-'+t+' (שיחה טלפונית, לא זום). שלחתי לך תזכורת בוואטסאפ.');aiM.appendChild(b);aiM.scrollTop=aiM.scrollHeight});
+buildCal('#days2','#calConf2',function(d,t){confirmSlot(d,t)});
+
+/* ---------- pipeline board ---------- */
+var COLS=['ליד חדש','שיחה נקבעה','שיחה ראשונה','מסלקה פנסיונית','הצעה נשלחה','ממתין לחתימה','פוליסה הופקה'];
+var OTHERS=[[['נועה ק.','C'],['רוני ל.','B']],[['איתי מ.','A']],[['מיכל ש.','B']],[['אורי ד.','A']],[['יעל ב.','A']],[['תומר ר.','B']],[['שרית ג.','A']]];
+var pos=0,board=$('#board');
+function gcol(g){return g==='A'?'#0f766e':g==='B'?'#d99a1c':'#94a3b8'}
+function drawBoard(scroll){
+  board.innerHTML='';var g=grade(total());
+  COLS.forEach(function(c,i){
+    var col=el('div','col'+(i===6?' k':''));var n=OTHERS[i].length+(i===pos?1:0);
+    var h=el('h4','',c);h.appendChild(el('em','',String(n)));col.appendChild(h);
+    OTHERS[i].forEach(function(o){var cd=el('div','card');var b=el('b','',o[0]);var gp=el('span','gp',o[1]);gp.style.background=gcol(o[1]);b.appendChild(gp);cd.appendChild(b);cd.appendChild(el('small','',c==='ליד חדש'?'עכשיו':'בטיפול'));col.appendChild(cd)});
+    if(i===pos){var cd=el('div','card me');var b=el('b','',S.name);var gp=el('span','gp',g);gp.style.background=gcol(g);b.appendChild(gp);cd.appendChild(b);cd.appendChild(el('small','',S.interest));col.appendChild(cd)}
+    board.appendChild(col);
+  });
+  $('#advLbl').textContent='הליד שלכם: '+COLS[pos];
+  $('#signal').classList.toggle('on',pos===6);
+  var a=$('#adv');if(pos===6){a.textContent='להתחיל מחדש ↺'}else{a.textContent='קדמו את הליד שלב ←'}
+  if(scroll){var mine=$('.card.me',board);if(mine)mine.parentNode.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+}
+$('#adv').onclick=function(){pos=pos>=6?0:pos+1;drawBoard(true)};
+
+/* ---------- compare bars ---------- */
+
+/* ---------- keyboard: arrows jump between stations ---------- */
+addEventListener('keydown',function(e){
+  if(e.target.tagName==='INPUT')return;
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  var ids=['top','s1','s2','s3','s4','s5','s6','cmp','cta'];var y=scrollY+120,cur=0;
+  ids.forEach(function(id,i){if($('#'+id).offsetTop<=y)cur=i});
+  var nx=e.key==='ArrowLeft'?Math.min(ids.length-1,cur+1):Math.max(0,cur-1);
+  $('#'+ids[nx]).scrollIntoView({behavior:'smooth'});
+});
+
+/* init */
+updatePanel();applyState();drawBoard();
+var started=false;
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting&&!started){started=true;ask()}},{threshold:.25}).observe($('#s2 .phone'));
+})();
+</script>
+</body>
+</html>
