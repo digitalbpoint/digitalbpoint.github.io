@@ -1,0 +1,22 @@
+name: unpack-journey-ad
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: add station 1 ad image (journey page)
+        run: |
+          set -e
+          base64 -d payload-journey-ad/journey-ad.b64 > insurance-demo-lp/assets/journey-ad.jpg
+          echo "635ea70c02bb438ed5ab3e93231fb81e68db46dc1e0f6d57a1725a773bd4d5a7  insurance-demo-lp/assets/journey-ad.jpg" | sha256sum -c
+          git rm -rq payload-journey-ad
+          git rm -q .github/workflows/unpack-journey-ad.yml
+          git config user.name "digitalbpoint"
+          git config user.email "dbreakpoint@gmail.com"
+          git add -A
+          git commit -m "insurance-demo-lp: add station 1 ad image (assets/journey-ad.jpg)"
+          git push
