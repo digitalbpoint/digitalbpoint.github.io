@@ -99,7 +99,8 @@ h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1.1}
 .res .big .cur{font-size:.45em;color:#fff;opacity:.85}
 .res .big{white-space:nowrap}
 @media (max-width:420px){.res .big{font-size:40px}}
-.rng{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.rng{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.rng>*{min-width:0}
 .rng .sep{font-weight:800;color:var(--mut);font-size:15px}
 .inwrap .pre{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap;padding-inline-start:6px}
 .opt{display:inline-block;font-size:12px;font-weight:800;color:var(--teal);background:rgba(20,184,166,.12);border-radius:6px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
