@@ -209,7 +209,7 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
 .mail i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e3ecf7;color:#10407a}
 .mail b{display:block;font-size:15px}
 
-/* AI agent + calendar */
+/* scheduling chat + calendar */
 .duo{display:grid;gap:26px;align-items:start}
 .cal{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 24px 48px -30px rgba(6,20,42,.5);overflow:hidden}
 .cal-h{padding:14px 18px;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800;font-size:15px}
@@ -270,6 +270,29 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
 .ctrl{margin-top:24px;padding:18px 22px;border-radius:18px;background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.4);font-weight:700;font-size:17px;line-height:1.5}
 .ctrl b{color:var(--gold)}
 
+.gad{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fbeee6 0%,#f3edf8 48%,#e3f3ef 100%)}
+.gad::before,.gad::after{display:none}
+.gad-blob{position:absolute;border-radius:50%;filter:blur(2px)}
+.gad-blob.b-a{width:170px;height:170px;background:#f7d9cc;opacity:.55;top:-55px;right:-50px}
+.gad-blob.b-b{width:150px;height:150px;background:#cfeae3;opacity:.7;bottom:-45px;left:-45px}
+.gad-blob.b-c{width:90px;height:90px;background:#e6dcf3;opacity:.7;top:42%;left:-40px}
+.gad-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:18px 16px}
+.gad-ic{width:92px;height:92px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;box-shadow:0 12px 26px -16px rgba(60,80,110,.45)}
+.gad-ic svg{position:static;width:58px;height:auto;opacity:1;margin:0}
+.gad-h{font-size:23px;line-height:1.2;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:4px}
+.gad-s{font-size:13.5px;color:#4d5d72;font-weight:600}
+.gad-btn{margin-top:6px;background:var(--navy);color:#fff;font-weight:800;font-size:14px;padding:10px 26px;border-radius:999px;box-shadow:0 10px 20px -12px rgba(7,26,51,.6)}
+
+.out{padding:90px 0;background:var(--bg)}
+.out-grid{display:grid;gap:16px;margin-top:34px}
+.oc{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:0 14px 30px -22px rgba(6,20,42,.35)}
+.oc i{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:#e6f6f4;color:var(--teal);margin-bottom:16px}
+.oc i svg{width:26px;height:26px}
+.oc h3{font-size:21px;margin-bottom:8px}
+.oc p{font-size:16px;color:var(--ink2);line-height:1.5}
+@media (min-width:640px){.out-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:1040px){.out-grid{grid-template-columns:repeat(4,1fr)}}
+
 /* CTA */
 .cta{padding:90px 0;background:var(--bg)}
 .cta-card{background:#fff;border-radius:30px;box-shadow:0 40px 80px -40px rgba(6,20,42,.55);padding:34px 22px;display:grid;gap:28px;align-items:center;border:1px solid var(--line)}
@@ -318,7 +341,7 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
       <p class="lead">לא עוד לידים שמתקשרים אליהם בחושך. שש תחנות, מערכת אחת, וכל תחנה בודקת דבר אחד: שהאדם שמולך באמת מתקדם לעסקה.</p>
       <div class="hero-cta">
         <a class="btn" href="#s1">מתחילים את המסע <span aria-hidden="true">←</span></a>
-        <a class="ghost" href="#cmp">כמה עולה ליד, ומה מקבלים</a>
+        <a class="ghost" href="#cmp">מה מקבלים בכל רמה</a>
       </div>
     </div>
     <div class="path rv" aria-label="שש התחנות">
@@ -326,7 +349,7 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
       <a href="#s2"><b>2</b><span>דף ושאלון חכם<small>מסנן ומדרג, שאלה אחת בכל פעם</small></span></a>
       <a href="#s3"><b>3</b><span>ליד ב-CRM עם ציון<small>נכנס מדורג, מוכן לטיפול</small></span></a>
       <a href="#s4"><b>4</b><span>הודעות שבונות אמון<small>וואטסאפ ומייל עד השיחה</small></span></a>
-      <a href="#s5"><b>5</b><span>סוכן AI קובע שיחה<small>שיחה טלפונית, ואז המסלקה</small></span></a>
+      <a href="#s5"><b>5</b><span>המערכת קובעת שיחה<small>שיחה טלפונית, ואז המסלקה</small></span></a>
       <a href="#s6"><b>6</b><span>סגירה והקמפיין לומד<small>הצעה, חתימה, פוליסה, ואות חוזר</small></span></a>
     </div>
   </div>
@@ -349,9 +372,16 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
       <div class="phone"><div class="screen">
         <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
         <div class="ad-h"><div class="av">מ</div><div><b>מגן ביטוחים</b><small>ממומן</small></div></div>
-        <div class="ad-t">מחפשים ביטוח שמתאים לכם באמת? בדיקה קצרה ומסודרת, בלי התחייבות.</div>
-        <div class="adimg" id="adImage"><svg viewBox="0 0 200 220" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M100 10 184 40v60c0 52-35 90-84 108C51 190 16 152 16 100V40z" fill="#ffffff12"/><path d="M62 108 89 135 140 82" stroke="#f2b544" stroke-width="12"/></svg></div>
-        <div class="ad-cta"><div><b>בדיקה חינם</b><small>insurance.example</small></div><span>לבדיקה ←</span></div>
+                <div class="adimg gad" id="adImage">
+          <i class="gad-blob b-a"></i><i class="gad-blob b-b"></i><i class="gad-blob b-c"></i>
+          <div class="gad-in">
+            <div class="gad-ic"><svg viewBox="0 0 64 72" fill="none" aria-hidden="true"><path d="M32 3 59 13v22c0 17-11.5 29.5-27 34C16.5 64.5 5 52 5 35V13z" fill="#fff" stroke="#5fb3a6" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="20" width="24" height="30" rx="3" fill="#eaf4fb" stroke="#8fb8d8" stroke-width="2.2"/><path d="M25 28h14M25 34h14M25 40h8" stroke="#8fb8d8" stroke-width="2.2" stroke-linecap="round"/><circle cx="43" cy="49" r="8" fill="#f2b544"/><path d="m39.5 49 2.5 2.5 4.5-5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <b class="gad-h">מחפשים ביטוח<br>שמתאים לכם באמת?</b>
+            <span class="gad-s">בדיקה קצרה ומסודרת, בלי התחייבות.</span>
+            <span class="gad-btn">לבדיקה חינם</span>
+          </div>
+        </div>
+        <div class="ad-cta"><div><b>בדיקה חינם</b><small>מגן ביטוחים</small></div><span>לבדיקה ←</span></div>
         <div class="ad-r"><span>♡ 214</span><span>💬 18</span><span>↗ שיתוף</span></div>
       </div></div>
     </div>
@@ -462,21 +492,21 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
   </div>
 </section>
 
-<!-- 5 AI AGENT + CALL -->
+<!-- 5 SCHEDULING + CALL -->
 <section class="st" id="s5" data-i="5">
   <div class="wrap">
     <div class="rv" style="max-width:760px;margin-bottom:40px">
-      <span class="num">5</span><span class="kick">תחנה 5 · סוכן AI ושיחה</span>
-      <h2>סוכן AI קובע את השיחה. <span style="color:var(--teal)">הסוכן קם לשיחות חמות.</span></h2>
+      <span class="num">5</span><span class="kick">תחנה 5 · תיאום השיחה</span>
+      <h2>המערכת קובעת את השיחה. <span style="color:var(--teal)">הסוכן קם לשיחות חמות.</span></h2>
       <p class="lead">סוכן דיגיטלי מדבר עם הליד, בודק שהוא רלוונטי ומתאם שיחה טלפונית בשעה שנוחה לו. בלי רדיפה, בלי טלפונים סרק. שיחה טלפונית, לא זום. נסו לבחור שעה.</p>
     </div>
     <div class="duo">
       <div class="rv">
         <div class="phone"><div class="screen">
           <div class="sbar"><span>9:41</span><span>●●● 5G</span></div>
-          <div class="chat-top"><div class="row"><div class="av" style="background:linear-gradient(135deg,var(--gold),#d99a1c);color:var(--navy)">AI</div><div><b>העוזר הדיגיטלי</b><small>● מתאם שיחה</small></div></div></div>
-          <div class="msgs" id="aiMsgs"></div>
-          <div class="opts" id="aiOpts"></div>
+          <div class="chat-top"><div class="row"><div class="av" style="background:linear-gradient(135deg,var(--gold),#d99a1c);color:var(--navy)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-3.3-.7L3 21l1.8-5.2A8.3 8.3 0 0 1 3.6 11 8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg></div><div><b>העוזר הדיגיטלי</b><small>● מתאם שיחה</small></div></div></div>
+          <div class="msgs" id="scMsgs"></div>
+          <div class="opts" id="scOpts"></div>
         </div></div>
       </div>
       <div class="rv">
@@ -527,14 +557,28 @@ h3{font-size:19px;line-height:1.25;letter-spacing:-.01em}
   <div class="wrap">
     <span class="eyebrow">ליד זול מול ליד מסונן</span>
     <h2 class="rv">לא כל ליד שווה אותו דבר</h2>
-    <p class="lead rv" style="max-width:720px">ליד של 15 שקלים נראה נהדר בדוח, עד שמתקשרים אליו. ככל שהסינון והחימום חזקים יותר, הליד מגיע לשיחה כשהוא מוכן.</p>
+    <p class="lead rv" style="max-width:720px">ליד זול נראה נהדר בדוח, עד שמתקשרים אליו. ככל שהסינון והחימום חזקים יותר, הליד מגיע לשיחה כשהוא מוכן.</p>
     <div class="ladder">
-      <div class="rung rv"><div class="pr"><span dir="ltr">15–20</span><small>₪</small></div><h3>ליד מטופס רגיל</h3><p>כל מי שהשאיר פרטים נכנס. אין סינון, והצוות מתקשר לכולם.</p><div class="bar"><i data-w="18"></i></div></div>
-      <div class="rung rv"><div class="pr"><span dir="ltr">50</span><small>₪</small></div><h3>ליד מסונן</h3><p>שאלון חכם מוריד את מי שלא רלוונטי, ופחות רעש מגיע לסוכן.</p><div class="bar"><i data-w="42"></i></div></div>
-      <div class="rung rv"><div class="pr"><span dir="ltr">100–120</span><small>₪</small></div><h3>ליד מדורג</h3><p>שאלון, ציון והודעות חימום. הסוכן יודע עם מי הוא מדבר לפני שהוא מרים טלפון.</p><div class="bar"><i data-w="72"></i></div></div>
-      <div class="rung top rv"><div class="pr"><span dir="ltr">200–250</span><small>₪</small></div><h3>ליד חם, שיחה מתואמת</h3><p>סוכן AI כבר תיאם שיחה טלפונית. הסוכן מגיע לשיחה עם אדם שמחכה לו.</p><div class="bar"><i data-w="100"></i></div></div>
+      <div class="rung rv"><h3>ליד מטופס רגיל</h3><p>כל מי שהשאיר פרטים נכנס. אין סינון, והצוות מתקשר לכולם.</p><div class="bar"><i data-w="18"></i></div></div>
+      <div class="rung rv"><h3>ליד מסונן</h3><p>שאלון חכם מוריד את מי שלא רלוונטי, ופחות רעש מגיע לסוכן.</p><div class="bar"><i data-w="42"></i></div></div>
+      <div class="rung rv"><h3>ליד מדורג</h3><p>שאלון, ציון והודעות חימום. הסוכן יודע עם מי הוא מדבר לפני שהוא מרים טלפון.</p><div class="bar"><i data-w="72"></i></div></div>
+      <div class="rung top rv"><h3>ליד חם, שיחה מתואמת</h3><p>המערכת כבר תיאמה שיחה טלפונית. הסוכן מגיע לשיחה עם אדם שמחכה לו.</p><div class="bar"><i data-w="100"></i></div></div>
     </div>
     <div class="ctrl rv"><b>הסוכן שולט.</b> מתחילים ברמה אחת, ומשביחים בהדרגה ככל שרואים תוצאות. כל שקל הולך ללידים שמתאימים לעסק.</div>
+  </div>
+</section>
+
+<!-- OUTCOME -->
+<section class="out" id="out">
+  <div class="wrap">
+    <span class="kick">התוצאה</span>
+    <h2 class="rv">מה מקבלים <span style="color:var(--teal)">בסוף</span></h2>
+    <div class="out-grid">
+      <div class="oc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15.5 2 2 4-4"/></svg></i><h3>שיחה מתואמת ביומן</h3><p>לא סתם ליד. שיחה שכבר קבועה ביומן שלכם.</p></div>
+      <div class="oc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.4 8.4-8 9.5C7.4 20.4 4 17 4 12V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></i><h3>ליד שעומד בכל הקריטריונים</h3><p>ליד מדורג, עם אחוז המרה גבוה.</p></div>
+      <div class="oc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><h3>גם כמות וגם איכות</h3><p>הלידים מדורגים, כך שמגיעים אליכם גם בכמות וגם באיכות, ואחוז הסגירה בסוף טוב.</p></div>
+      <div class="oc rv"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><h3>מערכת אוטומטית להנפקת פוליסות</h3><p>יציבה וצפויה, שאפשר לגדול איתה כל חודש מחדש.</p></div>
+    </div>
   </div>
 </section>
 
@@ -565,8 +609,6 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
-/* optional real ad image: drop assets/journey-ad.jpg and it appears */
-(function(){var im=new Image();im.onload=function(){var a=$('#adImage');a.style.backgroundImage='url(assets/journey-ad.jpg)';var s=$('svg',a);if(s)s.style.display='none'};im.src='assets/journey-ad.jpg'})();
 
 /* reveal + active station */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('rung')){var b=$('i',e.target);b.style.width=b.dataset.w+'%'}if(e.target.id==='waWrap'||e.target.contains($('#wa')))waPlay()}})},{threshold:.15});
@@ -655,7 +697,7 @@ async function finish(id){
 function reset(){runId++;qi=0;busy=false;answered={};S.name='דנה';S.interest='בריאות וחיים';S.cover='אין לי';S.timing='עד 30 יום';S.matter='כיסוי טוב';S.pts={interest:3,cover:3,timing:3,matter:2};msgs.innerHTML='';opts.innerHTML='';$('#restart').classList.remove('on');$('#route').innerHTML='<small>המסלול</small>ענו על השאלות, והמסלול של הליד יתעדכן כאן.';updatePanel();applyState();ask()}
 $('#restart').onclick=reset;
 
-/* ---------- apply state to CRM / WhatsApp / AI ---------- */
+/* ---------- apply state to CRM / WhatsApp / scheduling chat ---------- */
 function applyState(){
   var t=total(),g=grade(t);
   $('#crmName').textContent=S.name;$('#crmAv').textContent=S.name.charAt(0);
@@ -666,14 +708,14 @@ function applyState(){
   [['דירוג '+g,g==='A'?'':g==='B'?' gold':' gray'],[S.interest,' navy'],[S.timing==='עד 30 יום'?'חידוש קרוב':'מועד גמיש',' gray'],['מקור: קמפיין','']].forEach(function(x){tags.appendChild(el('span','chip'+x[1],x[0]))});
   $('#crmTask').textContent=TASK[g];
   $$('#wa .nm').forEach(function(n){n.textContent=S.name});$$('#wa .it').forEach(function(n){n.textContent=S.interest});
-  aiReset();
+  scReset();
 }
 
 /* ---------- WhatsApp sequence ---------- */
 var waDone=false;
 function waPlay(){if(waDone)return;waDone=true;$$('#wa .wm').forEach(function(m,i){setTimeout(function(){m.classList.add('in')},500+i*1100)})}
 
-/* ---------- calendar + AI agent ---------- */
+/* ---------- calendar + scheduling chat ---------- */
 var DAYS=[['היום',['16:30','17:30','18:30']],['מחר',['10:00','13:30','16:00']],['מחרתיים',['09:30','12:00','15:30']]];
 var picked=null;
 function buildCal(root,conf,onPick){
@@ -685,17 +727,17 @@ function confirmSlot(day,t){
   [['#days','#calConf'],['#days2','#calConf2']].forEach(function(p){$$('.slot',$(p[0])).forEach(function(b){b.classList.toggle('sel',b.textContent===t&&b.parentNode.firstChild.textContent===day)});var c=$(p[1]);c.textContent='✓ השיחה נקבעה: '+day+' ב-'+t+'. נתקשר אליך בטלפון, ותגיע תזכורת בוואטסאפ.';c.classList.add('on')});
   $$('#wa .sl').forEach(function(n){n.textContent=t});
 }
-var aiM=$('#aiMsgs'),aiO=$('#aiOpts'),aiRun=0;
-async function aiReset(){
-  var id=++aiRun;aiM.innerHTML='';aiO.innerHTML='';
-  function addA(t,c){var m=el('div','m '+c,t);aiM.appendChild(m);aiM.scrollTop=aiM.scrollHeight}
-  var ty=el('div','m bot typing');ty.innerHTML='<i></i><i></i><i></i>';aiM.appendChild(ty);await wait(500);if(id!==aiRun)return;ty.remove();
+var scM=$('#scMsgs'),scO=$('#scOpts'),scRun=0;
+async function scReset(){
+  var id=++scRun;scM.innerHTML='';scO.innerHTML='';
+  function addA(t,c){var m=el('div','m '+c,t);scM.appendChild(m);scM.scrollTop=scM.scrollHeight}
+  var ty=el('div','m bot typing');ty.innerHTML='<i></i><i></i><i></i>';scM.appendChild(ty);await wait(500);if(id!==scRun)return;ty.remove();
   addA('היי '+S.name+', כאן העוזר הדיגיטלי של מגן ביטוחים. ראיתי שביקשת בדיקה בנושא '+S.interest+'.','bot');
-  await wait(500);if(id!==aiRun)return;
+  await wait(500);if(id!==scRun)return;
   addA('נקבע שיחה טלפונית קצרה עם הסוכן? איזו שעה נוחה?','bot');
-  DAYS.slice(0,2).forEach(function(d){d[1].slice(1,3).forEach(function(t){var b=el('button','opt',d[0]+' '+t);b.type='button';b.onclick=function(){aiO.innerHTML='';addA(d[0]+' '+t,'me');confirmSlot(d[0],t);setTimeout(function(){addA('סגור ✓ הסוכן יתקשר אליך '+d[0]+' ב-'+t+' (שיחה טלפונית, לא זום). שלחתי לך תזכורת בוואטסאפ.','bot')},550)};aiO.appendChild(b)})});
+  DAYS.slice(0,2).forEach(function(d){d[1].slice(1,3).forEach(function(t){var b=el('button','opt',d[0]+' '+t);b.type='button';b.onclick=function(){scO.innerHTML='';addA(d[0]+' '+t,'me');confirmSlot(d[0],t);setTimeout(function(){addA('סגור ✓ הסוכן יתקשר אליך '+d[0]+' ב-'+t+' (שיחה טלפונית, לא זום). שלחתי לך תזכורת בוואטסאפ.','bot')},550)};scO.appendChild(b)})});
 }
-buildCal('#days','#calConf',function(d,t){aiO.innerHTML='';confirmSlot(d,t);var m=el('div','m me',d+' '+t);aiM.appendChild(m);var b=el('div','m bot','סגור ✓ הסוכן יתקשר אליך '+d+' ב-'+t+' (שיחה טלפונית, לא זום). שלחתי לך תזכורת בוואטסאפ.');aiM.appendChild(b);aiM.scrollTop=aiM.scrollHeight});
+buildCal('#days','#calConf',function(d,t){scO.innerHTML='';confirmSlot(d,t);var m=el('div','m me',d+' '+t);scM.appendChild(m);var b=el('div','m bot','סגור ✓ הסוכן יתקשר אליך '+d+' ב-'+t+' (שיחה טלפונית, לא זום). שלחתי לך תזכורת בוואטסאפ.');scM.appendChild(b);scM.scrollTop=scM.scrollHeight});
 buildCal('#days2','#calConf2',function(d,t){confirmSlot(d,t)});
 
 /* ---------- pipeline board ---------- */
