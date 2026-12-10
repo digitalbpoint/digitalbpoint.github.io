@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>כמה דם חדש השיווק יכול להוסיף לך? | Digital Breakpoint</title>
-<meta name="description" content="מחשבון פשוט ב-4 שאלות: כמה לקוחות חדשים השיווק יכול להוסיף לסוכן ביטוח בחודש, ובאיזו עלות.">
+<title>כמה הכנסה המנגנון יכול להוסיף לך? | Digital Breakpoint</title>
+<meta name="description" content="מחשבון פשוט: כמה הכנסה המנגנון שלנו יכול להוסיף לסוכן ביטוח מלקוחות חדשים ומהתיק הקיים, בחודש ובשנה.">
 <meta name="theme-color" content="#071a33">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
 <style>
+
 :root{--navy:#071a33;--navy2:#0c2a4d;--teal:#0f766e;--teal2:#14b8a6;--gold:#f2b544;--gold2:#ffd37a;--ink:#0d1b2e;--ink2:#46566b;--mut:#6b7a8d;--line:#e3e9ef;--bg:#f5f8fa;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;overflow-x:hidden}
@@ -93,11 +94,28 @@ h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1.1}
   .card{padding:28px 26px}
   .res{position:sticky;top:20px;padding:34px 28px}
 }
+
+/* v2 additions */
+.res .big .cur{font-size:.45em;color:#fff;opacity:.85}
+.res .big{white-space:nowrap}
+@media (max-width:420px){.res .big{font-size:40px}}
+.rng{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.rng .sep{font-weight:800;color:var(--mut);font-size:15px}
+.inwrap .pre{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap;padding-inline-start:6px}
+.opt{display:inline-block;font-size:12px;font-weight:800;color:var(--teal);background:rgba(20,184,166,.12);border-radius:6px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
+.sub2{font-size:15px;font-weight:800;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.16);color:var(--gold2)}
+.split{display:grid;gap:10px;margin-top:10px;text-align:right}
+.sp{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px}
+.sp h3{font-size:16px;font-weight:900;margin-bottom:6px}
+.sp .row{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:rgba(255,255,255,.85);padding:3px 0}
+.sp .row b{color:#fff;font-weight:900;white-space:nowrap}
+.grow{margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(20,184,166,.16);border:1px solid rgba(20,184,166,.45);font-size:15px;line-height:1.5;text-align:right}
+.grow b{color:var(--gold2)}
 </style>
 </head>
 <body id="top">
 <header class="hdr"><div class="wrap">
-  <a class="logo" href="journey.html"><i>DB</i><span>Digital Breakpoint<small>מחשבון דם חדש</small></span></a>
+  <a class="logo" href="journey.html"><i>DB</i><span>Digital Breakpoint<small>מחשבון הכנסה</small></span></a>
   <a class="lnk" href="journey.html">למסע הליד</a>
 </div></header>
 
@@ -105,74 +123,103 @@ h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1.1}
 <section class="hero">
   <i class="bl b1" aria-hidden="true"></i><i class="bl b2" aria-hidden="true"></i>
   <div class="wrap">
-    <span class="eyebrow">מחשבון פשוט · 4 שאלות</span>
-    <h1>כמה <em>דם חדש</em> השיווק יכול להוסיף לך בחודש?</h1>
-    <p>עונים על 4 שאלות קצרות, ומקבלים טווח של לקוחות חדשים שהשיווק יכול להוסיף לך בחודש, ואת העלות המשוערת.</p>
+    <span class="eyebrow">מחשבון פשוט</span>
+    <h1>כמה הכנסה <em>המנגנון שלנו</em> יכול להוסיף לך?</h1>
+    <p>מלקוחות חדשים שמגיעים דרך משפך השיווק, ומהתיק הקיים שלך. עונים על כמה שאלות קצרות ומקבלים טווח של הכנסה נוספת בחודש ובשנה.</p>
   </div>
 </section>
 
 <div class="wrap calc">
   <form class="card" id="form" novalidate autocomplete="off">
     <h2>הנתונים שלך</h2>
-    <p class="hint">הערכים כרגע הם דוגמה. מחליפים אותם בנתונים שלך, והתוצאה מתעדכנת מיד.</p>
+    <p class="hint">הערכים כרגע הם ברירת מחדל. אפשר לשנות כל אחד מהם, והתוצאה מתעדכנת מיד.</p>
 
     <div class="q">
-      <label for="q-active"><span class="n">1</span>כמה לקוחות פעילים יש לך?</label>
-      <div class="inwrap"><input id="q-active" type="number" inputmode="numeric" min="0" step="1" value="500"><span class="unit">לקוחות</span></div>
+      <label for="q-today"><span class="n">1</span>כמה לקוחות חדשים אתה סוגר בחודש היום?</label>
+      <div class="inwrap"><input id="q-today" type="number" inputmode="numeric" min="0" step="1" value="3"><span class="unit">בחודש</span></div>
+      <small>נקודת ההשוואה שלך. המספר הזה לא יורד מהתוצאה.</small>
     </div>
 
     <div class="q">
-      <label for="q-closed"><span class="n">2</span>כמה לקוחות חדשים אתה סוגר בחודש היום?</label>
-      <div class="inwrap"><input id="q-closed" type="number" inputmode="numeric" min="0" step="1" value="3"><span class="unit">בחודש</span></div>
-    </div>
-
-    <div class="q">
-      <label for="q-price"><span class="n">3</span>כמה אתה משלם היום על ליד (בערך)?</label>
-      <div class="inwrap"><input id="q-price" type="number" inputmode="numeric" min="0" step="1" value="20"><span class="unit">₪ לליד</span></div>
-      <div class="chips" id="priceChips" role="group" aria-label="רמות מחיר לליד">
-        <button type="button" class="chip" data-price="18"><span class="num">15–20</span> ₪</button>
-        <button type="button" class="chip" data-price="50">כ-<span class="num">50</span> ₪</button>
-        <button type="button" class="chip" data-price="110"><span class="num">100–120</span> ₪</button>
-        <button type="button" class="chip" data-price="225"><span class="num">200–250</span> ₪</button>
+      <label><span class="n">2</span>כמה שיחות מתואמות המנגנון מביא לך בחודש?</label>
+      <div class="rng">
+        <div class="inwrap"><span class="pre">מ־</span><input id="q-calls-lo" type="number" inputmode="numeric" min="0" step="1" value="20" aria-label="שיחות מתואמות בחודש, מ"></div>
+        <span class="sep">עד</span>
+        <div class="inwrap"><input id="q-calls-hi" type="number" inputmode="numeric" min="0" step="1" value="40" aria-label="שיחות מתואמות בחודש, עד"><span class="unit">בחודש</span></div>
       </div>
+      <small>שיחות טלפון שכבר נקבעו עם אנשים שעברו סינון במשפך השיווק.</small>
     </div>
 
     <div class="q">
-      <label for="q-cap"><span class="n">4</span>כמה לידים אתה מסוגל לטפל בחודש?</label>
-      <div class="inwrap"><input id="q-cap" type="number" inputmode="numeric" min="0" step="1" value="60"><span class="unit">לידים בחודש</span></div>
+      <label><span class="n">3</span>מה אחוז הסגירה הצפוי בשיחות מתואמות ומסוננות?</label>
+      <div class="rng">
+        <div class="inwrap"><span class="pre">מ־</span><input id="q-cr-lo" type="number" inputmode="decimal" min="0" max="100" step="1" value="20" aria-label="אחוז סגירה, מ"><span class="unit">%</span></div>
+        <span class="sep">עד</span>
+        <div class="inwrap"><input id="q-cr-hi" type="number" inputmode="decimal" min="0" max="100" step="1" value="30" aria-label="אחוז סגירה, עד"><span class="unit">%</span></div>
+      </div>
+      <small>אחוז הסגירה על שיחות שכבר נקבעו, לא על פניות ראשוניות.</small>
+    </div>
+
+    <div class="q">
+      <label for="q-prem"><span class="n">4</span>כמה שווה לקוח בממוצע בפרמיה חודשית?</label>
+      <div class="inwrap"><input id="q-prem" type="number" inputmode="numeric" min="0" step="10" value="300"><span class="unit">₪ לחודש</span></div>
+      <small>הפרמיה החודשית הממוצעת של לקוח, בביטוחי חיים ובריאות.</small>
+    </div>
+
+    <div class="q">
+      <label for="q-active"><span class="n">5</span>כמה לקוחות פעילים יש לך? <span class="opt">רשות</span></label>
+      <div class="inwrap"><input id="q-active" type="number" inputmode="numeric" min="0" step="1" value="500"><span class="unit">לקוחות</span></div>
+      <small>התיק הקיים שלך. אפשר להשאיר 0 ולראות רק את הלקוחות החדשים.</small>
+    </div>
+
+    <div class="q">
+      <label for="q-share"><span class="n">6</span>איזה אחוז מהם יכול לעבור בדיקת פוליסה ומינוי סוכן דרך המנגנון? <span class="opt">רשות</span></label>
+      <div class="inwrap"><input id="q-share" type="number" inputmode="decimal" min="0" max="100" step="1" value="10"><span class="unit">%</span></div>
+      <small>לקוחות קיימים שמעבירים אליך את הטיפול בפוליסה שכבר יש להם.</small>
     </div>
   </form>
 
   <section class="res" aria-live="polite">
-    <div class="t">השיווק יכול להוסיף לך בחודש</div>
-    <div class="big" id="o-added">0</div>
-    <div class="sub">לקוחות חדשים · <span style="color:var(--gold)">דם חדש</span></div>
-    <div class="cost">עלות משוערת ללידים: <b id="o-cost">0 ₪</b> בחודש</div>
-    <div class="meta" id="o-meta"></div>
+    <div class="t">המנגנון יכול להוסיף לך בחודש הראשון</div>
+    <div class="big" id="o-m1"><span id="o-m1n">0</span> <span class="cur">₪</span></div>
+    <div class="sub">הכנסה נוספת</div>
+    <div class="cost">ובשנה הראשונה: <b id="o-year">0 ₪</b></div>
+
+    <div class="split">
+      <div class="sp">
+        <h3>לקוחות חדשים</h3>
+        <div class="row"><span>לקוחות חדשים שהמנגנון מוסיף בחודש</span><b id="o-new">0</b></div>
+        <div class="row"><span>עמלה חד־פעמית על הלקוחות של החודש</span><b id="o-once">0 ₪</b></div>
+        <div class="row"><span>נפרעים חודשיים מהלקוחות של החודש</span><b id="o-nip">0 ₪</b></div>
+      </div>
+      <div class="sp">
+        <h3>התיק הקיים · מינוי סוכן</h3>
+        <div class="row"><span>לקוחות קיימים שעוברים אליך</span><b id="o-pf-n">0</b></div>
+        <div class="row"><span>הכנסה חודשית ממינוי סוכן</span><b id="o-pf">0 ₪</b></div>
+      </div>
+    </div>
+
+    <div class="grow" id="o-grow"></div>
+    <div class="meta" id="o-today"></div>
     <div class="disc">הערכה, לא התחייבות</div>
-    <div class="note" id="o-note" hidden></div>
   </section>
 </div>
 
 <section class="assume" id="assume">
   <div class="wrap">
     <span class="eyebrow" style="color:var(--teal)">שקיפות מלאה</span>
-    <h2>ההנחות שלנו</h2>
-    <p class="lead">החישוב נשען על רמות הלידים לפי מחיר. את הרמה שבה אתה נמצא היום מזהים לפי המחיר שהזנת (מסומנת בטבלה).</p>
-    <table class="tbl">
-      <thead><tr><th>רמת ליד</th><th>מחיר לליד</th><th>אחוז סגירה משוער</th></tr></thead>
-      <tbody id="tierRows"></tbody>
-    </table>
-
+    <h2>איך מחשבים</h2>
+    <p class="lead">החישוב מבוסס על עמלות מקובלות בביטוחי חיים ובריאות, ועל הנתונים שהזנת.</p>
     <ol class="how">
-      <li><i>1</i><span><b>פוטנציאל:</b> כמה לידים אתה מסוגל לטפל בחודש × אחוז הסגירה של רמת השיווק.</span></li>
-      <li><i>2</i><span><b>רמות השיווק:</b> הרמות המסוננות, מהרמה שבה אתה נמצא היום ומעלה. אם אתה כבר ברמה העליונה, רק היא. לכן הטווח לא יורד לרמה זולה יותר ממה שאתה קונה היום.</span></li>
-      <li><i>3</i><span><b>דם חדש שנוסף:</b> הפוטנציאל פחות הלקוחות החדשים שאתה סוגר היום. אם יוצא מספר שלילי, מציגים 0.</span></li>
-      <li><i>4</i><span><b>הטווח:</b> הקצה הנמוך הוא הרמה הזולה מבין רמות השיווק, והקצה הגבוה הוא הרמה היקרה.</span></li>
-      <li><i>5</i><span><b>עלות משוערת:</b> כמה לידים אתה מסוגל לטפל בחודש × מחיר הליד ברמת השיווק.</span></li>
-      <li><i>6</i><span><b>לקוחות פעילים:</b> לא נכנסים לחישוב. הם נאספים כדי להבין את גודל הסוכנות.</span></li>
+      <li><i>1</i><span><b>לקוחות חדשים בחודש:</b> שיחות מתואמות בחודש × אחוז הסגירה בשיחות האלה. הקצה הנמוך של הטווח הוא השיחות הנמוכות × הסגירה הנמוכה, והקצה הגבוה הוא הגבוהים.</span></li>
+      <li><i>2</i><span><b>עמלה חד־פעמית:</b> בערך פי 8 מהפרמיה החודשית לכל לקוח חדש. לקוח עם פרמיה של 300 ₪ לחודש מביא כ־2,400 ₪ עמלה חד־פעמית.</span></li>
+      <li><i>3</i><span><b>נפרעים:</b> 20%–25% מהפרמיה החודשית, כל חודש, לכל לקוח חדש שנשאר.</span></li>
+      <li><i>4</i><span><b>מינוי סוכן בתיק הקיים:</b> לקוחות פעילים × האחוז שיעבור אליך × כ־25% מהפרמיה החודשית, כל חודש.</span></li>
+      <li><i>5</i><span><b>חודש ראשון:</b> העמלה החד־פעמית והנפרעים של הלקוחות החדשים של החודש, ועוד ההכנסה ממינוי סוכן.</span></li>
+      <li><i>6</i><span><b>גדל כל חודש:</b> כל חודש מצטרפים לקוחות חדשים, והנפרעים של הלקוחות מהחודשים הקודמים ממשיכים. לכן ההכנסה החודשית עולה מחודש לחודש, וזו מערכת יציבה וצפויה.</span></li>
+      <li><i>7</i><span><b>שנה ראשונה:</b> סכום ההכנסה של 12 החודשים.</span></li>
+      <li><i>8</i><span><b>מה שאתה סוגר היום:</b> מוצג להשוואה בלבד, ולא יורד מהתוצאה.</span></li>
     </ol>
-
   </div>
 </section>
 </main>
@@ -181,22 +228,24 @@ h1,h2{font-weight:900;letter-spacing:-.025em;line-height:1.1}
 
 <script>
 /*==================================================================
-  CONFIG  ·  ההנחות של המחשבון  ·  משנים רק כאן
+  CONFIG  ·  הנחות החישוב  ·  משנים רק כאן
   ------------------------------------------------------------------
-  כל מספר כאן מופיע גם בסעיף «ההנחות שלנו» בדף.
-  אחוזי הסגירה (close) הם ערכי מקום שמרניים. PENDING OFEK
-  מחירי הלידים (price) לפי רמות שעלו בשיחה מ-8.12.
+  מקור המספרים: אלירן (מומחה ביטוח). ההערות כאן לא מוצגות בדף.
 ==================================================================*/
 var CONFIG = {
-  tiers: [
-    // id, name, price [min,max] ₪, close [min,max] (חלק מ-1), filtered = רמה מסוננת
-    { id:'regular',  name:'ליד מטופס רגיל',        price:[15,20],   close:[0.03,0.05], filtered:false }, // close: PENDING OFEK
-    { id:'filtered', name:'ליד מסונן',              price:[50,50],   close:[0.06,0.10], filtered:true  }, // close: PENDING OFEK
-    { id:'scored',   name:'ליד מדורג',              price:[100,120], close:[0.10,0.15], filtered:true  }, // close: PENDING OFEK
-    { id:'hot',      name:'ליד חם, שיחה מתואמת',   price:[200,250], close:[0.15,0.25], filtered:true  }  // close: PENDING OFEK
-  ],
-  // גבולות סיווג של המחיר שהסוכן משלם היום: מתחת ל-35 ₪ = רגיל, 35–74 = מסונן, 75–159 = מדורג, 160+ = חם
-  priceBounds: [35, 75, 160] // PENDING OFEK (גבולות סיווג בלבד)
+  // ביטוחי חיים ובריאות, לקוח חדש:
+  // עמלה חד-פעמית = פי 8 מהפרמיה החודשית (כ-800 ₪ לכל 100 ₪ פרמיה חודשית)
+  oneTimeMultiple: 8,
+  // נפרעים: עמלה חודשית שוטפת של 20%–25% מהפרמיה החודשית
+  nipraim: [0.20, 0.25],
+
+  // מינוי סוכן על פוליסה קיימת (הלקוח נשאר עם הפוליסה והסוכן מקבל את הטיפול):
+  // כ-25% מהפרמיה בכל חודש (פוליסה של 400 ₪ לחודש = 100 ₪ לחודש)
+  minui: 0.25,
+
+  // אלמנטרי (דירה/רכב): כ-10% עמלה (פוליסה של 5,000 ₪ = 500 ₪). לא נכלל, כדי לשמור על מחשבון פשוט.
+
+  months: 12 // תקופת ההצטברות
 };
 /*==================================================================
   סוף ה-CONFIG
@@ -204,93 +253,57 @@ var CONFIG = {
 
 (function(){
   var $ = function(id){ return document.getElementById(id); };
-  var T = CONFIG.tiers;
-
   function val(id){ var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
-  function fmt(v, d){ return v.toLocaleString('he-IL', { maximumFractionDigits: d == null ? 0 : d }); }
-  function pct(x){ return fmt(x * 100, 1) + '%'; }
-  function rangeTxt(a, b, suffix, d){
-    if (Math.abs(a - b) < 1e-9) return '<span class="num">' + fmt(a, d) + '</span>' + (suffix || '');
-    return '<span class="num">' + fmt(a, d) + '–' + fmt(b, d) + '</span>' + (suffix || '');
+  function pctVal(id){ return Math.min(val(id), 100) / 100; }
+  function fmt(v, d){ return (Math.round(v * 10) / 10).toLocaleString('he-IL', { maximumFractionDigits: d == null ? 0 : d }); }
+  function money(a, b){
+    if (Math.abs(a - b) < 0.5) return '<span class="num">' + fmt(a) + '</span> ₪';
+    return '<span class="num">' + fmt(Math.min(a,b)) + '–' + fmt(Math.max(a,b)) + '</span> ₪';
   }
-  function priceTxt(p){ return p[0] === p[1] ? 'כ-' + fmt(p[0]) + ' ₪' : fmt(p[0]) + '–' + fmt(p[1]) + ' ₪'; }
-
-  // הרמה של הסוכן היום לפי המחיר שהוא משלם לליד
-  function currentTierIndex(price){
-    var b = CONFIG.priceBounds;
-    for (var i = 0; i < b.length; i++) if (price < b[i]) return i;
-    return T.length - 1;
+  function cnt(a, b){
+    if (Math.abs(a - b) < 0.05) return '<span class="num">' + fmt(a, 1) + '</span>';
+    return '<span class="num">' + fmt(Math.min(a,b), 1) + '–' + fmt(Math.max(a,b), 1) + '</span>';
   }
+  function pair(a, b){ return [Math.min(a, b), Math.max(a, b)]; }
 
-  function compute(active, closed, price, cap){
-    var ci = currentTierIndex(price);
-    // רמות השיווק: מסוננות, מהרמה הנוכחית ומעלה
-    var mk = [];
-    for (var i = 0; i < T.length; i++) if (T[i].filtered && i >= ci) mk.push(i);
-    if (!mk.length) mk.push(T.length - 1);
-    var lo = T[mk[0]], hi = T[mk[mk.length - 1]];
+  function compute(today, callsLo, callsHi, crLo, crHi, prem, active, share){
+    var calls = pair(callsLo, callsHi), cr = pair(crLo, crHi);
+    var M = CONFIG.months, tri = M * (M + 1) / 2;
+    // לקוחות חדשים בחודש מהמנגנון
+    var nLo = calls[0] * cr[0], nHi = calls[1] * cr[1];
+    // לקוח חדש: עמלה חד-פעמית + נפרעים חודשיים
+    var once = CONFIG.oneTimeMultiple * prem;
+    var nipLo = prem * CONFIG.nipraim[0], nipHi = prem * CONFIG.nipraim[1];
+    // תיק קיים: מינוי סוכן
+    var pfN = active * share;
+    var pf = pfN * prem * CONFIG.minui;
 
-    // פוטנציאל לקוחות חדשים = קיבולת × אחוז סגירה ; דם חדש = פוטנציאל − מה שנסגר היום (לא פחות מ-0)
-    return {
-      ci: ci, mk: mk,
-      addedLo: Math.max(0, cap * lo.close[0] - closed),
-      addedHi: Math.max(0, cap * hi.close[1] - closed),
-      costLo: cap * lo.price[0], costHi: cap * hi.price[1]
-    };
-  }
-
-  function renderTiers(ci, mk){
-    var html = '';
-    T.forEach(function(t, i){
-      var tags = '';
-      if (i === ci) tags += '<span class="tag">הרמה שלך היום</span>';
-      if (mk.indexOf(i) !== -1) tags += '<span class="tag" style="background:var(--navy2)">רמת שיווק בחישוב</span>';
-      html += '<tr class="' + (i === ci ? 'cur' : '') + '"><td><b>' + t.name + '</b>' + tags + '</td>' +
-        '<td><span class="num">' + priceTxt(t.price) + '</span></td>' +
-        '<td><span class="num">' + pct(t.close[0]) + (t.close[0] === t.close[1] ? '' : '–' + pct(t.close[1])) + '</span></td></tr>';
-    });
-    $('tierRows').innerHTML = html;
+    var m1Lo = nLo * (once + nipLo) + pf, m1Hi = nHi * (once + nipHi) + pf;
+    // הכנסה חודשית בחודש ה-M: חד-פעמי של החודש + נפרעים של כל הלקוחות שהצטברו (M חודשים)
+    var m12Lo = nLo * once + M * nLo * nipLo + pf, m12Hi = nHi * once + M * nHi * nipHi + pf;
+    // שנה: חד-פעמי × 12 + נפרעים מצטברים (1+2+...+12) + תיק × 12
+    var yLo = M * nLo * once + tri * nLo * nipLo + M * pf, yHi = M * nHi * once + tri * nHi * nipHi + M * pf;
+    return { nLo:nLo, nHi:nHi, onceLo:nLo*once, onceHi:nHi*once, nipLo:nLo*nipLo, nipHi:nHi*nipHi,
+             pfN:pfN, pf:pf, m1Lo:m1Lo, m1Hi:m1Hi, m12Lo:m12Lo, m12Hi:m12Hi, yLo:yLo, yHi:yHi, today:today };
   }
 
   function calc(){
-    var active = val('q-active'), closed = val('q-closed'), price = val('q-price'), cap = val('q-cap');
-    var r = compute(active, closed, price, cap);
-
-    $('o-added').innerHTML = rangeTxt(r.addedLo, r.addedHi, '', 1);
-    $('o-cost').innerHTML = rangeTxt(r.costLo, r.costHi, ' ₪');
-
-    var cur = T[r.ci];
-    var mkNames = r.mk.map(function(i){ return T[i].name; });
-    var mkTxt = mkNames.length > 1 ? mkNames[0] + ' עד ' + mkNames[mkNames.length - 1] : mkNames[0];
-    $('o-meta').innerHTML =
-      'לפי המחיר שהזנת, היום אתה ברמה: <b>' + cur.name + '</b>.<br>' +
-      'היום אתה סוגר <b class="num">' + fmt(closed) + '</b> לקוחות חדשים בחודש, והם יורדים מהפוטנציאל.<br>' +
-      'קיבולת לידים בחודש: <b class="num">' + fmt(cap) + '</b>. ' +
-      'רמות השיווק בחישוב: <b>' + mkTxt + '</b>.';
-
-    var note = $('o-note');
-    if (cap > 0 && r.addedHi < 0.5) {
-      note.hidden = false;
-      note.textContent = 'לפי ההנחות, מה שאתה סוגר היום כבר קרוב לפוטנציאל של כמות הלידים שאתה מסוגל לטפל בה. כאן נשאר לבדוק יחד אם אפשר להגדיל את כמות הלידים.';
-    } else if (cap <= 0) {
-      note.hidden = false;
-      note.textContent = 'הזן בשאלה 4 כמה לידים אתה מסוגל לטפל בחודש.';
-    } else {
-      note.hidden = true;
-    }
-    renderTiers(r.ci, r.mk);
-
-    // סימון צ'יפים של מחיר
-    document.querySelectorAll('#priceChips .chip').forEach(function(c){
-      c.classList.toggle('on', parseFloat(c.dataset.price) === price);
-    });
+    var r = compute(val('q-today'), val('q-calls-lo'), val('q-calls-hi'), pctVal('q-cr-lo'), pctVal('q-cr-hi'),
+                    val('q-prem'), val('q-active'), pctVal('q-share'));
+    $('o-m1n').innerHTML = money(r.m1Lo, r.m1Hi).replace(' ₪','');
+    $('o-year').innerHTML = money(r.yLo, r.yHi);
+    $('o-new').innerHTML = cnt(r.nLo, r.nHi);
+    $('o-once').innerHTML = money(r.onceLo, r.onceHi);
+    $('o-nip').innerHTML = money(r.nipLo, r.nipHi);
+    $('o-pf-n').innerHTML = cnt(r.pfN, r.pfN);
+    $('o-pf').innerHTML = money(r.pf, r.pf);
+    $('o-grow').innerHTML = '📈 <b>גדל כל חודש:</b> בחודש 1 ההכנסה החודשית היא ' + money(r.m1Lo, r.m1Hi) +
+      ', ובחודש 12 היא ' + money(r.m12Lo, r.m12Hi) + '. כל חודש מצטרפים לקוחות חדשים, והנפרעים שלהם ממשיכים.';
+    $('o-today').innerHTML = 'היום אתה סוגר <b class="num">' + fmt(r.today) + '</b> לקוחות חדשים בחודש. המנגנון מוסיף <b>' + cnt(r.nLo, r.nHi) + '</b> לקוחות חדשים בחודש.';
     window.__roiResult = r; // לבדיקות
   }
 
-  ['q-active','q-closed','q-price','q-cap'].forEach(function(id){ $(id).addEventListener('input', calc); });
-  document.querySelectorAll('#priceChips .chip').forEach(function(c){
-    c.addEventListener('click', function(){ $('q-price').value = c.dataset.price; calc(); });
-  });
+  document.querySelectorAll('#form input').forEach(function(i){ i.addEventListener('input', calc); });
   $('form').addEventListener('submit', function(e){ e.preventDefault(); });
   calc();
 })();
