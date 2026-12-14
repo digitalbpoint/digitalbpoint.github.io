@@ -19,7 +19,7 @@
   }
   var B = {
     agency: clean(q.get("agency"), 40) || "מגן ביטוחים",
-    agent: clean(q.get("agent"), 24) || "אלירן",
+    agent: clean(q.get("agent"), 24) || "הנציג",
     logo: httpsUrl(q.get("logo")),
     c1: hex(q.get("c1")),
     c2: hex(q.get("c2"))
