@@ -7,7 +7,7 @@ window.LP_CONFIG = {
   PIXEL_ID: "1053617004440939",
   TAG: "landing-page",
   SHOW_PENDING: true,     // false = מסתיר כל מה שמסומן data-approval="pending" (לפרודקשן לפני אישור)
-  WHATSAPP_NUMBER: "972547400315",
+  WHATSAPP_NUMBER: "972533518133",
   WHATSAPP_TEXT: "היי, הגעתי מדף הנחיתה ואשמח לבדוק אם Biodermalift מתאים לי.",
   SOURCE: "lp-biodermalift-inhouse-v1",
   // תשובות השאלון: false = לא נשלחות למור דן (אין בוורקפלואו שדה הערות). true רק אחרי שממפים שדה בוורקפלואו.
