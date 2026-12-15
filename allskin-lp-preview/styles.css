@@ -725,3 +725,10 @@ html{scroll-padding-top:84px}
   section[id],.fcard{scroll-margin-top:88px}
   html{scroll-padding-top:88px}
 }
+
+/* gender note under the hero lead (15.12) */
+.hero .gender-note{margin:12px auto 0;max-width:34ch;font-size:14.5px;line-height:1.5;color:var(--navy);text-align:center;text-wrap:balance}
+.hero .gender-note b{font-weight:700}
+@media (min-width:900px){
+  .hero .gender-note{margin-inline:0;text-align:start;font-size:17px;max-width:42ch}
+}
