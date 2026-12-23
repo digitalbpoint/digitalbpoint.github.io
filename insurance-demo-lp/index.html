@@ -373,12 +373,12 @@
     } catch (ex) {}
 
     var qIn = new URLSearchParams(location.search);
-    var webhook = qIn.get('webhook') || window.DEMO_WEBHOOK_URL || '';
+    var webhook = qIn.get('webhook') || window.DEMO_WEBHOOK_URL || 'https://services.leadconnectorhq.com/hooks/0uyXH0Y2zl8uD8Boz1GW/webhook-trigger/0deb8903-9937-59b2-b69d-409525ae4445';
     if (webhook && /^https:\/\//.test(webhook)) {
       try {
         fetch(webhook, {
           method: 'POST',
-          mode: 'no-cors',
+          mode: 'cors',
           keepalive: true,
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
