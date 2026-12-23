@@ -11,6 +11,35 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="preconnect" href="https://link.morethan.co.il">
 <link rel="stylesheet" href="styles.css">
+
+<style>
+.sform{display:block;padding:18px 16px 8px}
+.sform-prog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sform-step-lbl{font-size:13px;font-weight:800;color:var(--c1,#0b3d91)}
+.sform-bar{flex:1;height:6px;background:#e6ecf4;border-radius:999px;overflow:hidden}
+.sform-bar i{display:block;height:100%;width:50%;background:linear-gradient(90deg,var(--c1,#0b3d91),#0d9488);border-radius:999px;transition:width .25s ease}
+.sform-step{display:none}
+.sform-step.is-on{display:block}
+.sform-row{margin-bottom:13px}
+.sform-row label{display:block;font-size:14px;font-weight:800;color:#0f233f;margin-bottom:6px}
+.sform-row label small{font-weight:600;color:#64748b}
+.sform-in{width:100%;min-height:48px;padding:11px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;font-size:16px;color:#0f172a;background:#fff;box-sizing:border-box;transition:border-color .15s,box-shadow .15s}
+.sform-in:focus{outline:none;border-color:var(--c1,#0b3d91);box-shadow:0 0 0 3px rgba(11,61,145,.12)}
+.sform-err{display:none;margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#fef2f2;color:#b91c1c;font-size:13.5px;font-weight:700}
+.sform-err.is-on{display:block}
+.sform-greet{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#f0f7ff;border:1px solid #d5e6fb;color:#0f294a;font-size:14px;font-weight:700;line-height:1.45}
+.sform-chips{display:flex;flex-wrap:wrap;gap:7px}
+.sform-chip{cursor:pointer;border:1.5px solid #cbd5e1;background:#fff;color:#1e293b;border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:700;transition:.15s}
+.sform-chip.is-on{background:var(--c1,#0b3d91);border-color:var(--c1,#0b3d91);color:#fff}
+.sform-chk{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;color:#334155;line-height:1.45;cursor:pointer}
+.sform-chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--c1,#0b3d91)}
+.sform-actions{display:flex;gap:10px;margin-top:14px}
+.sform-btn{flex:1;min-height:50px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--c1,#0b3d91),#0d7a72);color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s,opacity .15s}
+.sform-btn:hover{opacity:.95}
+.sform-btn:active{transform:scale(.99)}
+.sform-back{min-height:50px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:13px;background:#fff;color:#334155;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.sform-hint{margin:10px 0 0;font-size:12.5px;color:#64748b;text-align:center}
+</style>
 </head>
 <body>
 
@@ -140,8 +169,63 @@
     </div>
     <div class="fcard rv">
       <div class="fcard-head"><span class="mark mark--sm" aria-hidden="true"></span><div><b data-agency>מגן ביטוחים</b><small>נחזור אליך בוואטסאפ תוך דקות</small></div><span class="live"><i></i>בלי התחייבות</span></div>
-      <div class="frame-wrap" id="frameWrap">
-        <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="tall"></i></div>
+            <form class="sform" id="stagedForm" novalidate>
+        <div class="sform-prog">
+          <span class="sform-step-lbl" id="sfStepLbl">שלב 1 מתוך 2</span>
+          <div class="sform-bar" aria-hidden="true"><i id="sfBar"></i></div>
+        </div>
+        <div class="sform-err" id="sfErr" role="alert"></div>
+
+        <div class="sform-step is-on" id="sfStep1">
+          <div class="sform-row">
+            <label for="sfName">שם מלא</label>
+            <input class="sform-in" id="sfName" name="full_name" type="text" autocomplete="name" placeholder="לדוגמה: דנה כהן">
+          </div>
+          <div class="sform-row">
+            <label for="sfPhone">טלפון נייד</label>
+            <input class="sform-in" id="sfPhone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="054-263-9367">
+          </div>
+          <div class="sform-actions">
+            <button class="sform-btn" type="button" id="sfNext">המשך לשלב הבא <span aria-hidden="true">←</span></button>
+          </div>
+          <p class="sform-hint">20 שניות בלבד. בלי סיסמאות ובלי התחייבות.</p>
+        </div>
+
+        <div class="sform-step" id="sfStep2">
+          <p class="sform-greet" id="sfGreet">מעולה! עוד כמה שאלות קצרות כדי שנגיע מוכנים לשיחה:</p>
+          <div class="sform-row">
+            <label>מה מעניין אותך לבדוק? <small>(אפשר לבחור יותר מאחד)</small></label>
+            <div class="sform-chips" id="sfChips">
+              <button type="button" class="sform-chip" data-val="ביטוח בריאות">ביטוח בריאות</button>
+              <button type="button" class="sform-chip" data-val="ביטוח חיים / ריסק">ביטוח חיים / ריסק</button>
+              <button type="button" class="sform-chip" data-val="ביטוח משכנתא">ביטוח משכנתא</button>
+              <button type="button" class="sform-chip" data-val="ביטוח דירה">ביטוח דירה</button>
+              <button type="button" class="sform-chip" data-val="מחלות קשות">מחלות קשות</button>
+              <button type="button" class="sform-chip" data-val="פנסיה וחיסכון">פנסיה וחיסכון</button>
+              <button type="button" class="sform-chip" data-val="קרן השתלמות">קרן השתלמות</button>
+              <button type="button" class="sform-chip" data-val="לא בטוח/ה, רוצה בדיקה כללית">בדיקה כללית</button>
+            </div>
+          </div>
+          <div class="sform-row">
+            <label for="sfYear">שנת לידה <small>(אופציונלי)</small></label>
+            <input class="sform-in" id="sfYear" name="birth_year" type="text" inputmode="numeric" dir="ltr" placeholder="לדוגמה: 1986">
+          </div>
+          <div class="sform-row">
+            <label for="sfEmail">אימייל <small>(אופציונלי)</small></label>
+            <input class="sform-in" id="sfEmail" name="email" type="text" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@email.com">
+          </div>
+          <div class="sform-row">
+            <label class="sform-chk">
+              <input type="checkbox" id="sfConsent" checked>
+              <span>מאשר/ת לקבל הודעות וואטסאפ ומייל לתיאום הבדיקה (אפשר להסיר בכל עת)</span>
+            </label>
+          </div>
+          <div class="sform-actions">
+            <button class="sform-back" type="button" id="sfBack">חזרה</button>
+            <button class="sform-btn" type="submit" id="sfSubmit">שליחה וקביעת שעה לשיחה <span aria-hidden="true">←</span></button>
+          </div>
+        </div>
+      </form>
         <iframe
           src="https://link.morethan.co.il/widget/form/DMVilSPcJoKO0RO0Run2"
           style="width:100%;height:100%;border:none;border-radius:12px"
@@ -197,6 +281,135 @@
 
 <script src="brand.js"></script>
 <script src="main.js" defer></script>
-<script src="https://link.morethan.co.il/js/form_embed.js" defer></script>
+
+<script>
+(function(){
+  'use strict';
+  var form = document.getElementById('stagedForm');
+  if (!form) return;
+  var step1 = document.getElementById('sfStep1');
+  var step2 = document.getElementById('sfStep2');
+  var lbl = document.getElementById('sfStepLbl');
+  var bar = document.getElementById('sfBar');
+  var err = document.getElementById('sfErr');
+  var greet = document.getElementById('sfGreet');
+  var nameEl = document.getElementById('sfName');
+  var phoneEl = document.getElementById('sfPhone');
+  var yearEl = document.getElementById('sfYear');
+  var emailEl = document.getElementById('sfEmail');
+  var consentEl = document.getElementById('sfConsent');
+  var nextBtn = document.getElementById('sfNext');
+  var backBtn = document.getElementById('sfBack');
+  var chips = form.querySelectorAll('.sform-chip');
+  var selected = [];
+
+  function showErr(msg){
+    if (!msg){ err.textContent = ''; err.classList.remove('is-on'); return; }
+    err.textContent = msg; err.classList.add('is-on');
+  }
+  function normalizePhone(raw){
+    var s = String(raw || '').trim();
+    var digits = s.replace(/[^\d+]/g, '');
+    if (/^05\d{8}$/.test(digits)) return '+972' + digits.slice(1);
+    if (/^0[23489]\d{7}$/.test(digits)) return '+972' + digits.slice(1);
+    if (/^5\d{8}$/.test(digits)) return '+972' + digits;
+    if (/^972\d{8,9}$/.test(digits)) return '+' + digits;
+    return digits || s;
+  }
+
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var val = btn.getAttribute('data-val') || '';
+      var idx = selected.indexOf(val);
+      if (idx >= 0){ selected.splice(idx, 1); btn.classList.remove('is-on'); }
+      else { selected.push(val); btn.classList.add('is-on'); }
+    });
+  });
+
+  nextBtn.addEventListener('click', function(){
+    var n = nameEl.value.trim();
+    var p = phoneEl.value.trim();
+    if (!n){ showErr('נא להזין שם מלא כדי להמשיך.'); nameEl.focus(); return; }
+    if (!p){ showErr('נא להזין מספר טלפון כדי שנוכל לחזור אליך.'); phoneEl.focus(); return; }
+    showErr('');
+    var first = n.split(/\s+/)[0] || n;
+    greet.textContent = 'מעולה, ' + first + '! עוד כמה שאלות קצרות כדי שנגיע מוכנים לשיחה (אפשר גם לשלוח ישר):';
+    step1.classList.remove('is-on');
+    step2.classList.add('is-on');
+    lbl.textContent = 'שלב 2 מתוך 2';
+    bar.style.width = '100%';
+  });
+
+  backBtn.addEventListener('click', function(){
+    showErr('');
+    step2.classList.remove('is-on');
+    step1.classList.add('is-on');
+    lbl.textContent = 'שלב 1 מתוך 2';
+    bar.style.width = '50%';
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = nameEl.value.trim();
+    var rawPhone = phoneEl.value.trim();
+    if (!n || !rawPhone){
+      showErr('נא לוודא שמולאו שם וטלפון.');
+      return;
+    }
+    var phone = normalizePhone(rawPhone);
+    var email = emailEl.value.trim();
+    var birthYear = yearEl.value.trim();
+    var consent = !!consentEl.checked;
+    var firstInterest = selected[0] || '';
+
+    var payload = {
+      full_name: n,
+      phone: phone,
+      raw_phone: rawPhone,
+      email: email,
+      birth_year: birthYear,
+      interests: selected,
+      consent: consent,
+      source: 'insurance-demo-lp',
+      submitted_at: new Date().toISOString()
+    };
+
+    try {
+      sessionStorage.setItem('dbiDemo', JSON.stringify({
+        g: 'A',
+        n: n,
+        p: phone,
+        i: firstInterest,
+        interests: selected,
+        email: email,
+        birth_year: birthYear
+      }));
+    } catch (ex) {}
+
+    var qIn = new URLSearchParams(location.search);
+    var webhook = qIn.get('webhook') || window.DEMO_WEBHOOK_URL || '';
+    if (webhook && /^https:\/\//.test(webhook)) {
+      try {
+        fetch(webhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (ex) {}
+    }
+
+    var qOut = new URLSearchParams();
+    qOut.set('name', n);
+    qOut.set('phone', phone);
+    if (firstInterest) qOut.set('interest', firstInterest);
+    ['agency', 'agent', 'logo', 'c1', 'c2', 'wa'].forEach(function(k){
+      if (qIn.get(k)) qOut.set(k, qIn.get(k));
+    });
+    location.href = 'welcome.html?' + qOut.toString();
+  });
+})();
+</script>
 </body>
 </html>
