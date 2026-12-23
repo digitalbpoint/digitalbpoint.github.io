@@ -4,50 +4,41 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>מה קורה מכאן | Digital Breakpoint</title>
-<meta name="description" content="שלושה שלבים, שיחה טלפונית קצרה בזמן שנוח לך, ובלי התחייבות.">
+<title>תודה שהשארת פרטים | קביעת שיחה וחימום</title>
+<meta name="description" content="שלושה שלבים קצרים, קביעת שעה לשיחה ביומן ופנייה מיידית לסוכן בוואטסאפ.">
 <meta name="theme-color" content="#071a33">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="flow.css">
 <style>
-section.blk{padding:54px 0}
+section.blk{padding:52px 0}
 section.blk.alt{background:#fff}
 .kick{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--teal);margin-bottom:8px}
-h2{font-size:clamp(26px,6.6vw,40px);margin-bottom:10px;text-wrap:balance}
-.lead2{color:var(--ink2);font-size:clamp(16px,4.2vw,18.5px);max-width:620px;text-wrap:pretty}
-.msgbox{margin-top:20px;max-width:620px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:17px;line-height:1.5;color:#fff}
+h2{font-size:clamp(26px,6.4vw,38px);margin-bottom:10px;text-wrap:balance}
+.lead2{color:var(--ink2);font-size:clamp(16px,4.2vw,18.5px);max-width:640px;text-wrap:pretty}
+.msgbox{margin-top:18px;max-width:640px;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);font-size:17px;line-height:1.55;color:#fff}
 .msgbox b{color:var(--gold)}
-.hero .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.hero .cta a.ghost{color:#fff;font-weight:800;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.35);padding-bottom:2px}
+.savebox{margin-top:14px;max-width:640px;padding:14px 16px;border-radius:16px;background:rgba(242,169,0,.16);border:1px solid rgba(242,169,0,.45);color:#fff;font-size:15.5px;line-height:1.5;display:flex;gap:12px;align-items:flex-start}
+.savebox b{color:#ffd97d}
+.hero .cta{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:12px 22px;border-radius:999px;background:#25D366;color:#052e16;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 12px 26px -14px rgba(37,211,102,.7);transition:transform .15s,filter .15s}
+.btn-wa:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn-wa svg{width:20px;height:20px;flex:none}
+.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);font-weight:800;font-size:15px;text-decoration:none;background:#fff}
+.btn-outline:hover{background:#f1f5f9}
 /* steps */
-.steps{display:grid;gap:14px;margin-top:26px}
+.steps{display:grid;gap:14px;margin-top:24px}
 .step{display:flex;gap:16px;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 30px -22px rgba(6,20,42,.4)}
 .step .n{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--navy2),var(--teal));color:#fff;font-weight:900;font-size:22px}
 .step h3{font-size:19px;margin-bottom:3px}
 .step p{font-size:15.5px;color:var(--ink2);line-height:1.5}
 .step small{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:800;color:var(--teal);background:#e6f6f4;border-radius:999px;padding:2px 10px}
-/* picker */
-.pick{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 24px 48px -32px rgba(6,20,42,.5)}
-.blk.alt .pick{background:var(--bg)}
-.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
-.days::-webkit-scrollbar{display:none}
-.day{flex:none;min-width:78px;padding:9px 12px;border-radius:16px;border:1.5px solid var(--line);background:#fff;text-align:center;font-weight:800;line-height:1.2}
-.day small{display:block;font-size:12px;color:var(--mut);font-weight:700}
-.day.on{background:var(--navy);color:#fff;border-color:var(--navy)}.day.on small{color:var(--gold)}
-.win{margin-top:14px}
-.win h4{font-size:13.5px;color:var(--ink2);font-weight:800;margin-bottom:7px;display:flex;align-items:center;gap:8px}
-.win h4 em{font-style:normal;background:#fdf1d6;color:#9a6200;border-radius:999px;padding:0 9px;font-size:11.5px}
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.slot{min-height:46px;border-radius:12px;border:1.5px solid var(--teal);color:var(--teal);font-weight:800;font-size:16px;background:#fff;transition:.15s}
-.slot:hover{background:#e6f6f4}
-.slot.sel{background:var(--teal);color:#fff}
-.slot[disabled]{border-color:var(--line);color:#a9b4c0;background:#f1f4f7;text-decoration:line-through;cursor:default}
-.conf{display:none;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--navy);color:#fff;font-weight:700;line-height:1.5}
-.conf.on{display:block;animation:pop .4s}
-.conf b{color:var(--gold)}
-@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.picknote{margin-top:12px;font-size:13px;color:var(--mut)}
+/* live calendar box */
+.cal-box{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 24px 48px -32px rgba(6,20,42,.45);overflow:hidden}
+.cal-frame{width:100%;min-height:680px;border:none;border-radius:16px;display:block;background:#fff}
+.cal-fallback{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.cal-fallback p{margin:0;font-size:14.5px;color:var(--ink2);font-weight:700}
+.cal-fallback-btns{display:flex;flex-wrap:wrap;gap:10px}
 /* trust */
 .trust{display:grid;gap:12px;margin-top:24px}
 .tr{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
@@ -59,128 +50,137 @@ details+details{margin-top:10px}
 summary{cursor:pointer;list-style:none;padding:14px 0;font-weight:800;font-size:16px;display:flex;justify-content:space-between;gap:10px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
-details[open] summary::after{content:"–"}
+details[open] summary::after{content:"-"}
 details p{padding:0 0 14px;color:var(--ink2);font-size:15px;line-height:1.5}
 .faq{margin-top:10px}
 .again{text-align:center;padding:26px 0 8px;font-size:15px}
 .again a{color:var(--teal);font-weight:800}
 @media (min-width:860px){
- .hero{padding:56px 0 76px}
+ .hero{padding:54px 0 72px}
  .steps{grid-template-columns:repeat(3,1fr)}
  .step{flex-direction:column}
  .trust{grid-template-columns:repeat(2,1fr)}
- .pick{padding:26px}
- .slots{grid-template-columns:repeat(4,1fr)}
+ .cal-box{padding:20px}
 }
 </style>
 </head>
 <body>
 <header class="hdr"><div class="wrap">
-  <a class="logo" href="journey.html"><i>DB</i><span>Digital Breakpoint<small>מה קורה מכאן</small></span></a>
-  <a class="back" href="questionnaire.html">← לשאלון</a>
+  <a class="logo" href="index.html"><i>DB</i><span><b data-agency>מגן ביטוחים</b><small>תיאום שיחה וחימום</small></span></a>
+  <a class="back" href="index.html">← חזרה לדף הבדיקה</a>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap">
-  <span class="eyebrow">מה קורה מכאן</span>
+  <span class="eyebrow">הפרטים התקבלו בהצלחה</span>
   <h1 id="h1">תודה! <em>הנה מה שקורה עכשיו.</em></h1>
-  <p class="lead">שלושה שלבים קצרים, שיחה בטלפון בזמן שנוח לך, ובלי התחייבות.</p>
-  <div class="msgbox" id="msgbox">נחזור אליך לשיחה טלפונית קצרה. אפשר לבחור למטה מתי נוח לך.</div>
-  <div class="cta"><a class="btn" href="#pick">בחירת שעה לשיחה <span aria-hidden="true">↓</span></a><a class="ghost" href="#how">איך זה עובד</a></div>
-</div></section>
-
-<section class="blk" id="steps"><div class="wrap">
-  <span class="kick">שלושה שלבים</span>
-  <h2>ככה זה ממשיך</h2>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>שיחה טלפונית קצרה</h3><p>מכירים, מבינים מה חשוב לך ומה כבר יש לך. טלפון רגיל, לא זום.</p><small>כ-15 דקות</small></div></div>
-    <div class="step"><div class="n">2</div><div><h3>בדיקת המצב הקיים</h3><p>עוברים יחד על מה שיש היום. אם צריך מסמך או מידע, מבקשים רק את מה שנחוץ ובאישורך.</p><small>בלי לרוץ לשום מקום</small></div></div>
-    <div class="step"><div class="n">3</div><div><h3>סיכום והצעה ברורה</h3><p>מקבלים סיכום קצר והצעה להחלטה שלך. אפשר לקחת זמן, ואפשר לעצור בכל שלב.</p><small>הערכה, לא התחייבות</small></div></div>
+  <p class="lead">כדי שלא תפספסו את השיחה ולא תצטרכו לחכות, אפשר לבחור כבר עכשיו שעה נוחה ביומן או לשלוח הודעה מיידית לסוכן בוואטסאפ.</p>
+  <div class="msgbox" id="msgbox">נחזור אליך לשיחה טלפונית קצרה של כ-15 דקות לבדיקת כפל ביטוחים, פערים בכיסוי ודמי ניהול, בלי עלות ובלי התחייבות.</div>
+  <div class="savebox" id="savebox">
+    <div><b>טיפ חשוב לפני השיחה:</b> שמרו עכשיו את המספר שלנו <b dir="ltr" id="agentNum">055-250-7652</b> באנשי הקשר תחת <b data-agency>מגן ביטוחים</b>, כדי שתזהו את השיחה שלנו ותוכלו לענות בקלות.</div>
+  </div>
+  <div class="cta">
+    <a class="btn" href="#pick">קביעת שעה לשיחה ביומן <span aria-hidden="true">↓</span></a>
+    <a class="btn-wa" id="waHero" href="https://wa.me/972552507652" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg>
+      <span>פנייה מיידית לסוכן בוואטסאפ</span>
+    </a>
   </div>
 </div></section>
 
 <section class="blk alt" id="pick"><div class="wrap">
-  <span class="kick">שיחה בטלפון</span>
-  <h2 id="pickH">מתי נוח שנתקשר?</h2>
-  <p class="lead2" id="pickP">בחרו יום ושעה. השעות בשעון ישראל.</p>
-  <div class="pick">
-    <div class="days" id="days" role="tablist" aria-label="יום"></div>
-    <div id="wins"></div>
-    <div class="conf" id="conf" role="status"></div>
-    <p class="picknote">שיחה בטלפון בלבד. אפשר לשנות או לדחות בכל רגע.</p>
+  <span class="kick">קביעת שיחה מסודרת</span>
+  <h2 id="pickH">בחרו עכשיו יום ושעה שנוחים לכם</h2>
+  <p class="lead2" id="pickP">שיחה טלפונית קצרה של כ-15 דקות בשעון ישראל. ברגע שבוחרים שעה, המערכת שולחת אישור ותזכורת אוטומטית.</p>
+  <div class="cal-box">
+    <iframe
+      src="https://link.morethan.co.il/widget/booking/LlaFmMWkuGLpFda9Y0Yd"
+      class="cal-frame"
+      id="LlaFmMWkuGLpFda9Y0Yd_cal"
+      scrolling="yes"
+      title="יומן לקביעת שיחת בדיקת תיק ביטוחי"></iframe>
+    <div class="cal-fallback">
+      <p>רוצים לדבר ממש עכשיו או לפתוח את היומן במסך מלא?</p>
+      <div class="cal-fallback-btns">
+        <a class="btn-outline" href="https://link.morethan.co.il/widget/booking/LlaFmMWkuGLpFda9Y0Yd" target="_blank" rel="noopener">פתיחת היומן במסך מלא</a>
+        <a class="btn-wa" id="waCal" href="https://wa.me/972552507652" target="_blank" rel="noopener">שלחו הודעה לסוכן בוואטסאפ</a>
+      </div>
+    </div>
   </div>
 </div></section>
 
-<section class="blk" id="how"><div class="wrap">
-  <span class="kick">איך אנחנו עובדים</span>
-  <h2>שקוף ופשוט</h2>
+<section class="blk" id="steps"><div class="wrap">
+  <span class="kick">שלושה שלבים פשוטים</span>
+  <h2>ככה תיראה הבדיקה שלכם</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>שיחה טלפונית קצרה</h3><p>מכירים, מבינים מה חשוב למשפחה ומה כבר יש לכם. שיחת טלפון רגילה, לא זום.</p><small>כ-15 דקות</small></div></div>
+    <div class="step"><div class="n">2</div><div><h3>בדיקת כפילויות ודמי ניהול</h3><p>עוברים יחד על התיק הקיים, מזהים כפל ביטוחים, פערים בכיסוי ודמי ניהול גבוהים. כל מידע נבדק רק באישורכם.</p><small>בלי לרוץ לשום מקום</small></div></div>
+    <div class="step"><div class="n">3</div><div><h3>סיכום והצעה ברורה</h3><p>מקבלים תמונת מצב מסודרת והמלצות פרקטיות להחלטה שלכם. אפשר לקחת זמן, ואפשר לעצור בכל שלב.</p><small>בלי התחייבות</small></div></div>
+  </div>
+</div></section>
+
+<section class="blk alt" id="how"><div class="wrap">
+  <span class="kick">לפני שנדבר</span>
+  <h2>שקוף, ברור ובקצב שלכם</h2>
   <div class="trust">
-    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><div><b>שיחה קצרה עם נציג</b><span>שיחה בטלפון, לא זום, בזמן שבחרת.</span></div></div>
-    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><div><b>בלי התחייבות</b><span>כל תוצאה והצעה הן הערכה בלבד. ההחלטה שלך, ובקצב שלך.</span></div></div>
-    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b>הפרטים משמשים לחזרה אליך</b><span>שם וטלפון נועדו לקבוע את השיחה ולהכין אותה.</span></div></div>
-    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><div><b>תהליך מסודר</b><span>כל פנייה נרשמת במערכת, מקבלת סדר טיפול, ולא נופלת בין הכיסאות.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></i><div><b>שיחה קצרה עם נציג אמיתי</b><span>שיחה בטלפון בזמן שבחרתם, בלי המתנות מיותרות.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i><div><b>בלי עלות ובלי התחייבות</b><span>הבדיקה הראשונית חינם. ההחלטה תמיד בידיים שלכם.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><div><b>שומרים על הפרטיות שלכם</b><span>לעולם לא נבקש סיסמה או קוד אימות.</span></div></div>
+    <div class="tr"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><div><b>תהליך מסודר במערכת</b><span>כל פנייה נרשמת ומקבלת טיפול מסודר, כולל תזכורות לשיחה.</span></div></div>
   </div>
   <div class="faq">
-    <details><summary>צריך להכין משהו לשיחה?</summary><p>לא חובה. אם יש פוליסה קיימת בהישג יד, זה יעזור, אבל אפשר גם בלי.</p></details>
-    <details><summary>מה אם עכשיו לא מתאים לי?</summary><p>אין בעיה. אפשר לדחות או לבקש שנחזור בעוד כמה שבועות, ונשלח בינתיים חומר שימושי.</p></details>
-    <details><summary>מה קורה אם לא אענה?</summary><p>ננסה שוב, ונשלח הודעה עם שעות נוספות לבחירה.</p></details>
+    <details><summary>צריך להכין משהו לשיחה?</summary><p>לא חובה. אם יש פוליסה קיימת בהישג יד, זה יעזור, אבל אפשר גם בלי שום הכנה מוקדמת.</p></details>
+    <details><summary>מה אם לא אספיק לענות לשיחה?</summary><p>אין בעיה. שמרו את המספר שלנו כדי שתזהו אותנו, ואם תפספסו נשלח הודעה בוואטסאפ עם אפשרות לבחור שעה חדשה.</p></details>
+    <details><summary>אפשר לדבר עם הסוכן בוואטסאפ במקום לחכות?</summary><p>כן! אפשר ללחוץ על כפתור הוואטסאפ הירוק למעלה ולשלוח הודעה ישירה לסוכן כבר עכשיו.</p></details>
   </div>
-  <p class="again"><a href="questionnaire.html">למילוי השאלון מחדש</a> · <a href="journey.html">חזרה למסע הליד</a></p>
+  <p class="again"><a href="index.html">חזרה לדף הנחיתה</a> · <a href="questionnaire.html">לשאלון החכם</a> · <a href="journey.html">למסע הליד</a></p>
 </div></section>
 </main>
 
-<footer class="foot"><div class="wrap"><b>Digital Breakpoint International</b> · שיווק שמביא לידים שנסגרים<span class="disc">הערכה, לא התחייבות.</span></div></footer>
+<footer class="foot"><div class="wrap"><b data-agency>מגן ביטוחים</b> · בדיקת תיק ביטוחי למשפחה<span class="disc">הערכה בלבד, לא התחייבות.</span></div></footer>
 
+<script src="brand.js"></script>
+<script src="https://link.morethan.co.il/js/form_embed.js" defer></script>
 <script>
 (function(){
 'use strict';
-var $=function(s){return document.querySelector(s)};
-function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-var D={};try{D=JSON.parse(sessionStorage.getItem('dbiDemo')||'{}')||{}}catch(e){D={}}
-var g=D.g==='A'||D.g==='B'||D.g==='C'?D.g:'B';
-var name=typeof D.n==='string'?D.n.slice(0,24):'';
-var intr=typeof D.i==='string'?D.i.slice(0,20):'';
+var $ = function(s){ return document.querySelector(s); };
+function el(t,c,x){ var e = document.createElement(t); if(c) e.className = c; if(x != null) e.textContent = x; return e; }
 
-/* personalised intro: textContent only */
-if(name){$('#h1').textContent='';$('#h1').appendChild(document.createTextNode('תודה, '+name+'. '));$('#h1').appendChild(el('em','','הנה מה שקורה עכשיו.'))}
-var MSG={
- A:'לפי התשובות שלך'+(intr?' ב'+intr:'')+' כדאי להתקדם בקרוב. נחזור אליך בהקדם, ואפשר לבחור למטה שעה שנוחה לך.',
- B:'יש מקום לבדיקה'+(intr?' ב'+intr:'')+'. נשלח לך הודעה קצרה עם מידע שימושי, ואז נתאם שיחה. אפשר לבחור שעה כבר עכשיו.',
- C:'אין שום לחץ. נשלח לך חומר שימושי'+(intr?' בנושא '+intr:'')+' ונחזור כשיהיה רלוונטי. אם תרצו לדבר מוקדם יותר, אפשר לבחור שעה למטה.'
-};
-$('#msgbox').textContent=MSG[g];
-if(g==='C'){$('#pickH').textContent='רוצים לדבר קודם? אפשר.';$('#pickP').textContent='לא חובה. אם בא לכם, בחרו יום ושעה. השעות בשעון ישראל.'}
+var q = new URLSearchParams(location.search);
+var D = {};
+try { D = JSON.parse(sessionStorage.getItem('dbiDemo') || '{}') || {}; } catch(e) { D = {}; }
 
-/* slot picker: visual only, nothing is saved or sent */
-var WINS=[['בוקר',['09:30','10:30','11:30']],['צהריים',['13:00','14:30','15:30']],['ערב',['17:00','18:00','19:00']]];
-var PREF={'בוקר':'בוקר','צהריים':'צהריים','ערב':'ערב'}[D.w]||'';
-var TAKEN={0:['09:30','14:30'],1:['10:30','18:00'],2:['13:00'],3:['11:30','17:00'],4:['15:30','19:00']};
-function days(){
-  var out=[],f=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',day:'numeric',month:'numeric'});
-  var wd=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short'});
-  var t=Date.now()+864e5;
-  while(out.length<5){var w=wd.format(new Date(t));if(w!=='Fri'&&w!=='Sat'){var p={};f.formatToParts(new Date(t)).forEach(function(x){p[x.type]=x.value});out.push([p.weekday,p.day+'.'+p.month])}t+=864e5}
-  return out;
+var name = (q.get('name') || D.n || '').trim().slice(0, 32);
+var intr = (q.get('interest') || D.i || '').trim().slice(0, 40);
+var waRaw = (q.get('wa') || '972552507652').replace(/[^\d]/g, '');
+if (!waRaw) waRaw = '972552507652';
+
+function formatIlDisplay(num){
+  if (/^9725\d{8}$/.test(num)) return '0' + num.slice(3, 5) + '-' + num.slice(5, 8) + '-' + num.slice(8);
+  return num;
 }
-var DAYS=days(),cur=0,sel=null;
-function drawDays(){var r=$('#days');r.innerHTML='';DAYS.forEach(function(d,i){var b=el('button','day'+(i===cur?' on':''));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===cur);b.appendChild(document.createTextNode(d[0]));b.appendChild(el('small','',d[1]));b.onclick=function(){cur=i;drawDays();drawSlots()};r.appendChild(b)})}
-function drawSlots(){
-  var r=$('#wins');r.innerHTML='';
-  WINS.forEach(function(w){
-    var box=el('div','win');var h=el('h4','',w[0]);if(PREF===w[0])h.appendChild(el('em','','לפי מה שבחרת'));box.appendChild(h);
-    var s=el('div','slots');
-    w[1].forEach(function(t){var b=el('button','slot',t);b.type='button';
-      if((TAKEN[cur]||[]).indexOf(t)>-1){b.disabled=true;b.setAttribute('aria-label',t+' תפוס')}
-      else{if(sel&&sel[0]===cur&&sel[1]===t)b.className+=' sel';b.onclick=function(){sel=[cur,t];drawSlots();confirmSlot()}}
-      s.appendChild(b)});
-    box.appendChild(s);r.appendChild(box)});
+var numEl = $('#agentNum');
+if (numEl) numEl.textContent = formatIlDisplay(waRaw);
+
+if (name) {
+  var first = name.split(/\s+/)[0] || name;
+  var h1 = $('#h1');
+  h1.textContent = '';
+  h1.appendChild(document.createTextNode('תודה, ' + first + '! '));
+  h1.appendChild(el('em', '', 'הנה מה שקורה עכשיו.'));
 }
-function confirmSlot(){
-  var c=$('#conf');c.innerHTML='';var d=DAYS[sel[0]];
-  c.appendChild(document.createTextNode('✓ נבחרה שעה: '));c.appendChild(el('b','','יום '+d[0].replace('יום ','')+' '+d[1]+' ב-'+sel[1]));
-  c.appendChild(document.createTextNode('. נתקשר אליך בטלפון, שיחה של כ-15 דקות.'));c.classList.add('on');
+
+if (intr) {
+  $('#msgbox').textContent = 'קיבלנו את הפנייה שלך בנושא ' + intr + '. בשיחה של כ-15 דקות נעבור יחד על התיק ונראה איפה אפשר לחסוך או לשפר כיסוי. אפשר לבחור שעה ביומן למטה או לשלוח הודעה מיידית לסוכן בוואטסאפ.';
 }
-drawDays();drawSlots();
+
+var waText = 'היי' + (name ? ', אני ' + name : '') + ', השארתי עכשיו פרטים לבדיקת תיק ביטוחי' + (intr ? ' (' + intr + ')' : '') + ' ואשמח לדבר.';
+var waUrl = 'https://wa.me/' + waRaw + '?text=' + encodeURIComponent(waText);
+['#waHero', '#waCal'].forEach(function(sel){
+  var a = $(sel);
+  if (a) a.href = waUrl;
+});
 })();
 </script>
 </body>
