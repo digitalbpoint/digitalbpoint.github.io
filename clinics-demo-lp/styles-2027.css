@@ -194,6 +194,8 @@ button, input { font-family: inherit; }
 }
 
 .brand-mark {
+  direction: ltr;
+  unicode-bidi: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
