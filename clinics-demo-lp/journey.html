@@ -1,613 +1,426 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#14110F">
-  <title>תחנה 1: מסע המטופלת והמערכת | קליניקת אורורה אסתטיקה (דמו)</title>
+  <title>מסע המטופלת ומערכת הצמיחה לקליניקות אסתטיקה | Digital Breakpoint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-  .hero-metrics {
-    margin-top: -46px;
-    position: relative;
-    z-index: 4;
-  }
-  .metric-card {
-    background: var(--white);
-    border: 1px solid rgba(198, 156, 109, 0.25);
-    border-radius: 22px;
-    padding: 24px 22px;
-    box-shadow: var(--shadow-soft);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    transition: transform 0.22s ease, border-color 0.22s ease;
-  }
-  .metric-card:hover { transform: translateY(-4px); border-color: var(--gold); }
-  .metric-val {
-    font-family: var(--font-serif);
-    font-size: 36px;
-    font-weight: 700;
-    color: var(--gold-deep);
-    line-height: 1.05;
-  }
-  .metric-lbl { font-size: 15px; font-weight: 800; color: var(--ink); }
-  .metric-note { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
-
-  .engine-nav {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 26px;
-  }
-  .eng-btn {
-    text-align: right;
-    padding: 20px 22px;
-    border-radius: 20px;
-    background: var(--white);
-    border: 1.5px solid var(--line);
-    transition: all 0.22s ease;
-  }
-  .eng-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
-  .eng-btn.is-active {
-    background: linear-gradient(145deg, var(--obsidian-2), var(--obsidian));
-    border-color: rgba(229, 199, 160, 0.48);
-    color: #FFFFFF;
-    box-shadow: var(--shadow-deep);
-  }
-  .eng-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); display: block; margin-bottom: 6px; }
-  .eng-title { font-family: var(--font-serif); font-size: 20px; font-weight: 700; display: block; line-height: 1.2; }
-
-  .eng-panel { display: none; }
-  .eng-panel.is-active {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 32px;
-    align-items: center;
-    animation: fadeSlide 0.3s ease;
-  }
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .step-flow { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
-  .step-flow li {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 16px 18px;
-    border-radius: 16px;
-    background: var(--pearl);
-    border: 1px solid var(--line);
-  }
-  .step-pill {
-    min-width: 74px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: var(--gold-tint);
-    border: 1px solid rgba(198, 156, 109, 0.34);
-    color: var(--gold-deep);
-    font-size: 12px;
-    font-weight: 800;
-    text-align: center;
-    flex-shrink: 0;
-  }
-
-  /* Realistic iPhone WhatsApp Frame */
-  .iphone {
-    background: #14110F;
-    border-radius: 36px;
-    padding: 12px;
-    border: 1px solid rgba(229, 199, 160, 0.25);
-    box-shadow: 0 34px 70px -28px rgba(14, 11, 9, 0.65);
-    max-width: 390px;
-    width: 100%;
-    margin-inline: auto;
-  }
-  .iphone-screen {
-    border-radius: 26px;
-    overflow: hidden;
-    background: #EDE5DC;
-  }
-  .wa-top {
-    background: #114B3F;
-    color: #FFFFFF;
-    padding: 14px 16px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
-  .wa-av {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
-    color: var(--obsidian);
-    display: grid;
-    place-items: center;
-    font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: 16px;
-    flex-shrink: 0;
-  }
-  .wa-top-txt b { display: block; font-size: 14.5px; line-height: 1.2; }
-  .wa-top-txt small { font-size: 11.5px; opacity: 0.8; }
-  .wa-chat {
-    padding: 16px 14px 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background-image: radial-gradient(rgba(20, 17, 15, 0.045) 1px, transparent 1px);
-    background-size: 18px 18px;
-  }
-  .wa-msg {
-    background: #FFFFFF;
-    color: var(--ink);
-    padding: 12px 14px;
-    border-radius: 16px 4px 16px 16px;
-    font-size: 14px;
-    line-height: 1.52;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
-  }
-  .wa-msg-me {
-    background: #DCF8C6;
-    border-radius: 4px 16px 16px 16px;
-    align-self: flex-end;
-    max-width: 78%;
-  }
-  .wa-meta {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    font-size: 11px;
-    color: #7A7269;
-    margin-top: 6px;
-  }
-  .wa-ticks { color: #34B7F1; font-weight: 900; letter-spacing: -2px; }
-
-  /* 8-stage Pipeline Strip */
-  .pipe-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .pipe-stage {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(229, 199, 160, 0.16);
-    border-radius: 18px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .pipe-stage.is-silent { opacity: 0.62; border-style: dashed; }
-  .pipe-idx { font-size: 11.5px; font-weight: 800; color: var(--gold-bright); letter-spacing: 0.06em; }
-  .pipe-name { font-size: 15.5px; font-weight: 800; color: #FFFFFF; }
-  .pipe-wf { font-size: 12.5px; color: rgba(255, 255, 255, 0.72); }
-
-  .stations-5 {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .st-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 20px 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    transition: all 0.2s ease;
-  }
-  .st-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: var(--shadow-soft); }
-  .st-card.is-now { border-color: var(--gold); background: var(--gold-tint); }
-  .st-num { font-size: 12px; font-weight: 800; color: var(--gold-deep); }
-  .st-title { font-family: var(--font-serif); font-size: 18px; font-weight: 700; }
-  .st-desc { font-size: 13.5px; color: var(--muted); }
-
-  @media (max-width: 960px) {
-    .engine-nav, .eng-panel.is-active { grid-template-columns: 1fr; }
-    .pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stations-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  @media (max-width: 560px) {
-    .pipe-grid, .stations-5 { grid-template-columns: 1fr; }
-    .hero-metrics { margin-top: -28px; }
-  }
-</style>
 </head>
 <body>
-<div class="hdr-shell">
-  <header class="hdr">
-    <div class="wrap hdr-inner">
-      <a href="journey.html" data-keep class="brand">
-        <div class="brand-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 8.6L21.5 11.5L14.8 14.4L12 21L9.2 14.4L2.5 11.5L9.2 8.6L12 2Z"/><circle cx="12" cy="11.5" r="2.2"/></svg></div>
-        <div class="brand-meta">
-          <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
-          <span class="brand-sub"><span class="live-pulse"></span>מערכת הדגמה חיה מבית Digital Breakpoint</span>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="journey.html" class="brand-lockup" data-keep>
+        <span class="brand-en latin">AURORA</span>
+        <span class="brand-sep">|</span>
+        <span class="brand-he" data-clinic-short>אורורה אסתטיקה</span>
+        <span class="brand-sub">מבית Digital Breakpoint</span>
       </a>
-      <a href="index.html" data-keep class="hdr-cta">להתנסות בחוויית המטופלת &larr;</a>
+      <nav class="station-nav" aria-label="תחנות הדמו">
+        <a href="journey.html" class="station-link active" data-keep><span class="station-num">01</span> מסע המטופלת</a>
+        <a href="index.html" class="station-link" data-keep><span class="station-num">02</span> הרשמה</a>
+        <a href="welcome.html" class="station-link" data-keep><span class="station-num">03</span> תפריט טיפולים</a>
+        <a href="questionnaire.html" class="station-link" data-keep><span class="station-num">04</span> שאלון התאמה</a>
+        <a href="roi-simple.html" class="station-link" data-keep><span class="station-num">05</span> מחשבון ROI</a>
+      </nav>
     </div>
   </header>
-  <nav class="rail" aria-label="תחנות הדמו">
-    <ol class="rail-list">
-      <li><a href="journey.html" data-keep class="rail-link is-active"><span class="rail-num">1</span>מסע המטופלת</a></li>
-      <li><a href="index.html" data-keep class="rail-link"><span class="rail-num">2</span>דף נחיתה</a></li>
-      <li><a href="welcome.html" data-keep class="rail-link"><span class="rail-num">3</span>תפריט טיפולים</a></li>
-      <li><a href="questionnaire.html" data-keep class="rail-link"><span class="rail-num">4</span>שאלון התאמה</a></li>
-      <li><a href="roi-simple.html" data-keep class="rail-link"><span class="rail-num">5</span>מחשבון ROI</a></li>
-    </ol>
-  </nav>
-</div>
 
-<main>
-  <section class="hero-dark" style="padding-bottom:108px;">
-    <div class="silk-orbs" aria-hidden="true">
-      <div class="orb o1"></div>
-      <div class="orb o2"></div>
-      <div class="orb o3"></div>
-      <div class="silk-grid"></div>
-    </div>
-    <div class="wrap">
-      <div class="eyebrow eyebrow--light">תחנה 1 מתוך 5 | מערכת הצמיחה למרפאות אסתטיקה ומד ספא</div>
-      <h1>מערכת <em>יומן מלא והכפלת ערך מטופלת</em> לקליניקות אסתטיקה</h1>
-      <p class="hero-lead">
-        לא עוד קמפיין לידים שנופלים בין הכיסאות. מערכת סגורה שפועלת 24/7 בוואטסאפ של הקליניקה: עונה תוך 60 שניות, משריינת חדר ומכשיר ב-Service Menu, מצמצמת No-Show, ומייצרת הכנסה כבר בשבוע הראשון מהמאגר הקיים.
-      </p>
-      <div class="hero-actions">
-        <a href="index.html" data-keep class="btn btn-gold">לחוות את מסע המטופלת בלייב (תחנה 2) &larr;</a>
-        <a href="roi-simple.html" data-keep class="btn btn-glass">לחשב את ההחזר במחשבון ROI</a>
+  <main>
+    <section class="hero-split">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-num">01</span>
+            <span class="eyebrow-rule"></span>
+            <span>DIGITAL BREAKPOINT | שיווק וצמיחה לקליניקות אסתטיקה</span>
+          </div>
+          <h1>יומן מלא, שפה מותגית מדויקת וחוויית מטופלת ברמה הגבוהה ביותר.</h1>
+          <p class="lead">
+            אנחנו לא מוכרים לקליניקות "עוד קמפיין לידים". אנחנו בונים עבור קליניקות אסתטיקה ומד ספא מערכת שיווק והמרה מלאה: מיתוג אסתטי ברמת מגזין, מענה בוואטסאפ תוך 60 שניות, יומן חי עם ניהול חדרים ומכשירים, והכפלת הערך של כל מטופלת במאגר.
+          </p>
+          <div class="btn-row">
+            <a href="index.html" class="btn btn-primary" data-keep>להתנסות בדף ההרשמה החי</a>
+            <a href="roi-simple.html" class="btn btn-outline" data-keep>לחשב פוטנציאל הכנסה לקליניקה</a>
+          </div>
+          <div class="hero-agency-note">
+            <strong>Digital Breakpoint</strong>
+            <span>סוכנות שיווק המתמחה בצמיחה, מיתוג והמרות לתחום הרפואה האסתטית והמד ספא.</span>
+          </div>
+        </div>
+
+        <figure class="editorial-figure">
+          <div class="editorial-frame" style="aspect-ratio: 16 / 10;">
+            <img src="assets/hero-editorial.svg" alt="קליניקת אסתטיקה בוטיקית מוארת באבן טרוורטין">
+          </div>
+          <figcaption class="editorial-caption">
+            <span>חוויית המותג שאנחנו מעצבים ומטמיעים עבור קליניקות אסתטיקה מובילות</span>
+            <span class="latin">TEL AVIV / AESTHETICS GROWTH</span>
+          </figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="hero-metrics">
-    <div class="wrap">
-      <div class="grid-4">
-        <div class="metric-card">
-          <div class="metric-val num">73%</div>
-          <div class="metric-lbl">מטופלות חוזרות</div>
-          <div class="metric-note">ליבת הרווח של מד ספא (AmSpa). בלי תזכורת חידוש לבוטוקס ומילוי, הכסף עובר למתחרים.</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val">פי <span class="num">2.5</span></div>
-          <div class="metric-lbl">פער סגירה בערב</div>
-          <div class="metric-note"><span class="num">12.8%</span> סגירה בפניות אחרי שעות העבודה מול <span class="num">31.8%</span> ביום (PitCrew Labs).</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val num">84%</div>
-          <div class="metric-lbl">התייצבות בקביעה מהירה</div>
-          <div class="metric-note">כשתור נקבע תוך 5 דקות מהפנייה, מול <span class="num">71%</span> בקביעה אחרי יותר מ-24 שעות.</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-val num">61% &rarr; 78%</div>
-          <div class="metric-lbl">קפיצה בהתייצבות</div>
-          <div class="metric-note">עם רצף 3 תזכורות ואישור הגעה (72, 24 ו-2 שעות לפני), ועד <span class="num">87%</span> עם מקדמה.</div>
+    <section class="benchmark-strip" aria-label="נתוני שוק מרכזיים">
+      <div class="container">
+        <div class="benchmark-grid">
+          <div class="benchmark-cell">
+            <div class="benchmark-val">73%</div>
+            <div class="benchmark-title">הכנסות ממטופלות חוזרות</div>
+            <p class="benchmark-desc">רוב הקליניקות לא שולחות תזכורת רענון לבוטוקס אחרי 90 יום ולמילוי אחרי 180 יום, ומשאירות רווח נקי על הרצפה.</p>
+          </div>
+          <div class="benchmark-cell">
+            <div class="benchmark-val">×2.5</div>
+            <div class="benchmark-title">פער הסגירה בשעות הערב</div>
+            <p class="benchmark-desc">פנייה שמקבלת מענה אוטומטי ויומן חי ב-22:30 בלילה סוגרת פי 2.5 יותר מליד שמחכה למזכירה ביום ראשון.</p>
+          </div>
+          <div class="benchmark-cell">
+            <div class="benchmark-val">84%</div>
+            <div class="benchmark-title">התייצבות בקביעה תוך 5 דק׳</div>
+            <p class="benchmark-desc">ברגע שהמטופלת מקבלת מענה מיידי ובוחרת טיפול ושעה לבד בתפריט החי, ההתייצבות לייעוץ קופצת דרמטית.</p>
+          </div>
+          <div class="benchmark-cell">
+            <div class="benchmark-val">87%</div>
+            <div class="benchmark-title">הגעה עם תזכורות ומקדמה</div>
+            <p class="benchmark-desc">רצף 3 תזכורות (72, 24 ו-2 שעות לפני) בשילוב הצהרת בריאות וקישור מקדמה ישראלי מצמצם כיסאות ריקים.</p>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="eyebrow">3 המנועים שמפעילים את הקליניקה</div>
-      <h2>בחרו מנוע כדי לראות מה קורה אצל המטופלת בזמן אמת</h2>
-      <p class="sec-lead">כל ההודעות יוצאות ממספר הוואטסאפ של הקליניקה, בשעות חכמות (מענה ראשון 24/7, והמשך טיפול בשעות פעילות ישראל בלבד).</p>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-num">02</span>
+              <span class="eyebrow-rule"></span>
+              <span>שלושת מנועי הצמיחה</span>
+            </div>
+            <h2>איך אנחנו הופכים תנועה מקמפיינים ליומן מלא ולמטופלות חוזרות</h2>
+          </div>
+          <p class="section-head-note">לחצי על כל מנוע כדי לראות את תהליך האוטומציה ואת הודעות הוואטסאפ האמיתיות שיוצאות מהקליניקה.</p>
+        </div>
 
-      <div class="engine-nav" role="tablist">
-        <button type="button" class="eng-btn is-active" data-eng="1" role="tab" aria-selected="true">
-          <span class="eng-kicker">מנוע 01 | קליטה ויומן חי</span>
-          <span class="eng-title">מענה תוך 60 שניות + Service Menu 24/7</span>
-        </button>
-        <button type="button" class="eng-btn" data-eng="2" role="tab" aria-selected="false">
-          <span class="eng-kicker">מנוע 02 | הגנה על הכיסא</span>
-          <span class="eng-title">השמדת No-Show וחילוץ תוך 15 דקות</span>
-        </button>
-        <button type="button" class="eng-btn" data-eng="3" role="tab" aria-selected="false">
-          <span class="eng-kicker">מנוע 03 | כסף מהמאגר</span>
-          <span class="eng-title">החייאת מאגר + שימור 90 יום + ביקורות</span>
-        </button>
-      </div>
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="engine1" role="tab" aria-selected="true">
+            <span class="tab-num">01</span>
+            <span class="tab-label">מענה ב-60 שניות ויומן חי</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="engine2" role="tab" aria-selected="false">
+            <span class="tab-num">02</span>
+            <span class="tab-label">השמדת No-Show ותזכורות</span>
+          </button>
+          <button type="button" class="tab-btn" data-tab="engine3" role="tab" aria-selected="false">
+            <span class="tab-num">03</span>
+            <span class="tab-label">החייאת מאגר ושימור 90 יום</span>
+          </button>
+        </div>
 
-      <div class="card-luxury">
-        <!-- מנוע 1 -->
-        <div class="eng-panel is-active" id="eng-1">
+        <!-- ENGINE 1 -->
+        <div class="engine-grid engine-panel active" id="panel-engine1">
           <div>
-            <span class="chip chip-gold" style="margin-bottom:14px;">פותר את דליפת הערב והסופ"ש</span>
-            <h3 style="font-size:28px; margin-bottom:10px;">מכל פנייה לתור מאושר ביומן בלי שמזכירה תרדוף אחרי לידים קרים</h3>
-            <ul class="step-flow">
+            <h3>מענה אנושי ומדויק 24/7, גם כשצוות הקליניקה כבר בבית</h3>
+            <p class="lead" style="margin-top: 14px; font-size: 16.5px;">
+              רוב הפניות בתחום האסתטיקה נכנסות בערב ובסוף השבוע. במקום שהמטופלת תעבור למתחרה בזמן שהיא מחכה לטלפון, המערכת משגרת וואטסאפ אישי מהמספר העסקי של הקליניקה ומובילה ישירות לבחירת טיפול ושעה.
+            </p>
+            <ul class="engine-points">
               <li>
-                <span class="step-pill">00:00</span>
-                <div><strong>דף נחיתה 2 שלבים:</strong> שם וטלפון בלבד בשלב 1, העשרה ובחירת טיפול בשלב 2.</div>
+                <span class="pt-idx">01</span>
+                <div><strong>טופס 2 שלבים עם חיכוך אפסי</strong>בשלב הראשון משאירים שם וטלפון בלבד; בשלב השני בוחרים תחום טיפול ושעה, והליד כבר נפתח ב-CRM.</div>
               </li>
               <li>
-                <span class="step-pill">00:60</span>
-                <div><strong>וואטסאפ אוטומטי 24/7 (MED-00):</strong> ברכה אישית, בקשה לשמירת המספר <span class="num">055-250-7652</span> וקישור ישיר לתפריט הטיפולים.</div>
+                <span class="pt-idx">02</span>
+                <div><strong>תפריט טיפולים חי (Service Menu)</strong>המטופלת בוחרת הזרקות (30 דק׳), לייזר (45 דק׳) או טיפול פנים (60 דק׳) מתוך חלונות פנויים אמיתיים.</div>
               </li>
               <li>
-                <span class="step-pill">24/7</span>
-                <div><strong>Service Menu + חדרים ומכשירים:</strong> המטופלת בוחרת טיפול (30 / 45 / 60 דק׳), מטפלת ושעה. המערכת משריינת במקביל את חדר הטיפול ומכשיר הלייזר למניעת כפילויות.</div>
+                <span class="pt-idx">03</span>
+                <div><strong>שריון אוטומטי של חדר ומכשיר</strong>היומן מונע כפילויות לא רק לפי רופא או מטפלת, אלא גם לפי חדר הטיפולים ומכשיר הלייזר המשותף.</div>
               </li>
             </ul>
           </div>
-          <div class="iphone">
-            <div class="iphone-screen">
-              <div class="wa-top">
-                <div class="wa-av">א</div>
-                <div class="wa-top-txt">
-                  <b data-clinic-short>אורורה אסתטיקה</b>
-                  <small>מחוברת כעת • וואטסאפ רשמי</small>
+
+          <div class="phone-frame" aria-label="תצוגת שיחת וואטסאפ מנוע 1">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div>
+                  <div class="phone-contact-name" data-clinic-short>אורורה אסתטיקה</div>
+                  <div class="phone-contact-sub">מחוברת עכשיו | <span data-wa-display>055-250-7652</span></div>
                 </div>
+                <div class="phone-channel">WHATSAPP</div>
               </div>
-              <div class="wa-chat">
-                <div class="wa-msg">
-                  היי נועה, איזה כיף שפנית לקליניקת אורורה אסתטיקה!<br><br>
-                  כדי שנשמור על קשר נוח, שמרי בבקשה את המספר שלנו (<span class="num">055-250-7652</span>) באנשי הקשר.<br><br>
-                  אפשר לבחור כבר עכשיו טיפול ושעה פנויה בתפריט הטיפולים החי שלנו, או פשוט לענות לי כאן ונכוון אותך בשמחה.
-                  <div class="wa-meta"><span>22:31</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+              <div class="phone-messages">
+                <div class="msg-bubble msg-in">
+                  היי נועה, איזה כיף שפנית אלינו לקליניקת אורורה אסתטיקה.
+                  כדי שנוכל לשלוח לך תזכורות והכנה מסודרת, שמרי את המספר שלנו אצלך בנייד.
+                  כאן בוחרים טיפול, רופא ושעה פנויה ישירות ביומן:
+                  <span class="msg-link">לפתיחת תפריט הטיפולים החי</span>
+                  <span class="msg-meta">22:14</span>
                 </div>
-                <div class="wa-msg wa-msg-me">
-                  איזה מהירות! הזרקות ובוטוקס, קובעת עכשיו לשלישי בערב
-                  <div class="wa-meta"><span>22:33</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+                <div class="msg-bubble msg-out">
+                  מושלם, שריינתי ייעוץ והזרקות ליום שלישי ב-18:00.
+                  <span class="msg-meta">22:16</span>
+                </div>
+                <div class="msg-bubble msg-in">
+                  מעולה נועה, התור וחדר הטיפולים משוריינים עבורך ליום שלישי ב-18:00. נשלח לך תזכורת והצהרת בריאות קצרה לקראת המועד.
+                  <span class="msg-meta">22:16</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- מנוע 2 -->
-        <div class="eng-panel" id="eng-2">
+        <!-- ENGINE 2 -->
+        <div class="engine-grid engine-panel" id="panel-engine2">
           <div>
-            <span class="chip chip-gold" style="margin-bottom:14px;">מגן על שעות הרופא והמכשיר</span>
-            <h3 style="font-size:28px; margin-bottom:10px;">סוף לכיסאות ריקים וביטולים ברגע האחרון</h3>
-            <ul class="step-flow">
+            <h3>סוף לכיסאות ריקים וביטולים של הרגע האחרון</h3>
+            <p class="lead" style="margin-top: 14px; font-size: 16.5px;">
+              כל שעה ריקה של רופא או מכשיר לייזר עולה לקליניקה אלפי שקלים בחודש. המערכת מפעילה פרוטוקול התייצבות מוקפד עם אישור בלחיצה, הצהרת בריאות מקדימה וחילוץ אוטומטי למי שנאלצה לדחות.
+            </p>
+            <ul class="engine-points">
               <li>
-                <span class="step-pill">72 שעות</span>
-                <div><strong>תזכורת + הצהרת בריאות דיגיטלית:</strong> נשלחת עם קישור להצהרת בריאות והסכמה שנשמרת אוטומטית בכרטיס המטופלת (ואופציה לקישור מקדמה).</div>
+                <span class="pt-idx">01</span>
+                <div><strong>רצף תזכורות 72 / 24 / 2 שעות לפני</strong>72 שעות לפני יוצאים טיפים והצהרת בריאות דיגיטלית; 24 שעות לפני אישור הגעה בהשבה 1 או הזזה בהשבה 2; שעתיים לפני תזכורת נעימה שהחדר מוכן.</div>
               </li>
               <li>
-                <span class="step-pill">24 שעות</span>
-                <div><strong>אישור הגעה בלחיצה:</strong> תשובה 1 לאישור (מעביר לשלב אושרה הגעה ושולח הוראות הגעה וחניה) או 2 להזזה.</div>
+                <span class="pt-idx">02</span>
+                <div><strong>שמירת שעות פעילות מכובדת</strong>המענה הראשוני עובד 24/7, אבל כל הפולואפים והתזכורות פועלים רק בשעות הפעילות (א עד ה 09:00 עד 20:00, ו 09:00 עד 13:00), ללא הודעות בלילה או בשבת.</div>
               </li>
               <li>
-                <span class="step-pill">2 שעות</span>
-                <div><strong>תזכורת יציאה:</strong> מוודאת התייצבות ומקפיצה הגעה מ-61% ל-78%.</div>
-              </li>
-              <li>
-                <span class="step-pill">+15 דק׳</span>
-                <div><strong>חילוץ No-Show (MED-02):</strong> הודעה אמפתית עם קישור ישיר לבחירת מועד חלופי השבוע.</div>
+                <span class="pt-idx">03</span>
+                <div><strong>חילוץ No-Show תוך 15 דקות</strong>אם מטופלת לא הגיעה או ביטלה, גרירה אחת בפייפליין שולחת הודעה אמפתית עם קישור לשיבוץ מחדש באותו שבוע.</div>
               </li>
             </ul>
           </div>
-          <div class="iphone">
-            <div class="iphone-screen">
-              <div class="wa-top">
-                <div class="wa-av">א</div>
-                <div class="wa-top-txt">
-                  <b data-clinic-short>אורורה אסתטיקה</b>
-                  <small>תזכורות ואישור הגעה</small>
+
+          <div class="phone-frame" aria-label="תצוגת שיחת וואטסאפ מנוע 2">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div>
+                  <div class="phone-contact-name" data-clinic-short>אורורה אסתטיקה</div>
+                  <div class="phone-contact-sub">פרוטוקול אישור הגעה</div>
                 </div>
+                <div class="phone-channel">WHATSAPP</div>
               </div>
-              <div class="wa-chat">
-                <div class="wa-msg">
-                  היי נועה, תזכורת נעימה לתור שלך מחר בשעה <span class="num">17:00</span> בקליניקת אורורה אסתטיקה.<br><br>
-                  כדי שנשמור לך את הרופא, החדר והמכשיר, השיבי בספרה אחת:<br>
-                  <strong>1</strong> לאישור הגעה<br>
-                  <strong>2</strong> להזזת מועד
-                  <div class="wa-meta"><span>17:00</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+              <div class="phone-messages">
+                <div class="msg-bubble msg-in">
+                  היי נועה, מחכות לך מחר ב-18:00 לייעוץ והזרקות בקליניקת אורורה אסתטיקה.
+                  החדר והרופא שמורים עבורך.
+                  השיבי 1 לאישור הגעה, או 2 לבחירת מועד חלופי ביומן.
+                  <span class="msg-meta">18:00</span>
                 </div>
-                <div class="wa-msg wa-msg-me">
+                <div class="msg-bubble msg-out">
                   1
-                  <div class="wa-meta"><span>17:02</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+                  <span class="msg-meta">18:04</span>
                 </div>
-                <div class="wa-msg">
-                  איזה כיף שאישרת, נועה! החדר והמכשיר שמורים לך למחר ב-17:00. יש חניה ברחוב ובחניון הסמוך, מחכים לך!
-                  <div class="wa-meta"><span>17:02</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+                <div class="msg-bubble msg-in">
+                  תודה נועה, הגעתך אושרה. אם עדיין לא מילאת, מצרפות כאן את הצהרת הבריאות הקצרה (דקה אחת) כדי שנכנס ישר לטיפול בלי המתנה.
+                  <span class="msg-link">למילוי הצהרת בריאות דיגיטלית</span>
+                  <span class="msg-meta">18:04</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- מנוע 3 -->
-        <div class="eng-panel" id="eng-3">
+        <!-- ENGINE 3 -->
+        <div class="engine-grid engine-panel" id="panel-engine3">
           <div>
-            <span class="chip chip-sage" style="margin-bottom:14px;">מייצר הכנסה כבר בשבוע הראשון</span>
-            <h3 style="font-size:28px; margin-bottom:10px;">הופך את מאגר המטופלות הקיים למכונת הכנסות קבועה</h3>
-            <ul class="step-flow">
+            <h3>הכסף המהיר ביותר נמצא במאגר שכבר יש לקליניקה</h3>
+            <p class="lead" style="margin-top: 14px; font-size: 16.5px;">
+              כסוכנות שיווק מומחית לתחום, אנחנו יודעים שהדרך המהירה ביותר להחזיר את ההשקעה כבר בשבוע הראשון היא החייאת מטופלות שלא ביקרו 4 עד 6 חודשים, ובניית מנוע שימור וביקורות גוגל אוטומטי.
+            </p>
+            <ul class="engine-points">
               <li>
-                <span class="step-pill">שבוע 1</span>
-                <div><strong>החייאת מאגר ישן (MED-03):</strong> וואטסאפ אישי למטופלות ולידים רדומים (4 עד 6 חודשים) שמחזיר תורים ליומן בלי להוסיף שקל למדיה.</div>
+                <span class="pt-idx">01</span>
+                <div><strong>קמפיין החייאת מאגר בשבוע הראשון</strong>פנייה אישית ואלגנטית בוואטסאפ למטופלות ותיקות עם הטבת רענון מוגבלת, שממלאת יומן בלי להוסיף שקל לתקציב המדיה.</div>
               </li>
               <li>
-                <span class="step-pill">48 שעות</span>
-                <div><strong>בקשת ביקורת גוגל (MED-05):</strong> נשלחת 48 שעות אחרי הטיפול בשעות הפעילות ובונה מוניטין אורגני מנצח.</div>
+                <span class="pt-idx">02</span>
+                <div><strong>תזכורת חידוש אוטומטית אחרי 90 ו-180 יום</strong>לפי סוג הטיפול ותאריך הטיפול האחרון: תזכורת רענון לבוטוקס אחרי 90 יום ולמילוי אחרי 180 יום עם קישור ישיר לשריון.</div>
               </li>
               <li>
-                <span class="step-pill">90 / 180 יום</span>
-                <div><strong>גלגל שימור וחידוש (MED-04):</strong> תזכורת חידוש אוטומטית אחרי 90 יום לבוטוקס ו-180 יום למילוי, עם קישור ישיר לתפריט הטיפולים.</div>
+                <span class="pt-idx">03</span>
+                <div><strong>ביקורת גוגל 48 שעות אחרי טיפול</strong>נשלחת בדיוק כשהמטופלת מרוצה ורואה תוצאה, ובונה לקליניקה סמכות אורגנית שמוזילה את עלות הליד בכל הקמפיינים.</div>
               </li>
             </ul>
           </div>
-          <div class="iphone">
-            <div class="iphone-screen">
-              <div class="wa-top">
-                <div class="wa-av">א</div>
-                <div class="wa-top-txt">
-                  <b data-clinic-short>אורורה אסתטיקה</b>
-                  <small>שימור מטופלות וביקורות</small>
+
+          <div class="phone-frame" aria-label="תצוגת שיחת וואטסאפ מנוע 3">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div>
+                  <div class="phone-contact-name" data-clinic-short>אורורה אסתטיקה</div>
+                  <div class="phone-contact-sub">שימור וחידוש טיפולים</div>
                 </div>
+                <div class="phone-channel">WHATSAPP</div>
               </div>
-              <div class="wa-chat">
-                <div class="wa-msg">
-                  היי נועה, עברו כבר כ-3 חודשים מהטיפול האחרון שלך בקליניקת אורורה אסתטיקה!<br><br>
-                  זה בדיוק החלון המומלץ לרענון עדין ששומר על התוצאה הטבעית. שמרתי לך שעות נוחות לשבוע הקרוב בתפריט התורים שלנו.
-                  <div class="wa-meta"><span>11:15</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+              <div class="phone-messages">
+                <div class="msg-bubble msg-in">
+                  היי נועה, עברו בדיוק 3 חודשים מהטיפול האחרון שלך אצלנו.
+                  זה הזמן האידיאלי לרענון עדין ששומר על התוצאה הטבעית בלי להעמיס.
+                  שריינו עבור מטופלות חוזרות כמה חלונות נוחים לשבוע הבא:
+                  <span class="msg-link">לבחירת מועד רענון ביומן</span>
+                  <span class="msg-meta">11:30</span>
                 </div>
-                <div class="wa-msg wa-msg-me">
-                  בדיוק חשבתי על זה השבוע! נכנסת לקבוע עכשיו
-                  <div class="wa-meta"><span>11:19</span><span class="wa-ticks">&#10003;&#10003;</span></div>
+                <div class="msg-bubble msg-out">
+                  בדיוק חשבתי על זה השבוע! נכנסת לבחור שעה.
+                  <span class="msg-meta">11:42</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 8-Stage Pipeline Strip -->
-  <section class="hero-dark" style="padding-block:68px;">
-    <div class="silk-orbs" aria-hidden="true">
-      <div class="orb o1" style="opacity:0.32;"></div>
-      <div class="silk-grid"></div>
-    </div>
-    <div class="wrap">
-      <div class="eyebrow eyebrow--light">שקיפות מלאה במור דן (GoHighLevel)</div>
-      <h2 style="color:#FFFFFF; margin-bottom:10px;">8 שלבי פייפליין הקליניקה: כל גרירה מפעילה וואטסאפ חכם</h2>
-      <p class="hero-lead" style="margin-bottom:30px;">7 מתוך 8 שלבים מכוסים באוטומציה חיה. רק שלב הספאם נשאר שקט בכוונה.</p>
-      <div class="pipe-grid">
-        <div class="pipe-stage">
-          <span class="pipe-idx">01 | MED-00 (24/7)</span>
-          <span class="pipe-name">ליד חדש</span>
-          <span class="pipe-wf">מענה תוך 60 שנ׳ + שמירת מספר + קישור לתפריט טיפולים</span>
-        </div>
-        <div class="pipe-stage">
-          <span class="pipe-idx">02 | MED-00b</span>
-          <span class="pipe-name">בטיפול - ניסיון קשר</span>
-          <span class="pipe-wf">הודעת שיחה שלא נענתה + תיאום עצמי (שעות פעילות)</span>
-        </div>
-        <div class="pipe-stage">
-          <span class="pipe-idx">03 | MED-01</span>
-          <span class="pipe-name">ייעוץ / תור נקבע</span>
-          <span class="pipe-wf">תזכורות 72 / 24 / 2 שעות + הצהרת בריאות דיגיטלית</span>
-        </div>
-        <div class="pipe-stage">
-          <span class="pipe-idx">04 | MED-01b</span>
-          <span class="pipe-name">אושרה הגעה (תזכורות)</span>
-          <span class="pipe-wf">אישור שריון חדר ומכשיר + הוראות הגעה וחניה</span>
-        </div>
-        <div class="pipe-stage">
-          <span class="pipe-idx">05 | MED-02b</span>
-          <span class="pipe-name">הגיעה לייעוץ / טיפול</span>
-          <span class="pipe-wf">פולואפ חם לאחר הייעוץ + מענה על תמחור ותכנית</span>
-        </div>
-        <div class="pipe-stage">
-          <span class="pipe-idx">06 | MED-02</span>
-          <span class="pipe-name">לא הגיעה / ביטלה</span>
-          <span class="pipe-wf">חילוץ אמפתי תוך 15 דקות + קישור לבחירת מועד חלופי</span>
-        </div>
-        <div class="pipe-stage">
-          <span class="pipe-idx">07 | MED-05 + MED-04</span>
-          <span class="pipe-name">טיפול הושלם ושימור</span>
-          <span class="pipe-wf">ביקורת גוגל אחרי 48 שעות + חידוש 90 / 180 יום</span>
-        </div>
-        <div class="pipe-stage is-silent">
-          <span class="pipe-idx">08 | שקט</span>
-          <span class="pipe-name">לא רלוונטי / ספאם</span>
-          <span class="pipe-wf">ללא שליחת הודעות אוטומטיות</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-silk" id="israeli-essentials">
-    <div class="wrap">
-      <div class="eyebrow">מותאם לסטנדרט הקליניקות בישראל</div>
-      <h2>שני תהליכים קריטיים שהמערכת מנהלת לבד אחרי קביעת התור</h2>
-      <p class="sec-lead">בלי ניירת בדלפק הקבלה ובלי לרדוף אחרי אישורי תשלום. הכל נשלח בוואטסאפ של הקליניקה ונשמר אוטומטית בכרטיס המטופלת.</p>
-      <div class="essentials-grid">
-        <article class="essential-card">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-            <div class="icon-medallion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
-            <span class="chip chip-gold">72 שעות לפני התור</span>
+    <section class="section section-stone">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-head-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-num">03</span>
+              <span class="eyebrow-rule"></span>
+              <span>פייפליין מלא ב-CRM</span>
+            </div>
+            <h2>8 שלבים שקופים, 7 מהם מפעילים וואטסאפ חכם בגרירה אחת</h2>
           </div>
-          <h3>טופס הצהרת בריאות והסכמה דיגיטלית</h3>
-          <p>המטופלת מקבלת קישור ישיר לנייד 72 שעות לפני התור, ממלאת וחותמת דיגיטלית בדקה, והטופס נשמר ישירות בכרטיס שלה במערכת לפני שהיא נכנסת לחדר הטיפול.</p>
-        </article>
-        <article class="essential-card">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-            <div class="icon-medallion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
-            <span class="chip chip-sage">אופציונלי נגד No-Show</span>
+          <p class="section-head-note">בכל שינוי שלב בכרטיסיית המטופלת במור דן, יוצאת ההודעה המדויקת המתאימה לשלב (למעט שלב ספאם שנשאר שקט).</p>
+        </div>
+
+        <div class="pipeline-grid">
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">01</span><span class="stage-status">אוטומטי 24/7</span></div>
+            <div>
+              <div class="stage-title">ליד חדש</div>
+              <p class="stage-desc">נכנס מהקמפיין או מדף הנחיתה; מקבל וואטסאפ אישי תוך 60 שניות וקישור לתפריט הטיפולים החי.</p>
+            </div>
           </div>
-          <h3>מקדמה או דמי ביטול דרך סליקה ישראלית</h3>
-          <p>אם הקליניקה בוחרת להפעיל מקדמה לשריון חדר ורופא, המערכת שולחת אוטומטית בוואטסאפ קישור תשלום ישראלי (Grow, Cardcom או Morning) מיד אחרי קביעת התור.</p>
-        </article>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">02</span><span class="stage-status">אוטומטי בשעות פעילות</span></div>
+            <div>
+              <div class="stage-title">בטיפול וניסיון קשר</div>
+              <p class="stage-desc">הודעת מעקב עדינה למי שעדיין לא קבעה תור, עם אפשרות לשאול שאלה קצרה או לבחור שעה.</p>
+            </div>
+          </div>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">03</span><span class="stage-status">אוטומטי 72/24/2</span></div>
+            <div>
+              <div class="stage-title">נקבע ייעוץ או טיפול</div>
+              <p class="stage-desc">אישור שריון מיידי, הצהרת בריאות 72 שעות לפני, אישור הגעה 24 שעות לפני ותזכורת שעתיים לפני.</p>
+            </div>
+          </div>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">04</span><span class="stage-status">אוטומטי</span></div>
+            <div>
+              <div class="stage-title">אושרה הגעה</div>
+              <p class="stage-desc">הודעת אישור אלגנטית עם מיקום הקליניקה, חניה והנחיות הכנה קצרות לפני הטיפול.</p>
+            </div>
+          </div>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">05</span><span class="stage-status">אוטומטי תוך 15 דק׳</span></div>
+            <div>
+              <div class="stage-title">לא הגיעה / ביטול</div>
+              <p class="stage-desc">הודעת חילוץ אמפתית עם קישור ישיר לשיבוץ מחדש השבוע, בלי שיחת מרדף מביכה.</p>
+            </div>
+          </div>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">06</span><span class="stage-status">אוטומטי</span></div>
+            <div>
+              <div class="stage-title">הגיעה לייעוץ</div>
+              <p class="stage-desc">סיכום ייעוץ מסודר בוואטסאפ עם תכנית הטיפול המומלצת וקישור נוח לקביעת המפגש הבא.</p>
+            </div>
+          </div>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">07</span><span class="stage-status">ביקורת + 90/180 יום</span></div>
+            <div>
+              <div class="stage-title">טיפול הושלם ושימור</div>
+              <p class="stage-desc">בקשת ביקורת גוגל אחרי 48 שעות ותזכורת חידוש אוטומטית אחרי 90 יום (בוטוקס) או 180 יום (מילוי).</p>
+            </div>
+          </div>
+          <div class="stage-cell">
+            <div class="stage-top"><span class="stage-num">08</span><span class="stage-status muted">שקט במכוון</span></div>
+            <div>
+              <div class="stage-title">לא רלוונטי / ספאם</div>
+              <p class="stage-desc">עוצר מיידית את כל רצפי הפולואפ כדי לשמור על ניקיון המאגר ואיכות החשבון.</p>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="sec">
-    <div class="wrap">
-      <div class="eyebrow">המשך ההדגמה החיה</div>
-      <h2>5 תחנות מסע המטופלת ובעל הקליניקה</h2>
-      <p class="sec-lead">דלגו בין התחנות או המשיכו ישירות לדף הנחיתה כדי לראות את הטופס שולח ליד חי למור דן.</p>
-      <div class="stations-5">
-        <a href="journey.html" data-keep class="st-card is-now">
-          <span class="st-num">תחנה 1 (אתם כאן)</span>
-          <span class="st-title">מסע המטופלת</span>
-          <span class="st-desc">3 המנועים, 8 השלבים ונתוני השוק</span>
-        </a>
-        <a href="index.html" data-keep class="st-card">
-          <span class="st-num">תחנה 2</span>
-          <span class="st-title">דף נחיתה 2 שלבים</span>
-          <span class="st-desc">קליטת ליד חי ישירות למור דן</span>
-        </a>
-        <a href="welcome.html" data-keep class="st-card">
-          <span class="st-num">תחנה 3</span>
-          <span class="st-title">חימום + יומן חי</span>
-          <span class="st-desc">שמירת מספר, וואטסאפ ו-Service Menu</span>
-        </a>
-        <a href="questionnaire.html" data-keep class="st-card">
-          <span class="st-num">תחנה 4</span>
-          <span class="st-title">שאלון התאמה</span>
-          <span class="st-desc">צ'אט אבחון ודירוג בשלות A / B / C</span>
-        </a>
-        <a href="roi-simple.html" data-keep class="st-card">
-          <span class="st-num">תחנה 5</span>
-          <span class="st-title">מחשבון ROI</span>
-          <span class="st-desc">חישוב דליפה ותוספת הכנסה בזמן אמת</span>
-        </a>
+    <section class="section">
+      <div class="container spread-grid">
+        <figure class="editorial-figure">
+          <div class="editorial-frame" style="aspect-ratio: 4 / 3;">
+            <img src="assets/treatment-suite.svg" alt="חדר טיפולים מינימליסטי ויוקרתי בקליניקת אסתטיקה">
+          </div>
+          <figcaption class="editorial-caption">
+            <span>חדר טיפולים 1 ומכשיר לייזר משויכים אוטומטית ביומן השירותים</span>
+            <span class="latin">ROOMS &amp; EQUIPMENT SYNC</span>
+          </figcaption>
+        </figure>
+
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-num">04</span>
+            <span class="eyebrow-rule"></span>
+            <span>התאמה מלאה לשוק הישראלי</span>
+          </div>
+          <h2>פרטים תפעוליים שכל בעלת קליניקה שואלת עליהם בפגישה</h2>
+          <div class="spec-list">
+            <div class="spec-item">
+              <div class="spec-item-title">הצהרת בריאות וטופס הסכמה דיגיטלי</div>
+              <p class="spec-item-desc">נשלחים אוטומטית בוואטסאפ 72 שעות לפני התור ונשמרים ישירות בכרטיס המטופלת במור דן, ללא דפים ומילוי בהמתנה.</p>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item-title">מקדמה נגד No-Show בסליקה ישראלית</div>
+              <p class="spec-item-desc">במקום להיתקע על Stripe שאינו מתאים לכל קליניקה בארץ, המערכת שולחת אוטומטית קישור תשלום ישראלי (Grow, Cardcom או Morning) מיד לאחר קביעת התור.</p>
+            </div>
+            <div class="spec-item">
+              <div class="spec-item-title">שיווק + תשתית תחת קורת גג אחת</div>
+              <p class="spec-item-desc">Digital Breakpoint בונה גם את הקמפיינים והקריאייטיב האסתטי וגם את תשתית ההמרה, היומן והוואטסאפ, כדי שכל שקל במדיה יימדד עד הכיסא בקליניקה.</p>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top: 32px;">
+            <a href="index.html" class="btn btn-primary" data-keep>מעבר לתחנה 02: דף ההרשמה החי</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+  </main>
 
-<footer class="ftr">
-  <div class="wrap ftr-inner">
-    <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית <span class="ftr-gold">Digital Breakpoint</span></div>
-    <div>וואטסאפ הדמו הפעיל: <strong class="num" data-wa-display>055-250-7652</strong></div>
-  </div>
-</footer>
-<script src="config.js"></script>
-<script>
-(function(){
-  'use strict';
-  var btns = document.querySelectorAll('.eng-btn');
-  var panels = document.querySelectorAll('.eng-panel');
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var id = btn.getAttribute('data-eng');
-      btns.forEach(function(b){
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-credit">
+        <strong>Digital Breakpoint</strong> | מערכת צמיחה ושיווק ייעודית לקליניקות אסתטיקה ומד ספא (דמו <span data-clinic-short>אורורה אסתטיקה</span>)
+      </div>
+      <a href="index.html" class="footer-next" data-keep>תחנה הבאה: 02 דף הרשמה 2 שלבים</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab-btn');
+      var panels = document.querySelectorAll('.engine-panel');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            var on = t === btn;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('active', p.id === 'panel-' + target);
+          });
+        });
       });
-      panels.forEach(function(p){ p.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
-      var el = document.getElementById('eng-' + id);
-      if (el) el.classList.add('is-active');
-    });
-  });
-})();
-</script>
+    })();
+  </script>
 </body>
 </html>
