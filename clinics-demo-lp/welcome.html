@@ -1,272 +1,214 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#14110F">
   <title>תחנה 3: חימום ותפריט טיפולים חי | קליניקת אורורה אסתטיקה (דמו)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-  .welcome-hero {
-    padding: 40px 0 28px;
-  }
-  .welcome-banner {
-    background: linear-gradient(135deg, #27221F 0%, #1C1917 100%);
-    color: #FFFFFF;
-    border-radius: 24px;
-    padding: 34px 32px;
-    box-shadow: var(--shadow-lg);
+  .vip-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 24px;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 30px;
     align-items: center;
   }
-  .welcome-banner h1 {
-    font-size: clamp(1.8rem, 3.3vw, 2.5rem);
-    margin-bottom: 10px;
-    color: #FFFFFF;
-  }
-  .welcome-banner h1 em {
-    font-style: normal;
-    color: #E8CFAF;
-  }
-  .welcome-banner p {
-    color: rgba(255, 255, 255, 0.84);
-    margin: 0;
-    font-size: 0.98rem;
-  }
-  .save-card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(232, 207, 175, 0.28);
-    border-radius: 18px;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .save-phone {
-    font-family: var(--font-serif);
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: #E8CFAF;
-    direction: ltr;
-    text-align: right;
-  }
-  .service-card {
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: 18px;
-    padding: 22px;
+  .save-glass {
+    background: linear-gradient(155deg, rgba(229, 199, 160, 0.14), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(229, 199, 160, 0.36);
+    border-radius: 24px;
+    padding: 26px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     display: flex;
     flex-direction: column;
     gap: 12px;
-    transition: all 0.2s ease;
   }
-  .service-card:hover {
-    border-color: var(--gold);
-    box-shadow: var(--shadow-md);
+  .save-num {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
   }
-  .service-meta {
+  .cal-stage {
+    margin-top: -54px;
+    position: relative;
+    z-index: 4;
+  }
+  .cal-frame-card {
+    background: var(--white);
+    border: 1px solid rgba(198, 156, 109, 0.34);
+    border-radius: 30px;
+    padding: 28px;
+    box-shadow: var(--shadow-deep);
+  }
+  .cal-top {
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
     flex-wrap: wrap;
-    gap: 6px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
   }
-  .slot-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .slot-btn {
-    padding: 7px 13px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-tint);
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .slot-btn:hover {
-    border-color: var(--gold);
-    background: var(--gold-bg);
-  }
-  .slot-btn.is-picked {
-    background: var(--sage);
-    color: #FFFFFF;
-    border-color: var(--sage);
-  }
-  .booking-confirm {
-    display: none;
-    margin-top: 20px;
-    padding: 20px 22px;
-    border-radius: 16px;
-    background: var(--sage-bg);
-    border: 1px solid rgba(30, 126, 90, 0.28);
-    color: var(--ink);
-  }
-  .booking-confirm.is-on { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .iframe-wrap {
+  .cal-embed-wrap {
     width: 100%;
-    min-height: 680px;
-    border-radius: 18px;
+    min-height: 700px;
+    border-radius: 20px;
     overflow: hidden;
-    border: 1px solid var(--border);
-    background: #FFFFFF;
+    border: 1px solid var(--line);
+    background: var(--pearl);
   }
-  .iframe-wrap iframe {
+  .cal-embed-wrap iframe {
     width: 100%;
-    min-height: 680px;
+    min-height: 700px;
     border: 0;
     display: block;
   }
-  @media (max-width: 860px) {
-    .welcome-banner { grid-template-columns: 1fr; padding: 24px 20px; }
-  }
-
-  .essentials {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .essential-card {
-    background: var(--surface);
-    border: 1px solid var(--gold-border);
-    border-radius: 18px;
-    padding: 22px 22px 20px;
+  .svc-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
+    transition: transform 0.2s, border-color 0.2s;
   }
-  .essential-card h3 {
-    font-size: 1.22rem;
-    margin: 0;
+  .svc-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+  .svc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  @media (max-width: 900px) {
+    .vip-grid { grid-template-columns: 1fr; }
+    .cal-frame-card { padding: 20px 16px; border-radius: 22px; }
   }
-  .essential-card p {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.95rem;
-  }
-  @media (max-width: 760px) {
-    .essentials { grid-template-columns: 1fr; }
-  }
-
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a href="journey.html" data-keep class="brand">
-      <div class="brand-mark">א</div>
-      <div class="brand-text">
-        <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
-        <span class="brand-sub"><span class="demo-dot"></span>דמו אינטראקטיבי חי מבית Digital Breakpoint</span>
-      </div>
-    </a>
-    <nav class="station-nav" aria-label="תחנות הדמו">
-      <a href="journey.html" data-keep class="station-link"><span class="station-num">1</span>מסע המטופלת</a>
-        <a href="index.html" data-keep class="station-link"><span class="station-num">2</span>דף נחיתה</a>
-        <a href="welcome.html" data-keep class="station-link is-active"><span class="station-num">3</span>תפריט טיפולים</a>
-        <a href="questionnaire.html" data-keep class="station-link"><span class="station-num">4</span>שאלון התאמה</a>
-        <a href="roi-simple.html" data-keep class="station-link"><span class="station-num">5</span>מחשבון ROI</a>
-    </nav>
-  </div>
-</header>
+<div class="hdr-shell">
+  <header class="hdr">
+    <div class="wrap hdr-inner">
+      <a href="journey.html" data-keep class="brand">
+        <div class="brand-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 8.6L21.5 11.5L14.8 14.4L12 21L9.2 14.4L2.5 11.5L9.2 8.6L12 2Z"/><circle cx="12" cy="11.5" r="2.2"/></svg></div>
+        <div class="brand-meta">
+          <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
+          <span class="brand-sub"><span class="live-pulse"></span>מערכת הדגמה חיה מבית Digital Breakpoint</span>
+        </div>
+      </a>
+      <a href="index.html" data-keep class="hdr-cta">להתנסות בחוויית המטופלת &larr;</a>
+    </div>
+  </header>
+  <nav class="rail" aria-label="תחנות הדמו">
+    <ol class="rail-list">
+      <li><a href="journey.html" data-keep class="rail-link"><span class="rail-num">1</span>מסע המטופלת</a></li>
+      <li><a href="index.html" data-keep class="rail-link"><span class="rail-num">2</span>דף נחיתה</a></li>
+      <li><a href="welcome.html" data-keep class="rail-link is-active"><span class="rail-num">3</span>תפריט טיפולים</a></li>
+      <li><a href="questionnaire.html" data-keep class="rail-link"><span class="rail-num">4</span>שאלון התאמה</a></li>
+      <li><a href="roi-simple.html" data-keep class="rail-link"><span class="rail-num">5</span>מחשבון ROI</a></li>
+    </ol>
+  </nav>
+</div>
 
 <main>
-  <section class="welcome-hero">
-    <div class="container">
-      <div class="welcome-banner">
-        <div>
-          <div class="eyebrow" style="background:rgba(232,207,175,0.16); border-color:rgba(232,207,175,0.34); color:#E8CFAF;">
-            תחנה 3 מתוך 5 | הפנייה נקלטה בהצלחה
-          </div>
-          <h1 id="welcomeTitle">תודה שפנית! <em>הנה השלב הבא שלך</em></h1>
-          <p id="welcomeLead">
-            שלחנו לך כרגע הודעת וואטסאפ אישית מהקליניקה. כדי לזרז את התיאום ולהבטיח התייצבות נוחה, אפשר לבחור כבר עכשיו טיפול ושעה פנויה בתפריט הטיפולים למטה.
-          </p>
-        </div>
+  <section class="hero-dark" style="padding-bottom:108px;">
+    <div class="silk-orbs" aria-hidden="true">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="silk-grid"></div>
+    </div>
+    <div class="wrap vip-grid">
+      <div>
+        <div class="eyebrow eyebrow--light">תחנה 3 מתוך 5 | הפנייה שלך התקבלה</div>
+        <h1 id="welcomeTitle">תודה שפנית! <em>הנה השלב הבא שלך</em></h1>
+        <p class="hero-lead" id="welcomeLead">
+          הודעת וואטסאפ אישית כבר בדרך אלייך מהקליניקה. אפשר לבחור כבר עכשיו את הטיפול והשעה שנוחה לך ביומן החי למטה, או לפתוח שיחה ישירה איתנו בוואטסאפ.
+        </p>
+      </div>
 
-        <div class="save-card">
-          <div style="font-size:0.84rem; color:rgba(255,255,255,0.8);">שמרי את מספר הקליניקה באנשי הקשר:</div>
-          <div class="save-phone" data-wa-display>055-250-7652</div>
-          <div style="font-size:0.8rem; color:rgba(255,255,255,0.72);">כך תזהה מיד את תזכורות התור והנחיות ההכנה לטיפול.</div>
-          <a id="waDirectBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-top:4px;">
-            פתיחת שיחה ישירה בוואטסאפ
-          </a>
-        </div>
+      <div class="save-glass">
+        <span class="chip chip-dark" style="width:fit-content;">טיפ מהיר להתייצבות חלקה</span>
+        <div style="font-size:14.5px; color:rgba(255,255,255,0.82);">שמרי את מספר הקליניקה באנשי הקשר:</div>
+        <div class="save-num num" data-wa-display>055-250-7652</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.68);">כך תזהה מיד את תזכורות התור, הצהרת הבריאות והנחיות ההכנה לטיפול.</div>
+        <a id="waDirectBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener" class="btn btn-wa btn-full" style="margin-top:6px;">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.98c0 1.76.46 3.48 1.33 4.99L2 22l5.18-1.36a9.95 9.95 0 0 0 4.85 1.24h.01c5.51 0 9.99-4.47 9.99-9.98C22.03 6.47 17.55 2 12.03 2zm5.82 14.18c-.25.69-1.43 1.32-1.99 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.08 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.43-.07.67.51.25.59.84 2.06.91 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.41z"/></svg>
+          <span>פתיחת שיחה ישירה בוואטסאפ</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section-sm">
-    <div class="container">
-      <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px;">
-        <div>
-          <div class="eyebrow eyebrow-sage" style="margin-bottom:10px;">GoHighLevel Service Menu + Rooms &amp; Equipment</div>
-          <h2 class="section-title" style="margin-bottom:6px;">תפריט הטיפולים החי של הקליניקה</h2>
-          <p class="section-lead" style="margin-bottom:0;">
-            בחירת טיפול משריינת אוטומטית גם את המטפלת וגם את חדר הטיפול והמכשיר המתאים, למניעת כפילויות ביומן.
-          </p>
-        </div>
-        <a href="questionnaire.html" data-keep class="btn btn-outline">רוצה שאלון התאמה לפני קביעה? (תחנה 4)</a>
-      </div>
-
-      <!-- אזור iframe חי שנטען אוטומטית ברגע ש-SERVICE_MENU_URL מוגדר ב-config.js -->
-      <div id="liveMenuWrap" class="iframe-wrap" hidden>
-        <iframe id="liveMenuFrame" title="תפריט טיפולים חי"></iframe>
-      </div>
-
-      <!-- תצוגה אינטראקטיבית של 3 הקטגוריות (מוצגת במצב דמו לפני הזנת קישור Service Menu) -->
-      <div id="previewMenuWrap">
-        <div class="grid-3" id="servicesGrid"></div>
-        <div class="booking-confirm" id="bookingConfirm">
+  <section class="cal-stage">
+    <div class="wrap">
+      <div class="cal-frame-card">
+        <div class="cal-top">
           <div>
-            <strong id="confirmTitle" style="display:block; font-size:1.02rem; margin-bottom:4px;"></strong>
-            <span id="confirmMeta" style="font-size:0.88rem; color:var(--ink-soft);"></span>
+            <div class="eyebrow" style="margin-bottom:8px;">תפריט טיפולים חי • Service Menu + Rooms &amp; Equipment</div>
+            <h2 style="font-size:clamp(24px, 3.6vw, 34px); margin-bottom:4px;">בחרי טיפול ושעה פנויה ביומן הקליניקה</h2>
+            <p style="font-size:14.5px; color:var(--muted);">היומן משריין במקביל את המטפלת, חדר הטיפול והמכשיר כדי למנוע כפילויות.</p>
           </div>
-          <a id="confirmWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
-            לאישור השעה בוואטסאפ &larr;
+          <a id="openFullMenuBtn" href="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            פתיחת היומן במסך מלא &nearr;
           </a>
+        </div>
+
+        <div class="cal-embed-wrap">
+          <iframe id="liveMenuFrame" src="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" title="תפריט טיפולים ויומן קביעת תור" scrolling="yes"></iframe>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="sec">
+    <div class="wrap">
+      <div class="eyebrow">3 קטגוריות הטיפול בדמו</div>
+      <h2>כל טיפול משויך אוטומטית לחדר ולמכשיר שלו</h2>
+      <p class="sec-lead">כך בעלת הקליניקה יודעת ששתי מטפלות לא יכולות לקבוע בו זמנית על אותו מכשיר לייזר או על אותו חדר רופא.</p>
+      <div class="grid-3" id="servicesOverview"></div>
+    </div>
+  </section>
 
-  <section class="section-sm" id="israeli-essentials">
-    <div class="container">
-      <div class="eyebrow">מותאם לקליניקות בישראל</div>
-      <h2 class="section-title" style="font-size:1.65rem;">שני דברים שקליניקת אסתטיקה בישראל צריכה, והמערכת שולחת לבד</h2>
-      <p class="section-lead" style="margin-bottom:20px;">מעבר למענה המהיר ולתזכורות, יש שני תהליכים שבעלי קליניקות כאן מבקשים כמעט תמיד, והם רצים אוטומטית אחרי קביעת התור.</p>
-      <div class="essentials">
+  <section class="sec sec-silk" id="israeli-essentials">
+    <div class="wrap">
+      <div class="eyebrow">מותאם לסטנדרט הקליניקות בישראל</div>
+      <h2>שני תהליכים קריטיים שהמערכת מנהלת לבד אחרי קביעת התור</h2>
+      <p class="sec-lead">בלי ניירת בדלפק הקבלה ובלי לרדוף אחרי אישורי תשלום. הכל נשלח בוואטסאפ של הקליניקה ונשמר אוטומטית בכרטיס המטופלת.</p>
+      <div class="essentials-grid">
         <article class="essential-card">
-          <span class="badge-inline badge-gold">72 שעות לפני התור</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div class="icon-medallion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+            <span class="chip chip-gold">72 שעות לפני התור</span>
+          </div>
           <h3>טופס הצהרת בריאות והסכמה דיגיטלית</h3>
-          <p>המטופלת מקבלת קישור לטופס הצהרת בריאות והסכמה דיגיטלית 72 שעות לפני התור. היא ממלאת אותו מהנייד, והטופס נשמר בכרטיס המטופלת בקליניקה, בלי ניירת בקבלה.</p>
+          <p>המטופלת מקבלת קישור ישיר לנייד 72 שעות לפני התור, ממלאת וחותמת דיגיטלית בדקה, והטופס נשמר ישירות בכרטיס שלה במערכת לפני שהיא נכנסת לחדר הטיפול.</p>
         </article>
         <article class="essential-card">
-          <span class="badge-inline badge-sage">אחרי קביעת התור</span>
-          <h3>מקדמה או דמי ביטול נגד No-Show</h3>
-          <p>אם הקליניקה בוחרת בכך, נשלח בוואטסאפ קישור תשלום ישראלי (Grow, Cardcom או Morning) למקדמה או לדמי ביטול. זה מחזק את ההתייצבות, והאפשרות נשארת בידי בעלת הקליניקה.</p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div class="icon-medallion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <span class="chip chip-sage">אופציונלי נגד No-Show</span>
+          </div>
+          <h3>מקדמה או דמי ביטול דרך סליקה ישראלית</h3>
+          <p>אם הקליניקה בוחרת להפעיל מקדמה לשריון חדר ורופא, המערכת שולחת אוטומטית בוואטסאפ קישור תשלום ישראלי (Grow, Cardcom או Morning) מיד אחרי קביעת התור.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section-sm">
-    <div class="container">
-      <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--surface-tint);">
+  <section class="sec-sm">
+    <div class="wrap">
+      <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; background:var(--white);">
         <div>
-          <strong style="display:block; font-size:1.08rem; margin-bottom:4px;">עוברים לתחנה הבאה בהדגמה?</strong>
-          <span style="font-size:0.9rem; color:var(--muted);">בואו נראה איך שאלון ההתאמה מסנן לידים רציניים (A / B / C) לפני שיחת הייעוץ.</span>
+          <strong style="display:block; font-size:18px; margin-bottom:4px;">ממשיכים לתחנה 4 בהדגמה?</strong>
+          <span style="font-size:14.5px; color:var(--muted);">ראו איך שאלון ההתאמה החכם בצ'אט מדרג כל מטופלת ל-A / B / C לפני הייעוץ.</span>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="questionnaire.html" data-keep class="btn btn-primary">לשאלון ההתאמה (תחנה 4) &larr;</a>
+          <a href="questionnaire.html" data-keep class="btn btn-dark">לשאלון ההתאמה (תחנה 4) &larr;</a>
           <a href="roi-simple.html" data-keep class="btn btn-outline">למחשבון ROI (תחנה 5)</a>
         </div>
       </div>
@@ -274,15 +216,14 @@
   </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית Digital Breakpoint
-    </div>
-    <div>וואטסאפ הקליניקה בדמו: <strong data-wa-display>055-250-7652</strong></div>
+<footer class="ftr">
+  <div class="wrap ftr-inner">
+    <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית <span class="ftr-gold">Digital Breakpoint</span></div>
+    <div>וואטסאפ הדמו הפעיל: <strong class="num" data-wa-display>055-250-7652</strong></div>
   </div>
 </footer>
 <script src="config.js"></script>
+<script src="https://link.morethan.co.il/js/form_embed.js" defer></script>
 <script>
 (function(){
   'use strict';
@@ -307,7 +248,7 @@
   if (treatment) {
     document.getElementById('welcomeLead').textContent =
       'קיבלנו את הפנייה שלך לגבי ' + treatment + (prefTime ? ' (העדפה ל-' + prefTime + ')' : '') +
-      '. שלחנו לך כרגע וואטסאפ מהקליניקה, ואפשר לבחור כבר עכשיו מועד נוח בתפריט הטיפולים למטה.';
+      '. שלחנו לך כרגע וואטסאפ מהקליניקה, ואפשר לשריין מועד מיד בתפריט הטיפולים החי למטה.';
   }
 
   var waMsg = 'היי' + (fullName ? ', אני ' + fullName : '') + ', השארתי עכשיו פרטים בדמו של ' +
@@ -315,79 +256,26 @@
   document.getElementById('waDirectBtn').href = window.MEDSPA_UTILS.buildWaLink(waMsg);
 
   var liveUrl = window.MEDSPA_CONFIG.SERVICE_MENU_URL;
-  var liveWrap = document.getElementById('liveMenuWrap');
-  var previewWrap = document.getElementById('previewMenuWrap');
-
   if (liveUrl && /^https:\/\//.test(liveUrl)) {
     document.getElementById('liveMenuFrame').src = liveUrl;
-    liveWrap.hidden = false;
-    previewWrap.hidden = true;
-  } else {
-    var grid = document.getElementById('servicesGrid');
-    var confirmBox = document.getElementById('bookingConfirm');
-    var confirmTitle = document.getElementById('confirmTitle');
-    var confirmMeta = document.getElementById('confirmMeta');
-    var confirmWaBtn = document.getElementById('confirmWaBtn');
-
-    window.MEDSPA_CONFIG.SERVICES.forEach(function(svc){
-      var card = document.createElement('div');
-      card.className = 'service-card';
-
-      var head = document.createElement('div');
-      head.innerHTML = '<span class="badge-inline badge-gold">' + svc.category + '</span>';
-      card.appendChild(head);
-
-      var h3 = document.createElement('h3');
-      h3.style.fontSize = '1.22rem';
-      h3.style.marginBottom = '0';
-      h3.textContent = svc.title;
-      card.appendChild(h3);
-
-      var desc = document.createElement('p');
-      desc.style.margin = '0';
-      desc.style.fontSize = '0.88rem';
-      desc.style.color = 'var(--muted)';
-      desc.textContent = svc.note;
-      card.appendChild(desc);
-
-      var meta = document.createElement('div');
-      meta.className = 'service-meta';
-      meta.innerHTML =
-        '<span class="badge-inline">משך: ' + svc.duration + '</span>' +
-        '<span class="badge-inline">' + svc.room + '</span>' +
-        '<span class="badge-inline badge-sage">' + svc.device + '</span>';
-      card.appendChild(meta);
-
-      var slotLbl = document.createElement('div');
-      slotLbl.style.fontSize = '0.82rem';
-      slotLbl.style.fontWeight = '600';
-      slotLbl.style.color = 'var(--ink-soft)';
-      slotLbl.textContent = 'בחרי שעה זמינה לדוגמה:';
-      card.appendChild(slotLbl);
-
-      var slotRow = document.createElement('div');
-      slotRow.className = 'slot-row';
-      svc.slots.forEach(function(slot){
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'slot-btn';
-        btn.textContent = slot;
-        btn.addEventListener('click', function(){
-          document.querySelectorAll('.slot-btn').forEach(function(b){ b.classList.remove('is-picked'); });
-          btn.classList.add('is-picked');
-          confirmTitle.textContent = 'נבחר: ' + svc.title + ' בשעה ' + slot;
-          confirmMeta.textContent = 'שיוך אוטומטי: ' + svc.room + ' | ' + svc.device + ' (' + svc.duration + '). ביומן החי התור נסגר בלחיצה ומפעיל את 3 תזכורות ההתייצבות.';
-          var slotWa = 'היי' + (fullName ? ', אני ' + fullName : '') + ', אשמח לשריין ' + svc.title + ' בשעה ' + slot + '.';
-          confirmWaBtn.href = window.MEDSPA_UTILS.buildWaLink(slotWa);
-          confirmBox.classList.add('is-on');
-        });
-        slotRow.appendChild(btn);
-      });
-      card.appendChild(slotRow);
-
-      grid.appendChild(card);
-    });
+    document.getElementById('openFullMenuBtn').href = liveUrl;
   }
+
+  var grid = document.getElementById('servicesOverview');
+  window.MEDSPA_CONFIG.SERVICES.forEach(function(svc){
+    var card = document.createElement('div');
+    card.className = 'svc-card';
+    card.innerHTML =
+      '<span class="chip chip-gold" style="width:fit-content;">' + svc.category + '</span>' +
+      '<h3>' + svc.title + '</h3>' +
+      '<p style="font-size:14.5px; color:var(--muted);">' + svc.note + '</p>' +
+      '<div class="svc-tags">' +
+        '<span class="chip">משך: ' + svc.duration + '</span>' +
+        '<span class="chip">' + svc.room + '</span>' +
+        '<span class="chip chip-sage">' + svc.device + '</span>' +
+      '</div>';
+    grid.appendChild(card);
+  });
 })();
 </script>
 </body>

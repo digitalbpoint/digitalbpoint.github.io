@@ -1,230 +1,284 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#14110F">
   <title>תחנה 5: מחשבון ROI לבעלי קליניקות ומד ספא | קליניקת אורורה אסתטיקה (דמו)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-  .roi-wrap { padding: 40px 0 56px; }
+  .roi-stage {
+    margin-top: -64px;
+    padding-bottom: 72px;
+    position: relative;
+    z-index: 4;
+  }
   .roi-grid {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
+    grid-template-columns: 0.92fr 1.08fr;
     gap: 26px;
     align-items: start;
   }
-  .slider-group {
-    margin-bottom: 24px;
-  }
-  .slider-head {
+  .slider-block { margin-bottom: 26px; }
+  .slider-block:last-child { margin-bottom: 0; }
+  .slider-top {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 10px;
   }
-  .slider-label {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .slider-val {
+  .slider-top label { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .slider-num {
     font-family: var(--font-serif);
-    font-size: 1.35rem;
+    font-size: 24px;
     font-weight: 700;
-    color: var(--gold);
+    color: var(--gold-deep);
     white-space: nowrap;
   }
-  .slider-hint {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 6px;
+  .slider-hint { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+
+  .gold-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--silk);
+    outline: none;
+    cursor: pointer;
   }
-  .result-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
+  .gold-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(20, 17, 15, 0.28);
+    cursor: pointer;
+    transition: transform 0.15s ease;
   }
-  .roi-box {
-    border-radius: 20px;
-    padding: 24px;
-    border: 1px solid var(--border);
-    background: var(--surface);
+  .gold-range::-webkit-slider-thumb:hover { transform: scale(1.12); }
+  .gold-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    border: 3px solid #FFFFFF;
+    box-shadow: 0 4px 14px rgba(20, 17, 15, 0.28);
+    cursor: pointer;
   }
-  .roi-box-loss {
-    background: #FDF6F5;
-    border-color: rgba(185, 56, 44, 0.22);
-  }
-  .roi-box-gain {
-    background: linear-gradient(135deg, #27221F 0%, #1C1917 100%);
+
+  .kpi-stack { display: flex; flex-direction: column; gap: 18px; }
+  .kpi-main {
+    background: linear-gradient(145deg, #251F1B 0%, var(--obsidian) 100%);
     color: #FFFFFF;
-    border-color: #1C1917;
-    box-shadow: var(--shadow-lg);
+    border-radius: 28px;
+    padding: 30px;
+    border: 1px solid rgba(229, 199, 160, 0.36);
+    box-shadow: var(--shadow-deep);
   }
-  .roi-box-react {
-    background: var(--sage-bg);
-    border-color: rgba(30, 126, 90, 0.28);
-  }
-  .roi-kicker {
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin-bottom: 6px;
-    display: block;
-  }
-  .roi-num {
+  .kpi-label { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; display: block; margin-bottom: 8px; }
+  .kpi-big {
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-size: clamp(36px, 5vw, 52px);
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.05;
     margin-bottom: 8px;
   }
-  .roi-breakdown {
+  .kpi-breakdown {
     list-style: none;
-    padding: 12px 0 0;
-    margin: 12px 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(229, 199, 160, 0.18);
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    font-size: 0.88rem;
+    gap: 10px;
+    font-size: 14.5px;
   }
-  .roi-breakdown li {
+  .kpi-breakdown li {
     display: flex;
     justify-content: space-between;
     gap: 12px;
+    color: rgba(255, 255, 255, 0.84);
+  }
+  .kpi-breakdown strong { color: var(--gold-bright); }
+
+  .kpi-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .kpi-loss {
+    background: var(--danger-tint);
+    border: 1px solid rgba(180, 55, 43, 0.22);
+    border-radius: 22px;
+    padding: 22px;
+  }
+  .kpi-react {
+    background: var(--sage-tint);
+    border: 1px solid rgba(30, 116, 84, 0.26);
+    border-radius: 22px;
+    padding: 22px;
+  }
+  .kpi-sub-num {
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 6px;
   }
   .disclaimer {
-    margin-top: 24px;
-    padding: 16px 18px;
-    border-radius: 14px;
-    background: var(--bg-soft);
-    font-size: 0.82rem;
+    margin-top: 28px;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: var(--silk);
+    border: 1px solid var(--line);
+    font-size: 13px;
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.65;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     .roi-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 580px) {
+    .kpi-pair { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a href="journey.html" data-keep class="brand">
-      <div class="brand-mark">א</div>
-      <div class="brand-text">
-        <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
-        <span class="brand-sub"><span class="demo-dot"></span>דמו אינטראקטיבי חי מבית Digital Breakpoint</span>
+<div class="hdr-shell">
+  <header class="hdr">
+    <div class="wrap hdr-inner">
+      <a href="journey.html" data-keep class="brand">
+        <div class="brand-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 8.6L21.5 11.5L14.8 14.4L12 21L9.2 14.4L2.5 11.5L9.2 8.6L12 2Z"/><circle cx="12" cy="11.5" r="2.2"/></svg></div>
+        <div class="brand-meta">
+          <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
+          <span class="brand-sub"><span class="live-pulse"></span>מערכת הדגמה חיה מבית Digital Breakpoint</span>
+        </div>
+      </a>
+      <a href="index.html" data-keep class="hdr-cta">להתנסות בחוויית המטופלת &larr;</a>
+    </div>
+  </header>
+  <nav class="rail" aria-label="תחנות הדמו">
+    <ol class="rail-list">
+      <li><a href="journey.html" data-keep class="rail-link"><span class="rail-num">1</span>מסע המטופלת</a></li>
+      <li><a href="index.html" data-keep class="rail-link"><span class="rail-num">2</span>דף נחיתה</a></li>
+      <li><a href="welcome.html" data-keep class="rail-link"><span class="rail-num">3</span>תפריט טיפולים</a></li>
+      <li><a href="questionnaire.html" data-keep class="rail-link"><span class="rail-num">4</span>שאלון התאמה</a></li>
+      <li><a href="roi-simple.html" data-keep class="rail-link is-active"><span class="rail-num">5</span>מחשבון ROI</a></li>
+    </ol>
+  </nav>
+</div>
+
+<main>
+  <section class="hero-dark" style="padding-bottom:108px;">
+    <div class="silk-orbs" aria-hidden="true">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="silk-grid"></div>
+    </div>
+    <div class="wrap">
+      <div class="eyebrow eyebrow--light">תחנה 5 מתוך 5 | סימולטור הכנסות לבעלי קליניקות ומד ספא</div>
+      <h1>כמה כסף הקליניקה <em>משאירה היום על הרצפה?</em></h1>
+      <p class="hero-lead">
+        הזיזו את הסליידרים לפי הנתונים האמיתיים של הקליניקה וראו בזמן אמת את הדליפה מלידי ערב ו-No-Show, את תוספת ההכנסה החודשית מהמערכת, ואת הפוטנציאל המיידי מהמאגר הקיים כבר בשבוע הראשון.
+      </p>
+    </div>
+  </section>
+
+  <section class="roi-stage">
+    <div class="wrap">
+      <div class="roi-grid">
+        <div class="card-luxury">
+          <div class="eyebrow" style="margin-bottom:8px;">הזינו את נתוני הקליניקה</div>
+          <h2 style="font-size:26px; margin-bottom:24px;">פרמטרים לסימולציה</h2>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="sLeads">פניות חדשות בחודש</label>
+              <span class="slider-num num" id="vLeads">80</span>
+            </div>
+            <input id="sLeads" type="range" class="gold-range" min="20" max="400" step="10" value="80">
+            <div class="slider-hint">מדיה, וואטסאפ ואינסטגרם, כולל פניות ערב וסופ"ש.</div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="sTicket">שווי טיפול או סדרה ממוצעת</label>
+              <span class="slider-num num" id="vTicket">1,400 ₪</span>
+            </div>
+            <input id="sTicket" type="range" class="gold-range" min="400" max="5000" step="100" value="1400">
+            <div class="slider-hint">ממוצע בין הזרקות, סדרות לייזר וטיפולי פנים רפואיים.</div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="sNoShow">אחוז אי-הגעה וביטולים נוכחי</label>
+              <span class="slider-num num" id="vNoShow">25%</span>
+            </div>
+            <input id="sNoShow" type="range" class="gold-range" min="5" max="45" step="1" value="25">
+            <div class="slider-hint">ממוצע שוק ללא 3 תזכורות נע בין 14% ל-37% בתור חוזר ראשון.</div>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="sDb">מאגר מטופלות ולידים קיים</label>
+              <span class="slider-num num" id="vDb">400</span>
+            </div>
+            <input id="sDb" type="range" class="gold-range" min="50" max="3000" step="50" value="400">
+            <div class="slider-hint">אנשי קשר שכבר קיימים בקליניקה ולא ביקרו 4 עד 6 חודשים.</div>
+          </div>
+        </div>
+
+        <div class="kpi-stack">
+          <div class="kpi-main">
+            <span class="kpi-label" style="color:var(--gold-bright);">תוספת הכנסה חודשית צפויה מהמערכת</span>
+            <div class="kpi-big num" id="outGain">+0 ₪</div>
+            <div style="font-size:15px; color:rgba(255,255,255,0.78);" id="outAnnual"></div>
+            <ul class="kpi-breakdown">
+              <li><span>מענה תוך 60 שניות + יומן חי 24/7</span><strong class="num" id="bSpeed">+0 ₪</strong></li>
+              <li><span>צמצום No-Show (תזכורות 72/24/2 + חילוץ)</span><strong class="num" id="bNoShow">+0 ₪</strong></li>
+              <li><span>גלגל שימור וחידוש (90 / 180 יום)</span><strong class="num" id="bRet">+0 ₪</strong></li>
+            </ul>
+          </div>
+
+          <div class="kpi-pair">
+            <div class="kpi-loss">
+              <span class="kpi-label" style="color:var(--danger);">דליפה חודשית היום</span>
+              <div class="kpi-sub-num num" style="color:var(--danger);" id="outLost">0 ₪</div>
+              <p style="font-size:13.5px; color:var(--ink-2);" id="outLostDesc"></p>
+            </div>
+            <div class="kpi-react">
+              <span class="kpi-label" style="color:var(--sage);">החייאת מאגר בשבוע 1</span>
+              <div class="kpi-sub-num num" style="color:var(--sage);" id="outReact">+0 ₪</div>
+              <p style="font-size:13.5px; color:var(--ink-2);" id="outReactDesc"></p>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a id="roiWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.98c0 1.76.46 3.48 1.33 4.99L2 22l5.18-1.36a9.95 9.95 0 0 0 4.85 1.24h.01c5.51 0 9.99-4.47 9.99-9.98C22.03 6.47 17.55 2 12.03 2zm5.82 14.18c-.25.69-1.43 1.32-1.99 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.08 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.43-.07.67.51.25.59.84 2.06.91 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.41z"/></svg>
+              <span>שליחת הסימולציה בוואטסאפ לשיחת הדגמה</span>
+            </a>
+            <a href="journey.html" data-keep class="btn btn-outline">חזרה לתחנה 1</a>
+          </div>
+        </div>
       </div>
-    </a>
-    <nav class="station-nav" aria-label="תחנות הדמו">
-      <a href="journey.html" data-keep class="station-link"><span class="station-num">1</span>מסע המטופלת</a>
-        <a href="index.html" data-keep class="station-link"><span class="station-num">2</span>דף נחיתה</a>
-        <a href="welcome.html" data-keep class="station-link"><span class="station-num">3</span>תפריט טיפולים</a>
-        <a href="questionnaire.html" data-keep class="station-link"><span class="station-num">4</span>שאלון התאמה</a>
-        <a href="roi-simple.html" data-keep class="station-link is-active"><span class="station-num">5</span>מחשבון ROI</a>
-    </nav>
-  </div>
-</header>
 
-<main class="roi-wrap">
-  <div class="container">
-    <div class="eyebrow">תחנה 5 מתוך 5 | כלי מכירה חי לשיחה עם בעלי קליניקות ומד ספא</div>
-    <h1 class="section-title">מחשבון ROI: כמה כסף הקליניקה משאירה היום על הרצפה?</h1>
-    <p class="section-lead">
-      הזיזו את הסליידרים לפי הנתונים של הקליניקה וראו בזמן אמת את הדליפה מלידי ערב ומ-No-Show, את תוספת ההכנסה החודשית מהמערכת, ואת הכסף המיידי שניתן להוציא מהמאגר הקיים כבר בשבוע הראשון.
-    </p>
-
-    <div class="roi-grid">
-      <div class="card card-elevated">
-        <h2 style="font-size:1.35rem; margin-bottom:22px;">נתוני הקליניקה</h2>
-
-        <div class="slider-group">
-          <div class="slider-head">
-            <label for="sLeads" class="slider-label">פניות חדשות בחודש (מדיה, וואטסאפ, אינסטגרם)</label>
-            <span class="slider-val" id="vLeads">80</span>
-          </div>
-          <input id="sLeads" type="range" class="range-input" min="20" max="400" step="10" value="80">
-          <div class="slider-hint">כולל לידים שנכנסים בערב ובסופי שבוע.</div>
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-head">
-            <label for="sTicket" class="slider-label">שווי טיפול או סדרה ממוצעת (בש"ח)</label>
-            <span class="slider-val" id="vTicket">1,400 ₪</span>
-          </div>
-          <input id="sTicket" type="range" class="range-input" min="400" max="5000" step="100" value="1400">
-          <div class="slider-hint">ממוצע בין הזרקות, סדרות לייזר וטיפולי פנים רפואיים.</div>
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-head">
-            <label for="sNoShow" class="slider-label">אחוז אי-הגעה וביטולים נוכחי (No-Show)</label>
-            <span class="slider-val" id="vNoShow">25%</span>
-          </div>
-          <input id="sNoShow" type="range" class="range-input" min="5" max="45" step="1" value="25">
-          <div class="slider-hint">ממוצע שוק ללא רצף 3 תזכורות נע בין 14% ל-37% בתור חוזר ראשון.</div>
-        </div>
-
-        <div class="slider-group" style="margin-bottom:8px;">
-          <div class="slider-head">
-            <label for="sDb" class="slider-label">גודל מאגר מטופלות ולידים קיים (לא פעילים 4 עד 6 חודשים)</label>
-            <span class="slider-val" id="vDb">400</span>
-          </div>
-          <input id="sDb" type="range" class="range-input" min="50" max="3000" step="50" value="400">
-          <div class="slider-hint">רשימת הטלפונים שכבר קיימת בקליניקה ויכולה לייצר תורים בשבוע הראשון.</div>
-        </div>
-      </div>
-
-      <div class="result-stack">
-        <div class="roi-box roi-box-loss">
-          <span class="roi-kicker" style="color:var(--danger);">1. הכנסה חודשית אבודה היום (דליפה משוערת)</span>
-          <div class="roi-num" style="color:var(--danger);" id="outLost">0 ₪</div>
-          <div style="font-size:0.88rem; color:var(--ink-soft);" id="outLostDesc"></div>
-        </div>
-
-        <div class="roi-box roi-box-gain">
-          <span class="roi-kicker" style="color:#E8CFAF;">2. תוספת הכנסה חודשית צפויה מהמערכת</span>
-          <div class="roi-num" style="color:#FFFFFF;" id="outGain">0 ₪ / חודש</div>
-          <div style="font-size:0.88rem; color:rgba(255,255,255,0.78);" id="outAnnual"></div>
-          <ul class="roi-breakdown">
-            <li><span>מענה תוך 60 שניות + יומן חי 24/7:</span><strong id="bSpeed">0 ₪</strong></li>
-            <li><span>צמצום No-Show (תזכורות 72/24/2 + חילוץ):</span><strong id="bNoShow">0 ₪</strong></li>
-            <li><span>גלגל שימור וחידוש (90 יום בוטוקס / מילוי):</span><strong id="bRet">0 ₪</strong></li>
-          </ul>
-        </div>
-
-        <div class="roi-box roi-box-react">
-          <span class="roi-kicker" style="color:var(--sage-dark);">3. פוטנציאל הכנסה מיידי מקמפיין החייאת מאגר בשבוע הראשון</span>
-          <div class="roi-num" style="color:var(--sage-dark);" id="outReact">0 ₪</div>
-          <div style="font-size:0.88rem; color:var(--ink-soft);" id="outReactDesc"></div>
-        </div>
-
-        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:4px;">
-          <a id="roiWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex:1;">
-            שליחת הסימולציה בוואטסאפ לשיחת הדגמה
-          </a>
-          <a href="journey.html" data-keep class="btn btn-outline">חזרה לתחנה 1</a>
-        </div>
+      <div class="disclaimer">
+        <strong>הבהרה:</strong> המספרים הם הערכה בלבד המבוססת על מדדי ייחוס רשמיים בענף המד ספא והאסתטיקה (AmSpa, Zenoti, PitCrew Labs ו-Med Spa Scalers): כ-35% מהלידים נכנסים מחוץ לשעות הפעילות (פער סגירה של פי 2.5), רצף 3 תזכורות מצמצם אי-הגעה בכ-45% בממוצע, וקמפיין החייאת מאגר מחושב שמרנית לפי 5% חזרה מרשימה רדומה. התוצאות בפועל תלויות בסוג הטיפולים, בתמחור ובזמינות היומן.
       </div>
     </div>
-
-    <div class="disclaimer">
-      <strong>הבהרה:</strong> המספרים במחשבון הם הערכה בלבד המבוססת על מדדי ייחוס רשמיים בענף המד ספא והאסתטיקה (AmSpa, Zenoti, PitCrew Labs ו-Med Spa Scalers): כ-35% מהלידים נכנסים מחוץ לשעות הפעילות (פער סגירה של פי 2.5), רצף 3 תזכורות מצמצם אי-הגעה בכ-45% בממוצע, ושיעור החזרה בקמפיין החייאת מאגר שמרני מחושב לפי 5% ממטופלות ומלידים רדומים. התוצאות בפועל תלויות בסוג הטיפולים, בתמחור ובזמינות היומן של הקליניקה.
-    </div>
-  </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית Digital Breakpoint
-    </div>
-    <div>וואטסאפ הקליניקה בדמו: <strong data-wa-display>055-250-7652</strong></div>
+<footer class="ftr">
+  <div class="wrap ftr-inner">
+    <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית <span class="ftr-gold">Digital Breakpoint</span></div>
+    <div>וואטסאפ הדמו הפעיל: <strong class="num" data-wa-display>055-250-7652</strong></div>
   </div>
 </footer>
 <script src="config.js"></script>
@@ -251,42 +305,33 @@
     document.getElementById('vNoShow').textContent = Math.round(noShowPct * 100) + '%';
     document.getElementById('vDb').textContent = dbSize.toLocaleString('he-IL');
 
-    // הנחות שמרניות מבוססות מחקר:
-    // 1. כ-35% מהלידים נכנסים אחרי שעות העבודה. פער סגירה: 12.8% מול 31.8% => כ-19% אובדן סגירה מתוך אותם לידים
     var afterHoursLeads = leads * 0.35;
     var lostFromAfterHours = afterHoursLeads * 0.19 * ticket;
-
-    // 2. כ-40% מהלידים קובעים תור; מתוכם noShowPct לא מגיעים (כ-65% שיעור סגירה למטופלת שכן מתייצבת)
     var bookedConsults = leads * 0.40;
     var lostFromNoShow = bookedConsults * noShowPct * 0.65 * ticket;
     var totalLost = lostFromAfterHours + lostFromNoShow;
 
-    // תוספת צפויה מהמערכת:
-    // מענה 60 שנ' + יומן חי מחזיר כ-60% מפער הערב + העלאת קביעת תור
     var gainSpeed = lostFromAfterHours * 0.60 + (leads * 0.05 * 0.50 * ticket);
-    // תזכורות 72/24/2 + חילוץ תוך 15 דק' מצמצמים כ-45% מה-No-Show
     var gainNoShow = lostFromNoShow * 0.45;
-    // שימור 90 יום: החזרה חודשית שמרנית של 1.5% מהמאגר הקיים לטיפול חידוש
     var gainRetention = dbSize * 0.015 * ticket;
     var totalMonthlyGain = gainSpeed + gainNoShow + gainRetention;
 
-    // החייאת מאגר בשבוע הראשון: 5% שמרני מהמאגר חוזרים לטיפול
     var reactBookings = Math.max(1, Math.round(dbSize * 0.05));
     var reactRevenue = reactBookings * ticket;
 
-    document.getElementById('outLost').textContent = fmt(totalLost) + ' / חודש';
+    document.getElementById('outLost').textContent = fmt(totalLost);
     document.getElementById('outLostDesc').textContent =
-      'כ-' + fmt(lostFromAfterHours) + ' מלידי ערב וסופ"ש שמתקררים + כ-' + fmt(lostFromNoShow) + ' מכיסאות ריקים וביטולים.';
+      'מלידי ערב שלא נענו (' + fmt(lostFromAfterHours) + ') ומכיסאות ריקים (' + fmt(lostFromNoShow) + ').';
 
     document.getElementById('outGain').textContent = '+' + fmt(totalMonthlyGain) + ' / חודש';
-    document.getElementById('outAnnual').textContent = 'כ-' + fmt(totalMonthlyGain * 12) + ' תוספת הכנסה שנתית פוטנציאלית בלי להגדיל תקציב מדיה.';
+    document.getElementById('outAnnual').textContent = 'כ-' + fmt(totalMonthlyGain * 12) + ' תוספת שנתית פוטנציאלית בלי להגדיל תקציב מדיה.';
     document.getElementById('bSpeed').textContent = '+' + fmt(gainSpeed);
     document.getElementById('bNoShow').textContent = '+' + fmt(gainNoShow);
     document.getElementById('bRet').textContent = '+' + fmt(gainRetention);
 
     document.getElementById('outReact').textContent = '+' + fmt(reactRevenue);
     document.getElementById('outReactDesc').textContent =
-      'בהערכה שמרנית של 5% חזרה מתוך ' + dbSize.toLocaleString('he-IL') + ' רשומות קיימות (כ-' + reactBookings + ' תורים חדשים ללא שקל נוסף לפרסום).';
+      'הערכה שמרנית של 5% חזרה מתוך ' + dbSize.toLocaleString('he-IL') + ' רשומות (' + reactBookings + ' תורים חדשים ללא שקל נוסף לפרסום).';
 
     var waText = 'היי, הרצתי את מחשבון ה-ROI לקליניקה (' + leads + ' פניות בחודש, טיפול ממוצע ' + ticket + ' ש"ח, מאגר ' + dbSize + '). תוספת חודשית משוערת: ' + Math.round(totalMonthlyGain).toLocaleString('he-IL') + ' ש"ח. אשמח לשיחת הדגמה.';
     document.getElementById('roiWaBtn').href = window.MEDSPA_UTILS.buildWaLink(waText);

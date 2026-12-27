@@ -1,5 +1,4 @@
 /* הגדרות מרכזיות לדמו מד ספא ואסתטיקה - Digital Breakpoint
-   להפעלה מול מור דן (GoHighLevel): עדכנו WEBHOOK_URL ו-SERVICE_MENU_URL בלבד.
    תומך גם בהתאמה חיה בכתובת: ?clinic=&wa=&webhook=&menu= */
 (function () {
   'use strict';
@@ -28,46 +27,50 @@
   var DEFAULTS = {
     CLINIC_NAME: 'קליניקת אורורה אסתטיקה (דמו)',
     CLINIC_SHORT: 'אורורה אסתטיקה',
-    CLINIC_TAGLINE: 'רפואה אסתטית, לייזר וטיפולי עור מתקדמים',
+    CLINIC_TAGLINE: 'רפואה אסתטית, לייזר רפואי וטיפולי עור מתקדמים',
     POWERED_BY: 'Digital Breakpoint',
     WHATSAPP_NUMBER: '972552507652',
     WHATSAPP_DISPLAY: '055-250-7652',
-    WEBHOOK_URL: '',
-    SERVICE_MENU_URL: '',
+    WEBHOOK_URL: 'https://services.leadconnectorhq.com/hooks/0uyXH0Y2zl8uD8Boz1GW/webhook-trigger/a3e155cc-cdba-58d4-95e4-b2c4630fe9c8',
+    SERVICE_MENU_URL: 'https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV',
     DEMO_SOURCE: 'clinics-demo-lp',
     SERVICES: [
       {
         id: 'injections',
         category: 'הזרקות ובוטוקס',
-        title: 'ייעוץ והתאמת הזרקות / בוטוקס',
+        title: 'ייעוץ והזרקות (בוטוקס / מילוי)',
         duration: '30 דק׳',
-        room: 'חדר רופא 1',
-        device: 'ציוד הזרקות סטרילי',
-        note: 'כולל אבחון פרופורציות פנים ותכנית טיפול אישית',
-        slots: ['10:00', '11:30', '16:00', '18:30']
+        room: 'חדר טיפולים 1',
+        device: 'פרוטוקול הזרקות רפואי',
+        note: 'אבחון פרופורציות פנים, רענון טבעי ותכנית טיפול אישית עם רופא.'
       },
       {
         id: 'laser',
         category: 'הסרת שיער בלייזר',
         title: 'אבחון והתאמת סדרת לייזר רפואי',
         duration: '45 דק׳',
-        room: 'חדר לייזר 2',
-        device: 'מכשיר לייזר דיודה 4 אורכי גל',
-        note: 'שיוך אוטומטי למכשיר הפנוי למניעת כפילויות ביומן',
-        slots: ['09:30', '12:00', '15:30', '19:00']
+        room: 'חדר לייזר ייעודי',
+        device: 'מכשיר לייזר משויך אוטומטית',
+        note: 'המערכת משריינת במקביל את המטפלת ואת מכשיר הלייזר למניעת כפילויות.'
       },
       {
         id: 'facial',
         category: 'טיפולי פנים ומזותרפיה',
-        title: 'אבחון עור וטיפול פנים רפואי',
+        title: 'טיפול פנים רפואי ומזותרפיה',
         duration: '60 דק׳',
-        room: 'חדר טיפולים 3',
-        device: 'מכשיר מזותרפיה והידרדרמברזיה',
-        note: 'התאמת פרוטוקול עור, זוהר ושיקום מרקם',
-        slots: ['10:30', '13:00', '17:00', '19:30']
+        room: 'חדר טיפולים 1',
+        device: 'פרוטוקול שיקום וזוהר עור',
+        note: 'אבחון עומק לעור, חידוש מרקם והתאמת שגרת תחזוקה אישית.'
       }
     ]
   };
+
+  function formatPhoneDisplay(num) {
+    var d = String(num || '').replace(/[^\d]/g, '');
+    if (/^9725\d{8}$/.test(d)) return '0' + d.slice(3, 5) + '-' + d.slice(5, 8) + '-' + d.slice(8);
+    if (/^05\d{8}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return num || DEFAULTS.WHATSAPP_DISPLAY;
+  }
 
   var waOverride = cleanWa(q.get('wa'));
   var CONFIG = {
@@ -97,13 +100,6 @@
   function isValidIsraeliPhone(raw) {
     var norm = normalizePhone(raw);
     return /^\+972(5\d{8}|[23489]\d{7})$/.test(norm);
-  }
-
-  function formatPhoneDisplay(num) {
-    var d = String(num || '').replace(/[^\d]/g, '');
-    if (/^9725\d{8}$/.test(d)) return '0' + d.slice(3, 5) + '-' + d.slice(5, 8) + '-' + d.slice(8);
-    if (/^05\d{8}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
-    return num || CONFIG.WHATSAPP_DISPLAY;
   }
 
   function buildWaLink(text) {

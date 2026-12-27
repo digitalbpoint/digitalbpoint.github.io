@@ -1,176 +1,289 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <title>תחנה 4: שאלון התאמה חכם למטופלת | קליניקת אורורה אסתטיקה (דמו)</title>
+  <meta name="theme-color" content="#14110F">
+  <title>תחנה 4: שאלון התאמה אסתטי בצ'אט | קליניקת אורורה אסתטיקה (דמו)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-  .quiz-wrap {
-    padding: 40px 0 56px;
+  .quiz-stage {
+    margin-top: -54px;
+    padding-bottom: 72px;
+    position: relative;
+    z-index: 4;
   }
-  .quiz-card {
-    background: var(--surface);
-    border: 1px solid var(--gold-border);
-    border-radius: 24px;
-    padding: 32px;
-    box-shadow: var(--shadow-lg);
+  .chat-shell {
+    background: var(--white);
+    border: 1px solid rgba(198, 156, 109, 0.34);
+    border-radius: 30px;
+    box-shadow: var(--shadow-deep);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 580px;
   }
-  .quiz-q {
+  .chat-head {
+    background: linear-gradient(135deg, var(--obsidian-2), var(--obsidian));
+    color: #FFFFFF;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(229, 199, 160, 0.16);
+  }
+  .chat-head-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+  .chat-av {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    color: var(--obsidian);
+    display: grid;
+    place-items: center;
     font-family: var(--font-serif);
-    font-size: clamp(1.45rem, 2.8vw, 1.95rem);
-    margin: 0 0 8px;
+    font-weight: 700;
+    font-size: 18px;
+    flex-shrink: 0;
   }
-  .quiz-sub {
-    font-size: 0.94rem;
-    color: var(--muted);
-    margin: 0 0 24px;
+  .chat-head-row b { display: block; font-size: 16px; line-height: 1.2; }
+  .chat-head-row small { display: block; font-size: 12px; color: var(--gold-bright); }
+  .chat-step-lbl {
+    margin-inline-start: auto;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
   }
-  .quiz-options {
+  .chat-prog {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    margin-top: 14px;
+    overflow: hidden;
+  }
+  .chat-prog i {
+    display: block;
+    height: 100%;
+    width: 25%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+    transition: width 0.45s ease;
+  }
+  .chat-body {
+    flex: 1;
+    padding: 24px 22px;
+    background: var(--pearl);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    max-height: 420px;
+    scroll-behavior: smooth;
+  }
+  .bubble {
+    max-width: 84%;
+    padding: 13px 17px;
+    border-radius: 20px;
+    font-size: 15.5px;
+    line-height: 1.55;
+    animation: popIn 0.28s ease both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .bubble-bot {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-start-start-radius: 6px;
+    align-self: flex-start;
+    color: var(--ink);
+    box-shadow: 0 6px 18px -14px rgba(20, 17, 15, 0.25);
+  }
+  .bubble-me {
+    background: linear-gradient(135deg, var(--obsidian-2), var(--obsidian));
+    color: #FFFFFF;
+    border-start-end-radius: 6px;
+    align-self: flex-end;
+    font-weight: 600;
+  }
+  .typing-dots {
+    display: inline-flex;
+    gap: 5px;
+    padding: 14px 18px;
+  }
+  .typing-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: dotBlink 1s infinite;
+  }
+  .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
+  @keyframes dotBlink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+
+  .chat-options {
+    padding: 18px 22px 24px;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+  }
+  .opt-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
   }
-  .quiz-opt {
+  .opt-btn {
     text-align: right;
-    padding: 18px 18px;
+    padding: 15px 16px;
     border-radius: 16px;
-    border: 1.5px solid var(--border);
-    background: var(--surface-tint);
-    cursor: pointer;
+    border: 1.5px solid var(--line);
+    background: var(--pearl);
     transition: all 0.18s ease;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
   }
-  .quiz-opt:hover {
+  .opt-btn:hover {
     border-color: var(--gold);
-    background: #FFFFFF;
+    background: var(--gold-tint);
     transform: translateY(-1px);
   }
-  .quiz-opt strong {
-    font-size: 1rem;
-    color: var(--ink);
+  .opt-btn strong { font-size: 14.5px; color: var(--ink); }
+  .opt-btn span { font-size: 12.5px; color: var(--muted); }
+
+  .result-box {
+    padding: 30px 26px;
+    background: var(--white);
+    animation: popIn 0.35s ease;
   }
-  .quiz-opt span {
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-  .quiz-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 22px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-  }
-  .tier-badge {
+  .tier-pill {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    margin-bottom: 16px;
-  }
-  .tier-A { background: var(--sage-bg); color: var(--sage-dark); border: 1px solid rgba(30, 126, 90, 0.25); }
-  .tier-B { background: var(--gold-bg); color: #8A6136; border: 1px solid var(--gold-border); }
-  .tier-C { background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--border); }
-  .summary-chips {
-    display: flex;
-    flex-wrap: wrap;
     gap: 8px;
-    margin: 18px 0 24px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 14px;
   }
+  .tier-A { background: var(--sage-tint); color: var(--sage); border: 1px solid rgba(30, 116, 84, 0.28); }
+  .tier-B { background: var(--gold-tint); color: var(--gold-deep); border: 1px solid rgba(198, 156, 109, 0.38); }
+  .tier-C { background: var(--silk); color: var(--ink-2); border: 1px solid var(--line); }
+
+  .crm-banner {
+    margin: 20px 0 24px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: var(--obsidian);
+    color: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(229, 199, 160, 0.24);
+    font-size: 14.5px;
+  }
+  .crm-banner strong { display: block; color: var(--gold-bright); margin-bottom: 4px; }
+
   @media (max-width: 640px) {
-    .quiz-card { padding: 22px; }
-    .quiz-options { grid-template-columns: 1fr; }
+    .opt-grid { grid-template-columns: 1fr; }
+    .chat-body { padding: 16px 14px; }
+    .chat-options { padding: 14px; }
   }
 </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a href="journey.html" data-keep class="brand">
-      <div class="brand-mark">א</div>
-      <div class="brand-text">
-        <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
-        <span class="brand-sub"><span class="demo-dot"></span>דמו אינטראקטיבי חי מבית Digital Breakpoint</span>
-      </div>
-    </a>
-    <nav class="station-nav" aria-label="תחנות הדמו">
-      <a href="journey.html" data-keep class="station-link"><span class="station-num">1</span>מסע המטופלת</a>
-        <a href="index.html" data-keep class="station-link"><span class="station-num">2</span>דף נחיתה</a>
-        <a href="welcome.html" data-keep class="station-link"><span class="station-num">3</span>תפריט טיפולים</a>
-        <a href="questionnaire.html" data-keep class="station-link is-active"><span class="station-num">4</span>שאלון התאמה</a>
-        <a href="roi-simple.html" data-keep class="station-link"><span class="station-num">5</span>מחשבון ROI</a>
-    </nav>
-  </div>
-</header>
-
-<main class="quiz-wrap">
-  <div class="container-narrow">
-    <div class="eyebrow">תחנה 4 מתוך 5 | סינון חכם ודירוג בשלות (A / B / C) לפני ייעוץ</div>
-    <h1 class="section-title" style="margin-bottom:8px;">שאלון התאמה אישי ב-4 שאלות קצרות</h1>
-    <p class="section-lead" style="margin-bottom:24px;">
-      עוזר למטופלת להבין מה הכי מתאים לה, ונותן לצוות הקליניקה דירוג מוכנות מדויק עוד לפני שהשיחה מתחילה.
-    </p>
-
-    <div class="quiz-card">
-      <div id="quizFlow">
-        <div class="progress-head">
-          <span id="qCounter">שאלה 1 מתוך 4</span>
-          <span class="badge-inline badge-gold" id="qTag">מטרת הטיפול</span>
+<div class="hdr-shell">
+  <header class="hdr">
+    <div class="wrap hdr-inner">
+      <a href="journey.html" data-keep class="brand">
+        <div class="brand-seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L14.8 8.6L21.5 11.5L14.8 14.4L12 21L9.2 14.4L2.5 11.5L9.2 8.6L12 2Z"/><circle cx="12" cy="11.5" r="2.2"/></svg></div>
+        <div class="brand-meta">
+          <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
+          <span class="brand-sub"><span class="live-pulse"></span>מערכת הדגמה חיה מבית Digital Breakpoint</span>
         </div>
-        <div class="progress-track">
-          <div class="progress-bar" id="qBar" style="width:25%;"></div>
-        </div>
+      </a>
+      <a href="index.html" data-keep class="hdr-cta">להתנסות בחוויית המטופלת &larr;</a>
+    </div>
+  </header>
+  <nav class="rail" aria-label="תחנות הדמו">
+    <ol class="rail-list">
+      <li><a href="journey.html" data-keep class="rail-link"><span class="rail-num">1</span>מסע המטופלת</a></li>
+      <li><a href="index.html" data-keep class="rail-link"><span class="rail-num">2</span>דף נחיתה</a></li>
+      <li><a href="welcome.html" data-keep class="rail-link"><span class="rail-num">3</span>תפריט טיפולים</a></li>
+      <li><a href="questionnaire.html" data-keep class="rail-link is-active"><span class="rail-num">4</span>שאלון התאמה</a></li>
+      <li><a href="roi-simple.html" data-keep class="rail-link"><span class="rail-num">5</span>מחשבון ROI</a></li>
+    </ol>
+  </nav>
+</div>
 
-        <h2 class="quiz-q" id="qTitle"></h2>
-        <p class="quiz-sub" id="qSub"></p>
-        <div class="quiz-options" id="qOptions"></div>
+<main>
+  <section class="hero-dark" style="padding-bottom:96px;">
+    <div class="silk-orbs" aria-hidden="true">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="silk-grid"></div>
+    </div>
+    <div class="wrap-narrow">
+      <div class="eyebrow eyebrow--light">תחנה 4 מתוך 5 | סינון ודירוג בשלות (A / B / C) לפני ייעוץ</div>
+      <h1>שאלון התאמה אסתטי <em>בשיחת צ'אט קצרה</em></h1>
+      <p class="hero-lead">
+        4 שאלות עדינות שעוזרות למטופלת להבין מה הכי מדויק לה, ומעניקות לצוות הקליניקה דירוג מוכנות ותכנית מומלצת עוד לפני הפגישה.
+      </p>
+    </div>
+  </section>
 
-        <div class="quiz-footer">
-          <button type="button" id="qBackBtn" class="btn btn-outline" style="padding:10px 18px; font-size:0.88rem;" hidden>
-            &rarr; לשאלה הקודמת
-          </button>
-          <span style="font-size:0.82rem; color:var(--muted);">לחיצה על תשובה ממשיכה אוטומטית</span>
-        </div>
-      </div>
-
-      <div id="quizResult" hidden>
-        <div id="tierBadge" class="tier-badge"></div>
-        <h2 class="quiz-q" id="resTitle" style="margin-bottom:10px;"></h2>
-        <p id="resDesc" style="font-size:1rem; color:var(--ink-soft); margin:0 0 14px;"></p>
-
-        <div class="summary-chips" id="resChips"></div>
-
-        <div class="card" style="background:var(--surface-tint); padding:20px; margin-bottom:22px;">
-          <strong style="display:block; margin-bottom:6px; font-size:0.95rem;">מה קורה במערכת מור דן מאחורי הקלעים?</strong>
-          <span id="resCrmNote" style="font-size:0.88rem; color:var(--muted);"></span>
+  <section class="quiz-stage">
+    <div class="wrap-narrow">
+      <div class="chat-shell">
+        <div class="chat-head">
+          <div class="chat-head-row">
+            <div class="chat-av">א</div>
+            <div>
+              <b data-clinic-short>אורורה אסתטיקה</b>
+              <small>יועצת התאמה דיגיטלית • מענה מיידי</small>
+            </div>
+            <span class="chat-step-lbl" id="qCounter">שאלה 1 מתוך 4</span>
+          </div>
+          <div class="chat-prog"><i id="qBar"></i></div>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <a id="resBookBtn" href="welcome.html" data-keep class="btn btn-primary">לקביעת תור בתפריט הטיפולים &larr;</a>
-          <a id="resWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">שליחת התוצאה בוואטסאפ</a>
-          <button type="button" id="qRestartBtn" class="btn btn-outline">מילוי מחדש</button>
+        <div class="chat-body" id="chatBody"></div>
+
+        <div class="chat-options" id="chatOptions">
+          <div class="opt-grid" id="optGrid"></div>
+        </div>
+
+        <div class="result-box" id="quizResult" hidden>
+          <div id="tierPill" class="tier-pill"></div>
+          <h2 id="resTitle" style="font-size:clamp(24px, 4vw, 32px); margin-bottom:10px;"></h2>
+          <p id="resDesc" style="color:var(--ink-2); font-size:16px;"></p>
+
+          <div id="resChips" style="display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;"></div>
+
+          <div class="crm-banner">
+            <strong>מה קורה מאחורי הקלעים במור דן (GoHighLevel)?</strong>
+            <span id="resCrmNote"></span>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a id="resBookBtn" href="welcome.html" data-keep class="btn btn-gold">לקביעת תור ביומן החי &larr;</a>
+            <a id="resWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.03 2C6.51 2 2.04 6.47 2.04 11.98c0 1.76.46 3.48 1.33 4.99L2 22l5.18-1.36a9.95 9.95 0 0 0 4.85 1.24h.01c5.51 0 9.99-4.47 9.99-9.98C22.03 6.47 17.55 2 12.03 2zm5.82 14.18c-.25.69-1.43 1.32-1.99 1.4-.51.07-1.15.1-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.08 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .39.01.56.01.18.01.43-.07.67.51.25.59.84 2.06.91 2.21.08.15.13.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.41z"/></svg><span>שליחת התוצאה בוואטסאפ</span></a>
+            <button type="button" id="qRestartBtn" class="btn btn-outline">התחלה מחדש</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="container footer-inner">
-    <div>
-      <strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית Digital Breakpoint
-    </div>
-    <div>וואטסאפ הקליניקה בדמו: <strong data-wa-display>055-250-7652</strong></div>
+<footer class="ftr">
+  <div class="wrap ftr-inner">
+    <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית <span class="ftr-gold">Digital Breakpoint</span></div>
+    <div>וואטסאפ הדמו הפעיל: <strong class="num" data-wa-display>055-250-7652</strong></div>
   </div>
 </footer>
 <script src="config.js"></script>
@@ -179,169 +292,172 @@
   'use strict';
   var QUESTIONS = [
     {
-      key: 'goal',
       tag: 'מטרת הטיפול',
-      title: 'איזה שינוי או תחום הכי חשוב לך כרגע?',
-      sub: 'בחרי את הכיוון המרכזי כדי שנתאים לך את הרופא או המטפלת המדויקים.',
+      bot: 'היי! שמחה לעזור לך להתאים את הטיפול המדויק ביותר. איזה תחום או שינוי הכי חשוב לך כרגע?',
       options: [
-        { label: 'הזרקות ובוטוקס לרענון טבעי', sub: 'החלקת קמטים, שפתיים או פיסול עדין', score: 3 },
-        { label: 'הסרת שיער בלייזר רפואי', sub: 'סדרת טיפולים במכשיר מתקדם', score: 3 },
-        { label: 'טיפולי פנים, זוהר ומזותרפיה', sub: 'שיקום מרקם, פיגמנטציה או חידוש עור', score: 2 },
-        { label: 'אבחון עור ובניית תכנית כוללת', sub: 'עדיין מתלבטת ורוצה המלצה מקצועית', score: 2 }
+        { label: 'הזרקות ובוטוקס לרענון טבעי', sub: '30 דק׳ | מילוי, החלקה ועיצוב עדין', score: 3 },
+        { label: 'הסרת שיער בלייזר רפואי', sub: '45 דק׳ | סדרה מותאמת במכשיר מתקדם', score: 3 },
+        { label: 'טיפולי פנים ומזותרפיה', sub: '60 דק׳ | זוהר, מרקם ושיקום עור', score: 2 },
+        { label: 'אבחון עור ובניית תכנית אישית', sub: 'רוצה המלצה מקצועית לפני בחירה', score: 2 }
       ]
     },
     {
-      key: 'experience',
       tag: 'ניסיון קודם',
-      title: 'האם כבר עברת טיפול אסתטי דומה בעבר?',
-      sub: 'זה עוזר לנו לדעת כמה זמן להקדיש להסבר ואבחון מקדים.',
+      bot: 'נהדר. האם כבר עברת טיפול אסתטי דומה בעבר?',
       options: [
-        { label: 'כן, אני מטופלת קבועה ומחפשת קליניקה חדשה', sub: 'מכירה את התהליך ורוצה תוצאה מדויקת', score: 3 },
+        { label: 'כן, מטופלת קבועה ומחפשת קליניקה חדשה', sub: 'מכירה את התהליך ומחפשת רמה גבוהה', score: 3 },
         { label: 'עברתי בעבר ורוצה לחזור לרענון', sub: 'עברו כמה חודשים מהטיפול האחרון', score: 3 },
-        { label: 'זו הפעם הראשונה שלי ואני מתרגשת', sub: 'חשוב לי הסבר רגוע וליווי אישי', score: 2 },
+        { label: 'זו הפעם הראשונה שלי', sub: 'חשוב לי הסבר רגוע וליווי אישי', score: 2 },
         { label: 'רק בודקת אפשרויות ומחירים כרגע', sub: 'עדיין בשלב איסוף מידע', score: 1 }
       ]
     },
     {
-      key: 'timing',
       tag: 'מועד התחלה',
-      title: 'מתי תרצי להתחיל את הטיפול או הייעוץ?',
-      sub: 'כדי שנוכל לשריין לך חדר ומכשיר בחלון הזמן המתאים.',
+      bot: 'מתי תרצי להתחיל את הטיפול או להגיע לייעוץ?',
       options: [
-        { label: 'כבר השבוע או בשבוע הקרוב', sub: 'רוצה לקבוע מועד בהקדם', score: 4 },
-        { label: 'במהלך החודש הקרוב', sub: 'מחפשת שעה נוחה ביומן', score: 3 },
+        { label: 'כבר השבוע או בשבוע הקרוב', sub: 'רוצה לשריין מועד בהקדם', score: 4 },
+        { label: 'במהלך החודש הקרוב', sub: 'מחפשת חלון נוח ביומן', score: 3 },
         { label: 'בעוד חודשיים או לקראת אירוע', sub: 'מתכננת מראש', score: 2 },
         { label: 'עדיין אין מועד מוגדר', sub: 'בודקת לעתיד', score: 1 }
       ]
     },
     {
-      key: 'hours',
       tag: 'העדפת שעות',
-      title: 'באילו שעות הכי נוח לך להגיע לקליניקה?',
-      sub: 'נתעדף עבורך את החלונות הרלוונטיים בתפריט הטיפולים.',
+      bot: 'שאלה אחרונה: באילו שעות הכי נוח לך להגיע לקליניקה?',
       options: [
         { label: 'שעות הבוקר (09:00 עד 12:30)', sub: 'זמינות גבוהה ויומן רגוע', score: 2 },
         { label: 'שעות הצהריים (12:30 עד 16:30)', sub: 'נוח באמצע היום', score: 2 },
         { label: 'שעות הערב (16:30 עד 20:00)', sub: 'אחרי העבודה', score: 2 },
-        { label: 'ימי שישי בבוקר', sub: 'חלונות מבוקשים במיוחד', score: 2 }
+        { label: 'ימי שישי בבוקר (09:00 עד 13:00)', sub: 'חלונות מבוקשים במיוחד', score: 2 }
       ]
     }
   ];
 
   var idx = 0;
   var answers = [];
-
-  var quizFlow = document.getElementById('quizFlow');
+  var chatBody = document.getElementById('chatBody');
+  var optGrid = document.getElementById('optGrid');
+  var chatOptions = document.getElementById('chatOptions');
   var quizResult = document.getElementById('quizResult');
   var qCounter = document.getElementById('qCounter');
-  var qTag = document.getElementById('qTag');
   var qBar = document.getElementById('qBar');
-  var qTitle = document.getElementById('qTitle');
-  var qSub = document.getElementById('qSub');
-  var qOptions = document.getElementById('qOptions');
-  var qBackBtn = document.getElementById('qBackBtn');
 
-  function renderQuestion() {
+  function addBubble(text, who) {
+    var d = document.createElement('div');
+    d.className = 'bubble ' + (who === 'me' ? 'bubble-me' : 'bubble-bot');
+    d.textContent = text;
+    chatBody.appendChild(d);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    return d;
+  }
+
+  function showTypingThen(fn) {
+    var t = document.createElement('div');
+    t.className = 'bubble bubble-bot typing-dots';
+    t.innerHTML = '<span></span><span></span><span></span>';
+    chatBody.appendChild(t);
+    chatBody.scrollTop = chatBody.scrollHeight;
+    setTimeout(function(){
+      t.remove();
+      fn();
+    }, 340);
+  }
+
+  function askCurrent() {
     var item = QUESTIONS[idx];
     qCounter.textContent = 'שאלה ' + (idx + 1) + ' מתוך ' + QUESTIONS.length;
-    qTag.textContent = item.tag;
     qBar.style.width = (((idx + 1) / QUESTIONS.length) * 100) + '%';
-    qTitle.textContent = item.title;
-    qSub.textContent = item.sub;
-    qBackBtn.hidden = idx === 0;
+    optGrid.innerHTML = '';
 
-    qOptions.innerHTML = '';
-    item.options.forEach(function(opt){
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'quiz-opt';
-      btn.innerHTML = '<strong>' + opt.label + '</strong><span>' + opt.sub + '</span>';
-      btn.addEventListener('click', function(){
-        answers[idx] = { key: item.key, tag: item.tag, label: opt.label, score: opt.score };
-        if (idx < QUESTIONS.length - 1) {
-          idx += 1;
-          renderQuestion();
-        } else {
-          showResult();
-        }
+    showTypingThen(function(){
+      addBubble(item.bot, 'bot');
+      item.options.forEach(function(opt){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.innerHTML = '<strong>' + opt.label + '</strong><span>' + opt.sub + '</span>';
+        btn.addEventListener('click', function(){
+          answers[idx] = { tag: item.tag, label: opt.label, score: opt.score };
+          addBubble(opt.label, 'me');
+          optGrid.innerHTML = '';
+          if (idx < QUESTIONS.length - 1) {
+            idx += 1;
+            askCurrent();
+          } else {
+            showResult();
+          }
+        });
+        optGrid.appendChild(btn);
       });
-      qOptions.appendChild(btn);
     });
   }
 
   function showResult() {
-    var total = answers.reduce(function(sum, a){ return sum + (a ? a.score : 0); }, 0);
-    var tier = 'C';
-    var badgeText = '';
-    var resTitle = '';
-    var resDesc = '';
-    var crmNote = '';
+    qCounter.textContent = 'האבחון הושלם';
+    qBar.style.width = '100%';
+    showTypingThen(function(){
+      addBubble('תודה! הכנתי עבורך המלצה אישית על בסיס התשובות שלך:', 'bot');
+      chatOptions.hidden = true;
+      quizResult.hidden = false;
 
-    if (total >= 11) {
-      tier = 'A';
-      badgeText = 'דרגת בשלות A | התאמה גבוהה ומיידית לייעוץ';
-      resTitle = 'מומלץ לשריין ייעוץ והתאמה כבר לשבוע הקרוב';
-      resDesc = 'על פי התשובות שלך יש לך מטרה ברורה ומועד קרוב. מומלץ לבחור מועד ישירות בתפריט הטיפולים החי כדי שנשריין עבורך את הרופא, החדר והמכשיר המתאימים.';
-      crmNote = 'במור דן הליד מקבל תגית TIER-A, קופץ לראש הפייפליין, שולח התראה למנהלת הקליניקה ומציע קביעת תור מיידית ב-Service Menu.';
-    } else if (total >= 8) {
-      tier = 'B';
-      badgeText = 'דרגת בשלות B | מתעניינת רצינית בחודש הקרוב';
-      resTitle = 'הצעד הנכון עבורך: שיחת התאמה קצרה ואבחון';
-      resDesc = 'נשמח לענות על כל שאלה בוואטסאפ ולהציע לך תכנית טיפול מסודרת לפי התקציב והלו"ז שלך, בלי לחץ.';
-      crmNote = 'במור דן הליד מקבל תגית TIER-B ונכנס לרצף חימום עדין בוואטסאפ עם מידע על הטיפול שנבחר וקישור פתוח ליומן.';
-    } else {
-      tier = 'C';
-      badgeText = 'דרגת בשלות C | שלב בדיקה והיכרות';
-      resTitle = 'שמחים שהתעניינת! נשמור לך את ההמלצות לרגע שיתאים';
-      resDesc = 'כרגע הכי נכון לקבל מאיתנו הסבר קצר בוואטסאפ על אפשרויות הטיפול והעלויות, ולהתקדם בקצב שנוח לך.';
-      crmNote = 'במור דן הליד מקבל תגית TIER-C ונשמר אוטומטית למאגר החימום והחייאת המאגר, בלי לשרוף זמן יקר של הצוות בטלפון.';
-    }
+      var total = answers.reduce(function(s, a){ return s + (a ? a.score : 0); }, 0);
+      var tier = 'C', pillTxt = '', title = '', desc = '', crm = '';
+      if (total >= 11) {
+        tier = 'A';
+        pillTxt = 'דרגת בשלות A | התאמה גבוהה ומיידית';
+        title = 'מומלץ לשריין ייעוץ והתאמה כבר לשבוע הקרוב';
+        desc = 'יש לך מטרה ברורה ומועד קרוב. אפשר לבחור עכשיו מועד ישירות ביומן הטיפולים החי כדי שנשריין לך את הרופא, חדר הטיפולים והמכשיר.';
+        crm = 'הליד מקבל תגית TIER-A במור דן, עולה לראש הפייפליין עם התראה מיידית למנהלת הקליניקה ומקבל קישור ישיר ל-Service Menu.';
+      } else if (total >= 8) {
+        tier = 'B';
+        pillTxt = 'דרגת בשלות B | מתעניינת רצינית לחודש הקרוב';
+        title = 'הצעד המומלץ עבורך: שיחת התאמה קצרה ואבחון';
+        desc = 'נשמח לענות על כל שאלה בוואטסאפ ולבנות איתך תכנית טיפול מדויקת לפי הלו"ז והיעדים שלך.';
+        crm = 'הליד מקבל תגית TIER-B ונכנס לרצף חימום עדין בוואטסאפ בשעות הפעילות עם מידע רלוונטי לטיפול שנבחר.';
+      } else {
+        tier = 'C';
+        pillTxt = 'דרגת בשלות C | שלב בדיקה והיכרות';
+        title = 'שמחים שהתעניינת! נשמור לך את ההמלצות לרגע הנכון';
+        desc = 'נשלח לך הסבר קצר ומסודר בוואטסאפ על אפשרויות הטיפול כדי שתוכלי להתקדם בקצב שלך.';
+        crm = 'הליד מקבל תגית TIER-C ונשמר אוטומטית למאגר החימום והחייאת המאגר, בלי לשרוף זמן יקר של צוות הקבלה.';
+      }
 
-    var badgeEl = document.getElementById('tierBadge');
-    badgeEl.className = 'tier-badge tier-' + tier;
-    badgeEl.textContent = badgeText;
-    document.getElementById('resTitle').textContent = resTitle;
-    document.getElementById('resDesc').textContent = resDesc;
-    document.getElementById('resCrmNote').textContent = crmNote;
+      var pill = document.getElementById('tierPill');
+      pill.className = 'tier-pill tier-' + tier;
+      pill.textContent = pillTxt;
+      document.getElementById('resTitle').textContent = title;
+      document.getElementById('resDesc').textContent = desc;
+      document.getElementById('resCrmNote').textContent = crm;
 
-    var chips = document.getElementById('resChips');
-    chips.innerHTML = '';
-    answers.forEach(function(a){
-      var sp = document.createElement('span');
-      sp.className = 'badge-inline';
-      sp.textContent = a.tag + ': ' + a.label;
-      chips.appendChild(sp);
+      var chips = document.getElementById('resChips');
+      chips.innerHTML = '';
+      answers.forEach(function(a){
+        var sp = document.createElement('span');
+        sp.className = 'chip';
+        sp.textContent = a.tag + ': ' + a.label;
+        chips.appendChild(sp);
+      });
+
+      var waMsg = 'היי, השלמתי את שאלון ההתאמה בדמו (דירוג ' + tier + '). תחום: ' + answers[0].label + ', מועד: ' + answers[2].label + ', שעות: ' + answers[3].label + '.';
+      document.getElementById('resWaBtn').href = window.MEDSPA_UTILS.buildWaLink(waMsg);
+
+      var bookUrl = 'welcome.html?treatment=' + encodeURIComponent(answers[0].label);
+      var keep = window.MEDSPA_UTILS.keepQueryParams();
+      if (keep) bookUrl += '&' + keep;
+      document.getElementById('resBookBtn').href = bookUrl;
     });
-
-    var waSummary = 'היי, מילאתי את שאלון ההתאמה בדמו (דירוג ' + tier + '). תחום: ' +
-      answers[0].label + ', מועד: ' + answers[2].label + ', שעות נוחות: ' + answers[3].label + '.';
-    document.getElementById('resWaBtn').href = window.MEDSPA_UTILS.buildWaLink(waSummary);
-
-    var bookUrl = 'welcome.html?treatment=' + encodeURIComponent(answers[0].label);
-    var keep = window.MEDSPA_UTILS.keepQueryParams();
-    if (keep) bookUrl += '&' + keep;
-    document.getElementById('resBookBtn').href = bookUrl;
-
-    quizFlow.hidden = true;
-    quizResult.hidden = false;
   }
-
-  qBackBtn.addEventListener('click', function(){
-    if (idx > 0) {
-      idx -= 1;
-      renderQuestion();
-    }
-  });
 
   document.getElementById('qRestartBtn').addEventListener('click', function(){
     idx = 0;
     answers = [];
+    chatBody.innerHTML = '';
     quizResult.hidden = true;
-    quizFlow.hidden = false;
-    renderQuestion();
+    chatOptions.hidden = false;
+    askCurrent();
   });
 
-  renderQuestion();
+  askCurrent();
 })();
 </script>
 </body>
