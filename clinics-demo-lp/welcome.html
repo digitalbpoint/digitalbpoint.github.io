@@ -11,80 +11,102 @@
   <link rel="stylesheet" href="styles-2027.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-mark" href="journey.html" data-keep aria-label="Digital Breakpoint">
-        <strong>Digital</strong><span>Breakpoint</span>
-      </a>
-      <nav class="header-nav" aria-label="ניווט ראשי">
+  <div class="demo-topbar" role="region" aria-label="סרגל תצוגת דמו">
+    <div class="wrap demo-topbar-inner">
+      <div class="demo-topbar-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>מצב תצוגת דמו אינטראקטיבית של <strong>Digital Breakpoint</strong></span>
+      </div>
+      <nav class="demo-topbar-nav" aria-label="מעבר מהיר בין שלבי הדמו">
         <a href="journey.html" data-keep>מסע המטופלת</a>
         <a href="index.html" data-keep>דף הנחיתה</a>
         <a href="welcome.html" class="is-active" data-keep>תפריט הטיפולים</a>
+        <a href="questionnaire.html" data-keep>שאלון התאמה</a>
         <a href="roi-simple.html" data-keep>מחשבון ROI</a>
       </nav>
-      <a class="btn-header btn-sheen" id="hdrWaBtn" href="https://wa.me/972552507652" data-keep>שיחה בוואטסאפ</a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="clinic-brand" href="index.html" data-keep aria-label="אורורה אסתטיקה">
+        <span class="clinic-monogram" aria-hidden="true">א</span>
+        <span class="clinic-brand-text">
+          <strong data-clinic-short>אורורה אסתטיקה</strong>
+          <small>רפואה אסתטית ולייזר רפואי</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="ניווט הקליניקה">
+        <a href="index.html" data-keep>תיאום ייעוץ</a>
+        <a href="welcome.html" class="is-active" data-keep>תפריט טיפולים חי</a>
+        <a href="questionnaire.html" data-keep>אבחון התאמה</a>
+      </nav>
+      <a class="btn-header btn-sheen" id="hdrWaBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener">שיחה בוואטסאפ</a>
     </div>
   </header>
 
   <main>
-    <section class="hero" style="padding: 56px 0 68px;">
-      <div class="wrap hero-grid">
+    <section class="hero hero-compact">
+      <div class="wrap hero-grid hero-grid-welcome">
         <div class="hero-copy" data-reveal>
-          <p class="eyebrow">
-            <span class="eyebrow-en">Live Booking</span>
-            <span class="eyebrow-sep">·</span>
-            <span data-clinic-short>אורורה אסתטיקה</span>
-          </p>
-          <h1 class="hero-title hero-title-md" id="welcomeHeadline">
-            הפרטים התקבלו.<br />
-            <span class="accent-word">בחרי עכשיו שעה בתפריט החי.</span>
+          <div class="summary-pill" id="selectedSummaryTitle">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>תפריט פתוח להזרקות, לייזר רפואי וטיפולי פנים</span>
+          </div>
+          <h1 class="hero-title hero-title-sm" id="welcomeHeadline">
+            הפרטים התקבלו. <span class="accent-word">בחרי עכשיו שעה ביומן החי.</span>
           </h1>
-          <p class="hero-lead" style="margin-bottom: 24px;">
+          <p class="hero-lead hero-lead-compact">
             הודעת וואטסאפ אישית כבר יצאה אלייך מהקליניקה. אפשר לשריין תור ישירות כאן למטה או לפתוח שיחה מיידית עם הצוות שלנו.
           </p>
-          <div class="summary-line" id="selectedSummaryTitle">תפריט פתוח להזרקות, לייזר רפואי וטיפולי פנים</div>
-          <div class="hero-actions">
+          <div class="hero-actions" style="margin-bottom: 10px;">
             <a class="btn-primary btn-sheen" id="waDirectBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener">
               <span>שיחה ישירה בוואטסאפ</span>
-              <span class="arrow" aria-hidden="true">←</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <button class="btn-outline" id="copyPhoneBtn" type="button">
-              שמירת מספר הקליניקה: <span data-wa-display>055-250-7652</span>
-            </button>
+            <a class="btn-outline" href="questionnaire.html" data-keep>
+              <span>לשאלון התאמה אישי</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
+          <button class="link-subtle-inline" id="saveVcardBtn" type="button">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7.5m0 0L5 7m3 3 3-3M3 12.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="saveVcardText">שמירת מספר הקליניקה באנשי הקשר (<span data-wa-display>055-250-7652</span>)</span>
+          </button>
         </div>
 
-        <figure class="authority-figure" data-reveal data-delay="120">
-          <div class="editorial-photo editorial-photo-wide">
-            <img src="assets/treatment-suite.svg" alt="חדר הטיפולים המואר באורורה אסתטיקה" />
+        <figure class="authority-figure" data-reveal data-delay="80">
+          <div class="hero-photo-frame hero-photo-frame-welcome">
+            <img src="assets/treatment-suite.svg" alt="חדר הטיפולים המואר באורורה אסתטיקה" width="1152" height="864" />
           </div>
-          <figcaption class="authority-caption">
-            <span>סנכרון חי עם חדרי הטיפול ומכשירי הלייזר</span>
-            <span data-wa-display>055-250-7652</span>
-          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="pearl-band" style="padding: 72px 0 96px;">
+    <section class="pearl-band pearl-band-tight" id="live-calendar">
       <div class="wrap">
         <div class="menu-gallery-frame" data-reveal>
           <div class="menu-frame-bar">
-            <strong>תפריט הטיפולים והיומן החי</strong>
-            <a class="link-quiet" id="openMenuNewTab" href="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" target="_blank" rel="noopener">פתיחת התפריט בחלון מלא</a>
+            <span class="menu-frame-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>תפריט הטיפולים והיומן החי · סנכרון חדרים ומכשירים</span>
+            </span>
+            <a class="menu-frame-link" id="openMenuNewTab" href="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" target="_blank" rel="noopener">
+              <span>פתיחה בחלון מלא</span>
+              <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
           </div>
-          <iframe class="menu-iframe" id="serviceMenuFrame" title="תפריט הטיפולים החי" loading="lazy"></iframe>
+          <iframe class="menu-iframe" id="serviceMenuFrame" title="תפריט הטיפולים והיומן החי" loading="eager"></iframe>
         </div>
       </div>
     </section>
 
-  <section class="closing-band closing-band-compact">
-    <div class="wrap">
+    <section class="closing-band closing-band-compact">
+      <div class="wrap">
       <footer class="site-footer">
         <div class="footer-brand">
           <span class="brand-mark"><strong>Digital</strong><span>Breakpoint</span></span>
           <span>·</span>
-          <span>שיווק וצמיחה לקליניקות אסתטיקה ומד ספא</span>
+          <span>מערכת שיווק, אוטומציה וצמיחה לקליניקות אסתטיקה ומד ספא</span>
         </div>
         <nav class="footer-links" aria-label="קישורי התחנות">
           <a href="journey.html" data-keep>מסע המטופלת</a>
@@ -94,8 +116,8 @@
           <a href="roi-simple.html" data-keep>מחשבון ROI</a>
         </nav>
       </footer>
-    </div>
-  </section>
+      </div>
+    </section>
   </main>
 
   <script src="config.js"></script>
@@ -112,10 +134,11 @@
       if (name) {
         var first = name.split(/\s+/)[0];
         document.getElementById('welcomeHeadline').innerHTML =
-          'שלום ' + first + ', הפרטים התקבלו.<br /><span class="accent-word">בחרי עכשיו את השעה שנוחה לך.</span>';
+          'שלום ' + first + ', הפרטים התקבלו. <span class="accent-word">בחרי שעה שנוחה לך.</span>';
       }
       if (treatment) {
-        document.getElementById('selectedSummaryTitle').textContent = 'הטיפול שנבחר: ' + treatment;
+        document.getElementById('selectedSummaryTitle').innerHTML =
+          '<span class="live-dot" aria-hidden="true"></span><span>הטיפול שנבחר: ' + treatment + '</span>';
       }
 
       var waText = 'היי ' + cfg.CLINIC_SHORT + ', ' +
@@ -124,23 +147,38 @@
       var waHref = utils.buildWaLink(waText);
       document.getElementById('waDirectBtn').href = waHref;
       var hdrWa = document.getElementById('hdrWaBtn');
-      if (hdrWa) {
-        hdrWa.href = waHref;
-        hdrWa.target = '_blank';
-        hdrWa.rel = 'noopener';
-      }
+      if (hdrWa) hdrWa.href = waHref;
 
       var menuUrl = cfg.SERVICE_MENU_URL;
       document.getElementById('serviceMenuFrame').src = menuUrl;
       document.getElementById('openMenuNewTab').href = menuUrl;
 
-      var copyBtn = document.getElementById('copyPhoneBtn');
-      copyBtn.addEventListener('click', function () {
+      var vcardBtn = document.getElementById('saveVcardBtn');
+      var vcardText = document.getElementById('saveVcardText');
+      vcardBtn.addEventListener('click', function () {
+        var vcf = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'FN:' + cfg.CLINIC_SHORT,
+          'ORG:' + cfg.CLINIC_SHORT,
+          'TEL;TYPE=CELL,VOICE:+' + cfg.WHATSAPP_NUMBER,
+          'NOTE:' + cfg.CLINIC_TAGLINE,
+          'END:VCARD'
+        ].join('\r\n');
+        var blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'aurora-aesthetics.vcf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(cfg.WHATSAPP_DISPLAY).then(function () {
-            copyBtn.textContent = 'המספר הועתק: ' + cfg.WHATSAPP_DISPLAY;
-          }).catch(function () {});
+          navigator.clipboard.writeText(cfg.WHATSAPP_DISPLAY).catch(function () {});
         }
+        vcardText.textContent = 'כרטיס הקשר נשמר והמספר הועתק (' + cfg.WHATSAPP_DISPLAY + ')';
       });
     })();
   </script>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>מחשבון פוטנציאל הכנסה (ROI) · Digital Breakpoint</title>
+  <title>מחשבון ROI לקליניקות אסתטיקה · Digital Breakpoint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -20,6 +20,7 @@
         <a href="journey.html" data-keep>מסע המטופלת</a>
         <a href="index.html" data-keep>דף הנחיתה</a>
         <a href="welcome.html" data-keep>תפריט הטיפולים</a>
+        <a href="questionnaire.html" data-keep>שאלון התאמה</a>
         <a href="roi-simple.html" class="is-active" data-keep>מחשבון ROI</a>
       </nav>
       <a class="btn-header btn-sheen" href="index.html" data-keep>להתנסות בדמו</a>
@@ -27,93 +28,137 @@
   </header>
 
   <main>
-    <section class="hero" style="padding: 52px 0 44px;">
-      <div class="wrap" data-reveal><div style="max-width: 740px;">
-        <p class="eyebrow">
-          <span class="eyebrow-en">Revenue Calculator</span>
-          <span class="eyebrow-sep">·</span>
-          <span>מחשבון ROI לבעלות קליניקות אסתטיקה</span>
-        </p>
-        <h1 class="hero-title hero-title-md">כמה הכנסה דולפת היום <span class="accent-word">מהקליניקה שלך?</span></h1>
-        <p class="hero-lead" style="margin-bottom: 0;">הזיזי את 4 הסליידרים לפי הנתונים האמיתיים של הקליניקה וראי מיד כמה כסף חוזר ליומן ממענה תוך 60 שניות, מניעת ביטולים והחייאת המאגר הקיים.</p></div>
+    <section class="hero" style="padding: 48px 0 42px;">
+      <div class="wrap hero-grid hero-grid-roi">
+        <div data-reveal>
+          <p class="kicker-he">מחשבון פוטנציאל הכנסה לקליניקה</p>
+          <h1 class="hero-title hero-title-md">
+            כמה כסף נשאר היום <span class="accent-word">מחוץ ליומן?</span>
+          </h1>
+          <p class="hero-lead" style="margin-bottom:0;">
+            הזיזי את 4 הסליידרים לפי נתוני הקליניקה שלך וראי בזמן אמת מה ההשפעה של מענה ב-60 שניות, הפחתת ביטולים והחייאת מאגר המטופלות הקיים.
+          </p>
+        </div>
+
+        <div class="roi-benchmark-card" data-reveal data-delay="100" data-spotlight>
+          <div class="roi-benchmark-title">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>הנחות המודל השמרניות שלנו</span>
+          </div>
+          <div class="roi-benchmark-grid">
+            <div class="roi-bm-item">
+              <strong dir="ltr">+8%</strong>
+              <span>תוספת המרה ממענה ב-60 שנ׳</span>
+            </div>
+            <div class="roi-bm-item">
+              <strong dir="ltr">-55%</strong>
+              <span>צמצום אי-הגעות וביטולים</span>
+            </div>
+            <div class="roi-bm-item">
+              <strong dir="ltr">4%</strong>
+              <span>החייאת מאגר מטופלות קיים</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="roi-stage">
+    <section class="pearl-band" style="padding: 48px 0 84px;">
       <div class="wrap roi-grid">
-        <div class="roi-controls" data-reveal>
-          <div class="slider-block">
-            <div class="slider-top">
-              <label class="slider-label" for="sLeads">פניות חדשות בחודש (מדיה + אינסטגרם + אתר)</label>
-              <span class="slider-val" id="vLeads">120</span>
+        <div class="roi-controls-card" data-reveal>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sLeads">פניות חדשות בחודש</label>
+              <span class="slider-val-badge" id="vLeads">120</span>
             </div>
-            <input class="luxury-range" id="sLeads" type="range" min="30" max="500" step="10" value="120" />
+            <input class="roi-range" id="sLeads" type="range" min="30" max="500" step="10" value="120" />
           </div>
 
-          <div class="slider-block">
-            <div class="slider-top">
-              <label class="slider-label" for="sTicket">שווי טיפול או סדרה ממוצעת (₪)</label>
-              <span class="slider-val" id="vTicket">1,600 ₪</span>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sTicket">שווי טיפול או סדרה ממוצעת</label>
+              <span class="slider-val-badge" id="vTicket">1,400 ₪</span>
             </div>
-            <input class="luxury-range" id="sTicket" type="range" min="600" max="6000" step="100" value="1600" />
+            <input class="roi-range" id="sTicket" type="range" min="400" max="6000" step="100" value="1400" />
           </div>
 
-          <div class="slider-block">
-            <div class="slider-top">
-              <label class="slider-label" for="sNoShow">ביטולים של הרגע האחרון ואי הגעות בחודש</label>
-              <span class="slider-val" id="vNoShow">10</span>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sNoShow">אי-הגעות או ביטולי רגע אחרון בחודש</label>
+              <span class="slider-val-badge" id="vNoShow">10</span>
             </div>
-            <input class="luxury-range" id="sNoShow" type="range" min="2" max="45" step="1" value="10" />
+            <input class="roi-range" id="sNoShow" type="range" min="2" max="45" step="1" value="10" />
           </div>
 
-          <div class="slider-block">
-            <div class="slider-top">
-              <label class="slider-label" for="sDb">כמות מטופלות קיימות במאגר הטלפונים של הקליניקה</label>
-              <span class="slider-val" id="vDb">650</span>
+          <div class="slider-row">
+            <div class="slider-head">
+              <label for="sDb">מטופלות במאגר הקיים של הקליניקה</label>
+              <span class="slider-val-badge" id="vDb">600</span>
             </div>
-            <input class="luxury-range" id="sDb" type="range" min="100" max="4000" step="50" value="650" />
+            <input class="roi-range" id="sDb" type="range" min="100" max="5000" step="100" value="600" />
           </div>
         </div>
 
-        <aside class="roi-result-card" data-reveal data-delay="120">
-          <p class="roi-kicker">Projected Annual Upside · מודל שמרני</p>
-          <p class="roi-big-label">תוספת הכנסה שנתית משוערת (כולל החייאת מאגר)</p>
-          <p class="roi-annual" id="rAnnual">336,800 ₪</p>
+        <div class="roi-result-card" data-reveal data-delay="120" data-spotlight>
+          <p class="roi-kicker">פוטנציאל תוספת הכנסה שנתית משוערת</p>
+          <p class="roi-annual-num" id="outAnnual"><span class="currency-sym">₪</span>0</p>
+          <p class="roi-monthly-sub" id="outMonthly">0 ₪ / חודש</p>
 
-          <div class="roi-rows">
-            <div class="roi-row">
-              <span>תוספת חודשית ממענה תוך 60 שניות</span>
-              <strong id="rSpeed">15,360 ₪</strong>
+          <div class="roi-chart-box" aria-label="השוואת הכנסה שוטפת מול דליפה חודשית">
+            <div class="roi-chart-title">השוואה חודשית חיה: בסיס נוכחי מול דליפה שניתן להחזיר</div>
+            <div class="roi-bar-row">
+              <div class="roi-bar-meta">
+                <span>הכנסה שוטפת משוערת מהפניות</span>
+                <strong id="chartCurrentVal">0 ₪</strong>
+              </div>
+              <div class="roi-bar-track">
+                <div class="roi-bar-fill roi-bar-current" id="barCurrent" style="width: 65%;"></div>
+              </div>
             </div>
-            <div class="roi-row">
-              <span>הכנסה שניצלת ממניעת ביטולים (3 תזכורות)</span>
-              <strong id="rNoShow">8,800 ₪</strong>
-            </div>
-            <div class="roi-row">
-              <span>סה״כ תוספת שוטפת בכל חודש</span>
-              <strong id="rMonthlyTotal">24,160 ₪ / חודש</strong>
-            </div>
-            <div class="roi-row roi-row-highlight">
-              <span>פוטנציאל החייאת מאגר בשבוע הראשון (0 ₪ מדיה)</span>
-              <strong id="rReact">41,600 ₪</strong>
+            <div class="roi-bar-row">
+              <div class="roi-bar-meta">
+                <span>דליפה חודשית שניתן להחזיר ליומן</span>
+                <strong id="chartLeakVal">0 ₪</strong>
+              </div>
+              <div class="roi-bar-track">
+                <div class="roi-bar-fill roi-bar-leak" id="barLeak" style="width: 35%;"></div>
+              </div>
             </div>
           </div>
 
-          <a class="btn-white btn-sheen btn-block" id="roiWaCta" href="https://wa.me/972552507652" target="_blank" rel="noopener">
+          <div class="roi-breakdown">
+            <div class="roi-break-row">
+              <span>תוספת ממהירות מענה (60 שניות)</span>
+              <strong id="outSpeed">0 ₪</strong>
+            </div>
+            <div class="roi-break-row">
+              <span>חיסכון מביטולים ואי-הגעות</span>
+              <strong id="outNoShow">0 ₪</strong>
+            </div>
+            <div class="roi-break-row">
+              <span>פוטנציאל החייאת מאגר קיים (חד פעמי)</span>
+              <strong id="outReact">0 ₪</strong>
+            </div>
+          </div>
+
+          <a class="btn-obsidian-light btn-sheen btn-block" id="roiWaCta" href="https://wa.me/972552507652" target="_blank" rel="noopener">
             <span>לשלוח את הנתונים לשיחת אסטרטגיה בוואטסאפ</span>
-            <span class="arrow" aria-hidden="true">←</span>
+            <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-        </aside>
+          <p class="roi-footnote">
+            החישוב מבוסס על אומדן שמרני בלבד לצורך הדגמה ואינו מהווה התחייבות לתוצאה עסקית.
+          </p>
+        </div>
       </div>
     </section>
 
-  <section class="closing-band closing-band-compact">
-    <div class="wrap">
+    <section class="closing-band closing-band-compact">
+      <div class="wrap">
       <footer class="site-footer">
         <div class="footer-brand">
           <span class="brand-mark"><strong>Digital</strong><span>Breakpoint</span></span>
           <span>·</span>
-          <span>שיווק וצמיחה לקליניקות אסתטיקה ומד ספא</span>
+          <span>מערכת שיווק, אוטומציה וצמיחה לקליניקות אסתטיקה ומד ספא</span>
         </div>
         <nav class="footer-links" aria-label="קישורי התחנות">
           <a href="journey.html" data-keep>מסע המטופלת</a>
@@ -123,8 +168,8 @@
           <a href="roi-simple.html" data-keep>מחשבון ROI</a>
         </nav>
       </footer>
-    </div>
-  </section>
+      </div>
+    </section>
   </main>
 
   <script src="config.js"></script>
@@ -133,39 +178,47 @@
     (function () {
       'use strict';
       var utils = window.MEDSPA_UTILS;
+
       var sLeads = document.getElementById('sLeads');
       var sTicket = document.getElementById('sTicket');
       var sNoShow = document.getElementById('sNoShow');
       var sDb = document.getElementById('sDb');
 
-      var elSpeed = document.getElementById('rSpeed');
-      var elNoShow = document.getElementById('rNoShow');
-      var elReact = document.getElementById('rReact');
-      var elMonthly = document.getElementById('rMonthlyTotal');
-      var elAnnual = document.getElementById('rAnnual');
-
-      var displayed = { speed: 0, noshow: 0, react: 0, monthly: 0, annual: 0 };
-      var target = { speed: 0, noshow: 0, react: 0, monthly: 0, annual: 0 };
-      var rafId = null;
+      var elAnnual = document.getElementById('outAnnual');
+      var elMonthly = document.getElementById('outMonthly');
+      var elSpeed = document.getElementById('outSpeed');
+      var elNoShow = document.getElementById('outNoShow');
+      var elReact = document.getElementById('outReact');
+      var barCurrent = document.getElementById('barCurrent');
+      var barLeak = document.getElementById('barLeak');
+      var chartCurrentVal = document.getElementById('chartCurrentVal');
+      var chartLeakVal = document.getElementById('chartLeakVal');
 
       function fmt(n) {
         return Math.round(n).toLocaleString('he-IL') + ' ₪';
       }
+      function fmtHero(n) {
+        return '<span class="currency-sym">₪</span>' + Math.round(n).toLocaleString('he-IL');
+      }
 
       function styleRange(el) {
-        var min = Number(el.min);
-        var max = Number(el.max);
-        var val = Number(el.value);
+        var min = parseFloat(el.min);
+        var max = parseFloat(el.max);
+        var val = parseFloat(el.value);
         var pct = ((val - min) / (max - min)) * 100;
-        el.style.background = 'linear-gradient(to left, #5e2336 0%, #5e2336 ' + pct + '%, #eae5df ' + pct + '%, #eae5df 100%)';
+        el.style.background = 'linear-gradient(270deg, #5e2336 0%, #8f3a56 ' + pct + '%, #e7e1d8 ' + pct + '%)';
       }
+
+      var displayed = { speed: 0, noshow: 0, react: 0, monthly: 0, annual: 0, current: 0 };
+      var target = { speed: 0, noshow: 0, react: 0, monthly: 0, annual: 0, current: 0 };
+      var rafId = null;
 
       function animateNumbers() {
         var done = true;
-        ['speed', 'noshow', 'react', 'monthly', 'annual'].forEach(function (k) {
+        ['speed', 'noshow', 'react', 'monthly', 'annual', 'current'].forEach(function (k) {
           var diff = target[k] - displayed[k];
           if (Math.abs(diff) > 12) {
-            displayed[k] += diff * 0.24;
+            displayed[k] += diff * 0.22;
             done = false;
           } else {
             displayed[k] = target[k];
@@ -176,7 +229,13 @@
         elNoShow.textContent = fmt(displayed.noshow);
         elReact.textContent = fmt(displayed.react);
         elMonthly.textContent = fmt(displayed.monthly) + ' / חודש';
-        elAnnual.textContent = fmt(displayed.annual);
+        elAnnual.innerHTML = fmtHero(displayed.annual);
+        chartCurrentVal.textContent = fmt(displayed.current);
+        chartLeakVal.textContent = fmt(displayed.monthly);
+
+        var maxVal = Math.max(displayed.current, displayed.monthly, 1);
+        barCurrent.style.width = Math.max(12, Math.min(100, (displayed.current / maxVal) * 100)).toFixed(1) + '%';
+        barLeak.style.width = Math.max(10, Math.min(100, (displayed.monthly / maxVal) * 100)).toFixed(1) + '%';
 
         if (!done) {
           rafId = window.requestAnimationFrame(animateNumbers);
@@ -186,10 +245,10 @@
       }
 
       function calc(instant) {
-        var leads = Number(sLeads.value);
-        var ticket = Number(sTicket.value);
-        var noshow = Number(sNoShow.value);
-        var db = Number(sDb.value);
+        var leads = parseInt(sLeads.value, 10);
+        var ticket = parseInt(sTicket.value, 10);
+        var noshow = parseInt(sNoShow.value, 10);
+        var db = parseInt(sDb.value, 10);
 
         [sLeads, sTicket, sNoShow, sDb].forEach(styleRange);
 
@@ -198,21 +257,27 @@
         document.getElementById('vNoShow').textContent = noshow.toLocaleString('he-IL');
         document.getElementById('vDb').textContent = db.toLocaleString('he-IL');
 
+        var currentRev = leads * 0.22 * ticket;
         var speedLift = leads * 0.08 * ticket;
         var noshowSaved = noshow * 0.55 * ticket;
         var reactPotential = db * 0.04 * ticket;
         var monthly = speedLift + noshowSaved;
         var annual = monthly * 12 + reactPotential;
 
-        target = { speed: speedLift, noshow: noshowSaved, react: reactPotential, monthly: monthly, annual: annual };
+        target = { speed: speedLift, noshow: noshowSaved, react: reactPotential, monthly: monthly, annual: annual, current: currentRev };
 
         if (instant) {
-          displayed = { speed: speedLift, noshow: noshowSaved, react: reactPotential, monthly: monthly, annual: annual };
+          displayed = { speed: speedLift, noshow: noshowSaved, react: reactPotential, monthly: monthly, annual: annual, current: currentRev };
           elSpeed.textContent = fmt(speedLift);
           elNoShow.textContent = fmt(noshowSaved);
           elReact.textContent = fmt(reactPotential);
           elMonthly.textContent = fmt(monthly) + ' / חודש';
-          elAnnual.textContent = fmt(annual);
+          elAnnual.innerHTML = fmtHero(annual);
+          chartCurrentVal.textContent = fmt(currentRev);
+          chartLeakVal.textContent = fmt(monthly);
+          var maxVal = Math.max(currentRev, monthly, 1);
+          barCurrent.style.width = Math.max(12, Math.min(100, (currentRev / maxVal) * 100)).toFixed(1) + '%';
+          barLeak.style.width = Math.max(10, Math.min(100, (monthly / maxVal) * 100)).toFixed(1) + '%';
         } else if (!rafId) {
           rafId = window.requestAnimationFrame(animateNumbers);
         }

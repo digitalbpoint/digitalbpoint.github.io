@@ -4,135 +4,175 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>אורורה אסתטיקה · תיאום אבחון וטיפול אסתטי</title>
+  <title>אורורה אסתטיקה · תיאום ייעוץ אישי וטיפולי עור מתקדמים</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles-2027.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand-mark" href="journey.html" data-keep aria-label="Digital Breakpoint">
-        <strong>Digital</strong><span>Breakpoint</span>
-      </a>
-      <nav class="header-nav" aria-label="ניווט ראשי">
+  <div class="demo-topbar" role="region" aria-label="סרגל תצוגת דמו">
+    <div class="wrap demo-topbar-inner">
+      <div class="demo-topbar-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>מצב תצוגת דמו אינטראקטיבית של <strong>Digital Breakpoint</strong></span>
+      </div>
+      <nav class="demo-topbar-nav" aria-label="מעבר מהיר בין שלבי הדמו">
         <a href="journey.html" data-keep>מסע המטופלת</a>
         <a href="index.html" class="is-active" data-keep>דף הנחיתה</a>
         <a href="welcome.html" data-keep>תפריט הטיפולים</a>
+        <a href="questionnaire.html" data-keep>שאלון התאמה</a>
         <a href="roi-simple.html" data-keep>מחשבון ROI</a>
       </nav>
-      <a class="btn-header btn-sheen" href="welcome.html" data-keep>לתפריט הטיפולים</a>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="clinic-brand" href="index.html" data-keep aria-label="אורורה אסתטיקה">
+        <span class="clinic-monogram" aria-hidden="true">א</span>
+        <span class="clinic-brand-text">
+          <strong data-clinic-short>אורורה אסתטיקה</strong>
+          <small>רפואה אסתטית ולייזר רפואי</small>
+        </span>
+      </a>
+      <nav class="header-nav" aria-label="ניווט הקליניקה">
+        <a href="index.html" class="is-active" data-keep>תיאום ייעוץ</a>
+        <a href="welcome.html" data-keep>תפריט טיפולים חי</a>
+        <a href="questionnaire.html" data-keep>אבחון התאמה</a>
+      </nav>
+      <a class="btn-header btn-sheen" id="hdrWaBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener">שיחה בוואטסאפ</a>
     </div>
   </header>
 
   <main>
-    <section class="lp-hero">
-      <div class="wrap lp-grid">
-        <div data-reveal>
-          <p class="eyebrow">
-            <span class="eyebrow-en">Aurora Aesthetics</span>
-            <span class="eyebrow-sep">·</span>
-            <span data-clinic-short>אורורה אסתטיקה</span>
-          </p>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="kicker-he">רפואה אסתטית בהתאמה אישית</p>
           <h1 class="hero-title hero-title-md">
             תוצאה טבעית ומדויקת,<br />
-            <span class="accent-word">בהתאמה אישית לעור שלך.</span>
+            <span class="accent-word">עם תור שמשוריין תוך דקה.</span>
           </h1>
-          <p class="hero-lead" style="margin-bottom: 12px;">
-            השאירי פרטים קצרים, קבלי תוך 60 שניות הודעת וואטסאפ אישית ושרייני מועד ישירות בתפריט הטיפולים הפתוח שלנו.
+          <p class="hero-lead">
+            טיפולי הזרקות עדינים, לייזר רפואי ושיקום עור מתקדם בליווי רופא ומטפלות מוסמכות. השאירי פרטים, קבלי מענה אישי בוואטסאפ ותיאום ישיר ביומן החי.
           </p>
 
-          <form class="form-card" id="leadForm" novalidate>
-            <div class="progress-head">
+          <div class="form-card" id="leadFormCard">
+            <div class="live-response-bar">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>זמן תגובה ממוצע עכשיו: 42 שניות</span>
+            </div>
+
+            <div class="step-meta">
               <span id="stepLabel">שלב 1 מתוך 2 · פרטים אישיים</span>
-              <span class="progress-pct" id="stepPct">50%</span>
+              <span id="stepPct">50%</span>
             </div>
-            <div class="progress-track">
-              <div class="progress-fill" id="stepProgress"></div>
-            </div>
-
-            <div class="form-step active" id="step1">
-              <div class="field-group">
-                <label class="field-label" for="fullName">שם מלא</label>
-                <input class="field-input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="לדוגמה: נועה לוי" />
-                <p class="field-err" id="errName" role="alert"></p>
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="phone">טלפון נייד (לקבלת אישור תור בוואטסאפ)</label>
-                <input class="field-input" id="phone" name="phone" type="tel" dir="ltr" style="text-align:right;" autocomplete="tel" placeholder="054-000-0000" />
-                <p class="field-err" id="errPhone" role="alert"></p>
-              </div>
-              <button class="btn-primary btn-sheen btn-block" id="btnNext" type="button">
-                <span>המשך לבחירת טיפול ומועד</span>
-                <span class="arrow" aria-hidden="true">←</span>
-              </button>
-              <p class="form-note">הפרטים שלך מאובטחים ומשמשים לתיאום התור בלבד.</p>
+            <div class="step-bar-track" aria-hidden="true">
+              <div class="step-bar-fill" id="stepProgress"></div>
             </div>
 
-            <div class="form-step" id="step2">
-              <p class="step2-greeting" id="step2Greeting">בחרי את הטיפול והשעה שהכי נוחים לך:</p>
-              <div class="field-group">
-                <span class="field-label">איזה טיפול מעניין אותך?</span>
-                <div class="treatment-list" id="treatmentOptions"></div>
-              </div>
-              <div class="field-group">
-                <span class="field-label">העדפת שעות</span>
-                <div class="time-grid" id="timeOptions">
-                  <button type="button" class="time-opt selected" data-time="בוקר (09:00-13:00)">בוקר (09:00-13:00)</button>
-                  <button type="button" class="time-opt" data-time="צהריים (13:00-17:00)">צהריים (13:00-17:00)</button>
-                  <button type="button" class="time-opt" data-time="ערב (17:00-20:30)">ערב (17:00-20:30)</button>
+            <form id="leadForm" novalidate>
+              <div class="form-step active" id="step1">
+                <div class="field-group">
+                  <label for="fullName">שם מלא</label>
+                  <input class="field-input" id="fullName" name="fullName" type="text" autocomplete="name" placeholder="לדוגמה: נועה לוי" required />
+                  <div class="field-error" id="errName" role="alert"></div>
                 </div>
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="email">אימייל לאישור והצהרת בריאות (אופציונלי)</label>
-                <input class="field-input" id="email" name="email" type="email" dir="ltr" style="text-align:right;" autocomplete="email" placeholder="name@example.com" />
-              </div>
-              <p class="field-err" id="errSubmit" role="alert"></p>
-              <div class="form-actions-row">
-                <button class="btn-outline" id="btnBack" type="button">חזרה</button>
-                <button class="btn-primary btn-sheen" style="flex:1;" id="btnSubmit" type="submit">
-                  <span>שליחה ומעבר ליומן הטיפולים</span>
-                  <span class="arrow" aria-hidden="true">←</span>
+                <div class="field-group">
+                  <label for="phone">טלפון נייד (לוואטסאפ ואישור תור)</label>
+                  <input class="field-input" id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel" placeholder="054-000-0000" required />
+                  <div class="field-error" id="errPhone" role="alert"></div>
+                </div>
+                <button class="btn-primary btn-sheen btn-block" id="btnNext" type="button">
+                  <span>המשך לבחירת טיפול ושעה</span>
+                  <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </button>
               </div>
-            </div>
-          </form>
+
+              <div class="form-step" id="step2">
+                <p id="step2Greeting" style="margin:0 0 14px;font-weight:700;font-size:15.5px;"></p>
+
+                <div class="treatment-list" id="treatmentOptions" role="group" aria-label="בחירת טיפול"></div>
+
+                <div class="field-group">
+                  <label>שעה מועדפת לתיאום</label>
+                  <div class="time-grid" id="timeOptions" role="group" aria-label="שעה מועדפת">
+                    <button type="button" class="time-opt selected" data-time="בוקר (09:00-13:00)">בוקר (09:00-13:00)</button>
+                    <button type="button" class="time-opt" data-time="צהריים (13:00-17:00)">צהריים (13:00-17:00)</button>
+                    <button type="button" class="time-opt" data-time="ערב (17:00-20:30)">ערב (17:00-20:30)</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="email">אימייל לאישור תור (אופציונלי)</label>
+                  <input class="field-input" id="email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" />
+                </div>
+
+                <div class="field-error" id="errSubmit" role="alert"></div>
+
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <button class="btn-outline" id="btnBack" type="button" style="min-width:96px;">חזרה</button>
+                  <button class="btn-primary btn-sheen btn-block" id="btnSubmit" type="submit">
+                    <span>שליחה ומעבר ליומן החי</span>
+                    <svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
 
-        <figure class="authority-figure" data-reveal data-delay="120">
-          <div class="editorial-photo">
-            <img src="assets/skin-editorial.svg" alt="פורטרט מטופלת באורורה אסתטיקה" style="object-position: center 16%;" />
+        <div class="hero-visual-stage" data-reveal data-delay="120">
+          <div class="hero-photo-frame hero-photo-frame-portrait">
+            <img src="assets/skin-editorial.svg" alt="פורטרט מטופלת בעור טבעי ומואר באורורה אסתטיקה" width="864" height="1152" />
           </div>
-          <figcaption class="authority-caption">
-            <span>רפואה אסתטית, לייזר רפואי וטיפולי עור מתקדמים</span>
-            <span data-wa-display>055-250-7652</span>
-          </figcaption>
-        </figure>
+          <div class="live-tech-overlay" data-spotlight aria-label="יתרונות התיאום החכם">
+            <div class="live-tech-head">
+              <span class="live-tech-status">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-clinic-short>אורורה אסתטיקה</span>
+              </span>
+              <span>תיאום חכם · ללא המתנה</span>
+            </div>
+            <div class="live-tech-feed" data-live-feed>
+              <div class="live-event is-active">
+                <div class="live-event-main">
+                  <span class="live-event-step">1</span>
+                  <span>שריון חדר טיפול ומכשיר לייזר במקביל</span>
+                </div>
+                <span class="live-event-tag">בזמן אמת</span>
+              </div>
+              <div class="live-event">
+                <div class="live-event-main">
+                  <span class="live-event-step">2</span>
+                  <span>הצהרת בריאות דיגיטלית נשלחת לנייד מראש</span>
+                </div>
+                <span class="live-event-tag">ללא ניירת</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="pearl-band">
       <div class="wrap">
         <div class="section-head" data-reveal>
-          <p class="eyebrow">
-            <span class="eyebrow-en">Treatment Menu</span>
-            <span class="eyebrow-sep">·</span>
-            <span>הטיפולים המובילים בקליניקה</span>
-          </p>
-          <h2 class="section-title">כל תור משריין אוטומטית מטפלת, חדר ומכשיר.</h2>
+          <p class="kicker-he">תפריט הטיפולים של הקליניקה</p>
+          <h2 class="section-title">פרוטוקולים רפואיים מדויקים לכל מטרה.</h2>
+          <p class="section-sub">לא בטוחה איזה טיפול מתאים בדיוק לעור שלך? אפשר להתחיל גם ב<a class="link-quiet" href="questionnaire.html" data-keep>שאלון ההתאמה הקצר (60 שניות)</a>.</p>
         </div>
-        <div class="service-strip" id="menuStrip" data-reveal data-delay="100"></div>
+        <div class="services-grid" id="menuStrip" data-reveal></div>
       </div>
     </section>
 
-  <section class="closing-band closing-band-compact">
-    <div class="wrap">
+    <section class="closing-band closing-band-compact">
+      <div class="wrap">
       <footer class="site-footer">
         <div class="footer-brand">
           <span class="brand-mark"><strong>Digital</strong><span>Breakpoint</span></span>
           <span>·</span>
-          <span>שיווק וצמיחה לקליניקות אסתטיקה ומד ספא</span>
+          <span>מערכת שיווק, אוטומציה וצמיחה לקליניקות אסתטיקה ומד ספא</span>
         </div>
         <nav class="footer-links" aria-label="קישורי התחנות">
           <a href="journey.html" data-keep>מסע המטופלת</a>
@@ -142,8 +182,8 @@
           <a href="roi-simple.html" data-keep>מחשבון ROI</a>
         </nav>
       </footer>
-    </div>
-  </section>
+      </div>
+    </section>
   </main>
 
   <script src="config.js"></script>
@@ -153,6 +193,9 @@
       'use strict';
       var cfg = window.MEDSPA_CONFIG;
       var utils = window.MEDSPA_UTILS;
+
+      var hdrWa = document.getElementById('hdrWaBtn');
+      if (hdrWa) hdrWa.href = utils.buildWaLink('היי ' + cfg.CLINIC_SHORT + ', אשמח לפרטים ותיאום ייעוץ אישי.');
 
       var selectedTreatment = cfg.SERVICES[0].category + ' (' + cfg.SERVICES[0].duration + ')';
       var selectedTime = 'בוקר (09:00-13:00)';
