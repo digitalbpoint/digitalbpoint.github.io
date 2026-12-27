@@ -22,15 +22,14 @@
         <a href="welcome.html" data-keep>תפריט הטיפולים</a>
         <a href="roi-simple.html" data-keep>מחשבון ROI</a>
       </nav>
-      <a class="btn-header" href="index.html" data-keep>להתנסות בדמו</a>
+      <a class="btn-header btn-sheen" href="index.html" data-keep>להתנסות בדמו</a>
     </div>
   </header>
 
   <main>
-    <!-- Section 1: Studio Hero -->
     <section class="hero">
       <div class="wrap hero-grid">
-        <div class="hero-copy">
+        <div class="hero-copy" data-reveal>
           <p class="eyebrow">
             <span class="eyebrow-en">Digital Breakpoint</span>
             <span class="eyebrow-sep">·</span>
@@ -44,7 +43,7 @@
             אנחנו לא סוכנות לידים כללית. אנחנו בונים לקליניקות אסתטיקה ומד ספא משפך שיווק מלא שמביא מטופלות איכותיות, עונה להן תוך 60 שניות וממלא חדרי טיפול וציוד בלי עבודה ידנית.
           </p>
           <div class="hero-actions">
-            <a class="btn-primary" href="index.html" data-keep>
+            <a class="btn-primary btn-sheen" href="index.html" data-keep>
               <span>להתנסות בדף הנחיתה החי</span>
               <span class="arrow" aria-hidden="true">←</span>
             </a>
@@ -52,45 +51,43 @@
           </div>
         </div>
 
-        <div class="hero-visual">
+        <div class="hero-visual" data-reveal data-delay="120">
           <div class="hero-photo-main">
             <img src="assets/hero-editorial.svg" alt="חלל קבלה מואר בקליניקת אסתטיקה רפואית" />
           </div>
-          <div class="hero-photo-inset">
+          <div class="hero-photo-inset" data-parallax="-0.055">
             <img src="assets/skin-editorial.svg" alt="פורטרט מטופלת בעור טבעי ומואר" />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Quiet Typographic Proof Strip -->
     <section class="proof-strip" aria-label="נתוני ביצועים">
       <div class="wrap">
         <div class="proof-grid">
-          <div class="proof-item">
-            <p class="proof-num">60 <span>שנ׳</span></p>
+          <div class="proof-item" data-reveal data-delay="0">
+            <p class="proof-num"><b data-count="60">60</b> <span>שנ׳</span></p>
             <p class="proof-label">מענה אישי בוואטסאפ לכל פנייה, גם ב-22:30 בלילה.</p>
           </div>
-          <div class="proof-item">
-            <p class="proof-num"><span class="ltr-num" dir="ltr">84<span>%</span></span></p>
+          <div class="proof-item" data-reveal data-delay="80">
+            <p class="proof-num"><span class="ltr-num" dir="ltr"><b data-count="84">84</b><span>%</span></span></p>
             <p class="proof-label">הגעה לתורים בזכות 3 תזכורות והצהרת בריאות מראש.</p>
           </div>
-          <div class="proof-item">
-            <p class="proof-num"><span class="ltr-num" dir="ltr">2.5<span>×</span></span></p>
+          <div class="proof-item" data-reveal data-delay="160">
+            <p class="proof-num"><span class="ltr-num" dir="ltr"><b data-count="2.5" data-decimals="1">2.5</b><span>×</span></span></p>
             <p class="proof-label">יותר תורים סגורים מאותו תקציב מדיה חודשי.</p>
           </div>
-          <div class="proof-item">
-            <p class="proof-num"><span class="ltr-num" dir="ltr">73<span>%</span></span></p>
+          <div class="proof-item" data-reveal data-delay="240">
+            <p class="proof-num"><span class="ltr-num" dir="ltr"><b data-count="73">73</b><span>%</span></span></p>
             <p class="proof-label">קליניקות שמפסידות לידים חמים בערבים ובסופי שבוע.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Interactive Funnel Experience -->
     <section class="funnel-section" id="funnel">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <p class="eyebrow">
             <span class="eyebrow-en">Inside The Funnel</span>
             <span class="eyebrow-sep">·</span>
@@ -101,8 +98,8 @@
         </div>
 
         <div class="funnel-grid">
-          <div class="step-list" role="tablist" aria-label="שלבי המשפך">
-            <div class="step-row is-active" data-step="0">
+          <div class="step-list" role="tablist" aria-label="שלבי המשפך" data-reveal>
+            <div class="step-row is-active is-auto" data-step="0">
               <button class="step-trigger" type="button" role="tab" aria-selected="true" aria-controls="phone-view-0">
                 <span class="step-num">01</span>
                 <div class="step-content">
@@ -115,6 +112,7 @@
                   </div>
                 </div>
               </button>
+              <div class="step-progress-line" aria-hidden="true"></div>
             </div>
 
             <div class="step-row" data-step="1">
@@ -130,6 +128,7 @@
                   </div>
                 </div>
               </button>
+              <div class="step-progress-line" aria-hidden="true"></div>
             </div>
 
             <div class="step-row" data-step="2">
@@ -145,6 +144,7 @@
                   </div>
                 </div>
               </button>
+              <div class="step-progress-line" aria-hidden="true"></div>
             </div>
 
             <div class="step-row" data-step="3">
@@ -160,10 +160,11 @@
                   </div>
                 </div>
               </button>
+              <div class="step-progress-line" aria-hidden="true"></div>
             </div>
           </div>
 
-          <div class="phone-stage">
+          <div class="phone-stage" data-reveal data-delay="140">
             <div class="iphone-frame" aria-live="polite">
               <div class="iphone-screen">
                 <div class="iphone-statusbar">
@@ -182,20 +183,20 @@
                       <span class="pv-lp-brand" data-clinic-short>אורורה אסתטיקה</span>
                       <span>תל אביב</span>
                     </div>
-                    <div class="pv-lp-img">
+                    <div class="pv-lp-img pv-anim pv-anim-1">
                       <img src="assets/skin-editorial.svg" alt="תצוגה מקדימה של דף הנחיתה" />
                     </div>
-                    <p class="pv-lp-step">שלב 1 מתוך 2 · תיאום אבחון אישי</p>
-                    <h4 class="pv-lp-title">תוצאה טבעית ומדויקת, בהתאמה אישית לעור שלך.</h4>
-                    <div class="pv-form-field">
+                    <p class="pv-lp-step pv-anim pv-anim-1">שלב 1 מתוך 2 · תיאום אבחון אישי</p>
+                    <h4 class="pv-lp-title pv-anim pv-anim-1">תוצאה טבעית ומדויקת, בהתאמה אישית לעור שלך.</h4>
+                    <div class="pv-form-field pv-anim pv-anim-2">
                       <span>שם מלא</span>
                       נועה לוי
                     </div>
-                    <div class="pv-form-field">
+                    <div class="pv-form-field pv-anim pv-anim-2">
                       <span>טלפון נייד</span>
                       054-821-4920
                     </div>
-                    <div class="pv-lp-btn">המשך לבחירת טיפול ומועד ←</div>
+                    <div class="pv-lp-btn pv-anim pv-anim-3">המשך לבחירת טיפול ומועד ←</div>
                   </div>
 
                   <!-- View 1: WhatsApp 60s -->
@@ -209,15 +210,18 @@
                     </div>
                     <div class="pv-wa-chat">
                       <div class="pv-wa-date">היום · 38 שניות מהשארת הפרטים</div>
-                      <div class="pv-bubble pv-bubble-in">
+                      <div class="pv-bubble pv-bubble-in pv-anim pv-anim-1">
                         היי נועה, איזה כיף שפנית אלינו. ראיתי שהתעניינת בייעוץ הזרקות ובוטוקס. אפשר לבחור כאן שעה נוחה ביומן הפתוח שלנו, או פשוט לכתוב לי אם יש שאלה קצרה.
                         <span class="pv-bubble-time">22:34</span>
                       </div>
-                      <div class="pv-bubble pv-bubble-out">
+                      <div class="pv-bubble pv-bubble-out pv-anim pv-anim-2">
                         וואו איזו מהירות! יש מקום לחמישי בבוקר?
                         <span class="pv-bubble-time">22:35</span>
                       </div>
-                      <div class="pv-bubble pv-bubble-in">
+                      <div class="pv-typing" id="waTyping1" style="display:none;" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                      </div>
+                      <div class="pv-bubble pv-bubble-in pv-anim pv-anim-3" id="waReply1">
                         בטח. פתוח לנו בחמישי ב-10:30 או ב-11:45 בחדר טיפולים 1. שולחת לך קישור ישיר לשריון התור.
                         <span class="pv-bubble-time">22:35</span>
                       </div>
@@ -234,33 +238,33 @@
                       <h4 class="pv-book-title">תפריט הטיפולים הפתוח</h4>
                       <p class="pv-book-sub">סנכרון אוטומטי של מטפלת, חדר ומכשיר</p>
                     </div>
-                    <div class="pv-service-card is-picked">
+                    <div class="pv-service-card is-picked pv-anim pv-anim-1">
                       <div class="pv-service-top">
                         <span>ייעוץ והזרקות (בוטוקס / מילוי)</span>
                         <span>30 דק׳</span>
                       </div>
                       <div class="pv-service-meta">חדר טיפולים 1 · רופאה מוסמכת</div>
                     </div>
-                    <div class="pv-service-card">
+                    <div class="pv-service-card pv-anim pv-anim-2">
                       <div class="pv-service-top">
                         <span>לייזר רפואי</span>
                         <span>45 דק׳</span>
                       </div>
                       <div class="pv-service-meta">חדר לייזר ייעודי + שריון מכשיר אוטומטי</div>
                     </div>
-                    <div class="pv-service-card">
+                    <div class="pv-service-card pv-anim pv-anim-2">
                       <div class="pv-service-top">
                         <span>טיפול פנים רפואי ומזותרפיה</span>
                         <span>60 דק׳</span>
                       </div>
                       <div class="pv-service-meta">חדר טיפולים 1 · פרוטוקול שיקום עור</div>
                     </div>
-                    <div class="pv-slot-row">
+                    <div class="pv-slot-row pv-anim pv-anim-3">
                       <div class="pv-slot">חמישי 09:30</div>
                       <div class="pv-slot is-picked">חמישי 10:30</div>
                       <div class="pv-slot">חמישי 12:00</div>
                     </div>
-                    <div class="pv-confirm-note">
+                    <div class="pv-confirm-note pv-anim pv-anim-3">
                       <strong>התור שוריין בחדר טיפולים 1</strong>
                       נשלחו הצהרת בריאות דיגיטלית ו-3 תזכורות אוטומטיות בוואטסאפ.
                     </div>
@@ -277,11 +281,11 @@
                     </div>
                     <div class="pv-wa-chat">
                       <div class="pv-wa-date">90 יום אחרי הטיפול האחרון</div>
-                      <div class="pv-bubble pv-bubble-in">
+                      <div class="pv-bubble pv-bubble-in pv-anim pv-anim-1">
                         היי שירה, עברו כבר שלושה חודשים מהטיפול האחרון שלך אצלנו. שמרנו לך עדיפות למועדי הבוקר בשבוע הבא לרענון קצר, לפני שהיומן מתמלא. לשלוח לך שעות פנויות?
                         <span class="pv-bubble-time">10:12</span>
                       </div>
-                      <div class="pv-bubble pv-bubble-out">
+                      <div class="pv-bubble pv-bubble-out pv-anim pv-anim-2">
                         איזה כיף שהזכרתן לי! בדיוק חשבתי על זה. אשמח לשלישי בבוקר.
                         <span class="pv-bubble-time">10:16</span>
                       </div>
@@ -306,10 +310,9 @@
       </div>
     </section>
 
-    <!-- Section 4: Why Digital Breakpoint -->
     <section class="authority-section">
       <div class="wrap authority-grid">
-        <div>
+        <div data-reveal>
           <p class="eyebrow">
             <span class="eyebrow-en">Why Digital Breakpoint</span>
             <span class="eyebrow-sep">·</span>
@@ -333,7 +336,7 @@
           </div>
         </div>
 
-        <figure class="authority-figure">
+        <figure class="authority-figure" data-reveal data-delay="120">
           <div class="authority-photo">
             <img src="assets/treatment-suite.svg" alt="חדר טיפולים מעוצב ומואר בקליניקת אסתטיקה" />
           </div>
@@ -345,10 +348,9 @@
       </div>
     </section>
 
-    <!-- Section 5: Refined Dark Editorial Closing Band -->
     <section class="closing-band">
       <div class="wrap">
-        <div class="closing-inner">
+        <div class="closing-inner" data-reveal>
           <p class="eyebrow">
             <span class="eyebrow-en">Live Experience</span>
             <span class="eyebrow-sep">·</span>
@@ -357,9 +359,9 @@
           <h2 class="closing-title">רוצה לראות איך זה עובד על הקליניקה שלך?</h2>
           <p class="closing-sub">השאירי פרטים בדף ההרשמה החי, קבלי תוך 60 שניות הודעת וואטסאפ אמיתית וראי בעצמך את היומן ותפריט הטיפולים.</p>
           <div class="closing-actions">
-            <a class="btn-white" href="index.html" data-keep>
+            <a class="btn-white btn-sheen" href="index.html" data-keep>
               <span>להתנסות בדף ההרשמה החי</span>
-              <span aria-hidden="true">←</span>
+              <span class="arrow" aria-hidden="true">←</span>
             </a>
             <a class="btn-ghost-dark" href="roi-simple.html" data-keep>למחשבון ההכנסה (ROI)</a>
           </div>
@@ -384,17 +386,41 @@
   </main>
 
   <script src="config.js"></script>
+  <script src="motion-2027.js"></script>
   <script>
     (function () {
       'use strict';
       var rows = Array.prototype.slice.call(document.querySelectorAll('.step-row'));
       var views = Array.prototype.slice.call(document.querySelectorAll('.phone-view'));
       var dots = Array.prototype.slice.call(document.querySelectorAll('.phone-dot'));
+      var waTyping = document.getElementById('waTyping1');
+      var waReply = document.getElementById('waReply1');
+      var currentIdx = 0;
+      var autoMode = true;
+      var autoTimer = null;
+      var typingTimer = null;
 
-      function setActive(idx) {
+      function triggerTypingPreview() {
+        if (!waTyping || !waReply) return;
+        clearTimeout(typingTimer);
+        waTyping.style.display = 'inline-flex';
+        waReply.style.display = 'none';
+        typingTimer = setTimeout(function () {
+          waTyping.style.display = 'none';
+          waReply.style.display = 'block';
+        }, 720);
+      }
+
+      function setActive(idx, userTriggered) {
+        if (userTriggered) {
+          autoMode = false;
+          clearInterval(autoTimer);
+        }
+        currentIdx = idx;
         rows.forEach(function (row, i) {
           var active = i === idx;
           row.classList.toggle('is-active', active);
+          row.classList.toggle('is-auto', active && autoMode);
           var btn = row.querySelector('.step-trigger');
           if (btn) btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
@@ -404,6 +430,9 @@
         dots.forEach(function (dot, i) {
           dot.classList.toggle('is-active', i === idx);
         });
+        if (idx === 1) {
+          triggerTypingPreview();
+        }
       }
 
       rows.forEach(function (row, i) {
@@ -411,15 +440,26 @@
         if (!btn) return;
         btn.addEventListener('click', function (e) {
           if (e.target && e.target.closest('a')) return;
-          setActive(i);
+          setActive(i, true);
         });
       });
 
       dots.forEach(function (dot, i) {
         dot.addEventListener('click', function () {
-          setActive(i);
+          setActive(i, true);
         });
       });
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        autoTimer = setInterval(function () {
+          if (!autoMode) return;
+          setActive((currentIdx + 1) % rows.length, false);
+        }, 5800);
+      } else {
+        autoMode = false;
+        rows.forEach(function (r) { r.classList.remove('is-auto'); });
+      }
     })();
   </script>
 </body>

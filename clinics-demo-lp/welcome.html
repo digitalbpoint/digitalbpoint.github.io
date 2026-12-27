@@ -1,118 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,nofollow">
-  <title>תפריט טיפולים חי וקבלת פנים | אורורה אסתטיקה</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>תפריט הטיפולים החי · אורורה אסתטיקה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles-2027.css" />
 </head>
 <body>
-  <header class="site-hdr">
-    <div class="wrap hdr-inner">
-      <a href="journey.html" class="brand" data-keep>
-        <span class="brand-mark">א</span>
-        <span class="brand-text">
-          <span class="brand-title" data-clinic-short>אורורה אסתטיקה</span>
-          <span class="brand-sub">תיאום תור עצמי ושיחה ישירה בוואטסאפ</span>
-        </span>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-mark" href="journey.html" data-keep aria-label="Digital Breakpoint">
+        <strong>Digital</strong><span>Breakpoint</span>
       </a>
-      <nav class="nav-pills" aria-label="ניווט תחנות הדמו">
-        <a href="journey.html" class="nav-pill" data-keep><span class="nav-num">1</span>מסע המטופלת</a>
-        <a href="index.html" class="nav-pill" data-keep><span class="nav-num">2</span>דף הנחיתה</a>
-        <a href="welcome.html" class="nav-pill active" data-keep><span class="nav-num">3</span>תפריט טיפולים חי</a>
-        <a href="questionnaire.html" class="nav-pill" data-keep><span class="nav-num">4</span>שאלון התאמה</a>
-        <a href="roi-simple.html" class="nav-pill" data-keep><span class="nav-num">5</span>מחשבון ROI</a>
+      <nav class="header-nav" aria-label="ניווט ראשי">
+        <a href="journey.html" data-keep>מסע המטופלת</a>
+        <a href="index.html" data-keep>דף הנחיתה</a>
+        <a href="welcome.html" class="is-active" data-keep>תפריט הטיפולים</a>
+        <a href="roi-simple.html" data-keep>מחשבון ROI</a>
       </nav>
-      <a id="hdrWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-sm hero-cta-hdr">שיחה בוואטסאפ</a>
+      <a class="btn-header btn-sheen" id="hdrWaBtn" href="https://wa.me/972552507652" data-keep>שיחה בוואטסאפ</a>
     </div>
   </header>
 
   <main>
-    <section class="hero hero-compact">
+    <section class="hero" style="padding: 56px 0 68px;">
       <div class="wrap hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            <span>הפנייה התקבלה | הודעת וואטסאפ בדרך אלייך</span>
-          </div>
-          <h1 id="welcomeHeadline">ברוכה הבאה לאורורה אסתטיקה. <span class="hl">בחרי עכשיו את השעה שנוחה לך.</span></h1>
-          <p class="hero-lead" id="welcomeSub">כדי לחסוך המתנה לטלפון, תפריט הטיפולים החי שלנו פתוח לפנייך כאן למטה. בחרי את הטיפול והמועד, והמערכת תשריין עבורך את החדר והמכשור באופן אוטומטי.</p>
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">
+            <span class="eyebrow-en">Live Booking</span>
+            <span class="eyebrow-sep">·</span>
+            <span data-clinic-short>אורורה אסתטיקה</span>
+          </p>
+          <h1 class="hero-title hero-title-md" id="welcomeHeadline">
+            הפרטים התקבלו.<br />
+            <span class="accent-word">בחרי עכשיו שעה בתפריט החי.</span>
+          </h1>
+          <p class="hero-lead" style="margin-bottom: 24px;">
+            הודעת וואטסאפ אישית כבר יצאה אלייך מהקליניקה. אפשר לשריין תור ישירות כאן למטה או לפתוח שיחה מיידית עם הצוות שלנו.
+          </p>
+          <div class="summary-line" id="selectedSummaryTitle">תפריט פתוח להזרקות, לייזר רפואי וטיפולי פנים</div>
           <div class="hero-actions">
-            <a id="waDirectBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-lg">פתיחת שיחה ישירה בוואטסאפ</a>
-            <button type="button" id="copyPhoneBtn" class="btn btn-ghost-dark btn-lg">שמירת מספר הקליניקה: <span class="num" data-wa-display>055-250-7652</span></button>
+            <a class="btn-primary btn-sheen" id="waDirectBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener">
+              <span>שיחה ישירה בוואטסאפ</span>
+              <span class="arrow" aria-hidden="true">←</span>
+            </a>
+            <button class="btn-outline" id="copyPhoneBtn" type="button">
+              שמירת מספר הקליניקה: <span data-wa-display>055-250-7652</span>
+            </button>
           </div>
         </div>
 
-        <div class="hero-stage">
-          <div class="photo-frame">
-            <img src="assets/treatment-suite.svg" alt="חדר טיפולים באורורה אסתטיקה">
-            <div class="floating-card">
-              <div class="floating-card-left">
-                <span class="live-dot"></span>
-                <div>
-                  <div class="floating-title" id="selectedSummaryTitle">תפריט הטיפולים החי מחובר ליומן</div>
-                  <div class="floating-sub">שריון מקביל של מטפלת, חדר טיפולים ומכשיר לייזר</div>
-                </div>
-              </div>
-              <span class="floating-tag">אונליין</span>
-            </div>
+        <figure class="authority-figure" data-reveal data-delay="120">
+          <div class="editorial-photo editorial-photo-wide">
+            <img src="assets/treatment-suite.svg" alt="חדר הטיפולים המואר באורורה אסתטיקה" />
           </div>
-        </div>
+          <figcaption class="authority-caption">
+            <span>סנכרון חי עם חדרי הטיפול ומכשירי הלייזר</span>
+            <span data-wa-display>055-250-7652</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section class="pearl-band" style="padding: 72px 0 96px;">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-kicker">יומן קביעת תורים חי</span>
-          <h2>בחרי טיפול, יום ושעה פנויים עכשיו</h2>
-          <p>התפריט הבא הוא תפריט הטיפולים האמיתי של המערכת (הזרקות 30 דק׳, לייזר רפואי 45 דק׳ וטיפולי פנים 60 דק׳).</p>
-        </div>
-
-        <div class="iframe-card">
-          <div class="iframe-topbar">
-            <div class="iframe-topbar-title">
-              <span class="live-dot"></span>
-              <span>תפריט טיפולים חי | <span data-clinic-short>אורורה אסתטיקה</span></span>
-            </div>
-            <a id="openMenuNewTab" href="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" target="_blank" rel="noopener" class="btn btn-gold btn-sm">פתיחה במסך מלא</a>
+        <div class="menu-gallery-frame" data-reveal>
+          <div class="menu-frame-bar">
+            <strong>תפריט הטיפולים והיומן החי</strong>
+            <a class="link-quiet" id="openMenuNewTab" href="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" target="_blank" rel="noopener">פתיחת התפריט בחלון מלא</a>
           </div>
-          <iframe id="serviceMenuFrame" class="service-iframe" title="תפריט טיפולים חי לקביעת תור" src="https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV" loading="lazy"></iframe>
+          <iframe class="menu-iframe" id="serviceMenuFrame" title="תפריט הטיפולים החי" loading="lazy"></iframe>
         </div>
       </div>
     </section>
 
-    <section class="section-sm">
-      <div class="wrap">
-        <div class="grid-3">
-          <div class="card">
-            <h3>1. אישור תור מיידי</h3>
-            <p>ברגע שבחרת שעה בתפריט, נשלח אישור מסודר בוואטסאפ עם כתובת הקליניקה ופרטי ההכנה לטיפול.</p>
-          </div>
-          <div class="card">
-            <h3>2. תזכורות חכמות</h3>
-            <p>תזכורות אוטומטיות 72, 24 ו-2 שעות לפני התור מאפשרות לאשר או להזיז שעה בקליק אחד.</p>
-          </div>
-          <div class="card">
-            <h3>3. מענה אנושי בוואטסאפ</h3>
-            <p>יש לך שאלה לפני ההגעה? כתבי לנו ישירות בוואטסאפ למספר <span class="num" data-wa-display>055-250-7652</span>.</p>
-          </div>
+  <section class="closing-band closing-band-compact">
+    <div class="wrap">
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <span class="brand-mark"><strong>Digital</strong><span>Breakpoint</span></span>
+          <span>·</span>
+          <span>שיווק וצמיחה לקליניקות אסתטיקה ומד ספא</span>
         </div>
-      </div>
-    </section>
+        <nav class="footer-links" aria-label="קישורי התחנות">
+          <a href="journey.html" data-keep>מסע המטופלת</a>
+          <a href="index.html" data-keep>דף הנחיתה</a>
+          <a href="welcome.html" data-keep>תפריט הטיפולים</a>
+          <a href="questionnaire.html" data-keep>שאלון התאמה</a>
+          <a href="roi-simple.html" data-keep>מחשבון ROI</a>
+        </nav>
+      </footer>
+    </div>
+  </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת צמיחה מבית <strong>Digital Breakpoint</strong></div>
-      <a href="questionnaire.html" class="footer-next" data-keep>תחנה הבאה: 4 שאלון התאמה אסתטי</a>
-    </div>
-  </footer>
-
   <script src="config.js"></script>
+  <script src="motion-2027.js"></script>
   <script>
     (function () {
+      'use strict';
       var cfg = window.MEDSPA_CONFIG;
       var utils = window.MEDSPA_UTILS;
       var q = new URLSearchParams(location.search);
@@ -122,7 +112,7 @@
       if (name) {
         var first = name.split(/\s+/)[0];
         document.getElementById('welcomeHeadline').innerHTML =
-          'שלום ' + first + ', הפרטים התקבלו! <span class="hl">בחרי עכשיו את השעה שנוחה לך.</span>';
+          'שלום ' + first + ', הפרטים התקבלו.<br /><span class="accent-word">בחרי עכשיו את השעה שנוחה לך.</span>';
       }
       if (treatment) {
         document.getElementById('selectedSummaryTitle').textContent = 'הטיפול שנבחר: ' + treatment;
@@ -133,7 +123,12 @@
         (treatment ? 'התעניינתי ב' + treatment + ' ואשמח לשריין תור.' : 'אשמח לתיאום ייעוץ וטיפול.');
       var waHref = utils.buildWaLink(waText);
       document.getElementById('waDirectBtn').href = waHref;
-      document.getElementById('hdrWaBtn').href = waHref;
+      var hdrWa = document.getElementById('hdrWaBtn');
+      if (hdrWa) {
+        hdrWa.href = waHref;
+        hdrWa.target = '_blank';
+        hdrWa.rel = 'noopener';
+      }
 
       var menuUrl = cfg.SERVICE_MENU_URL;
       document.getElementById('serviceMenuFrame').src = menuUrl;

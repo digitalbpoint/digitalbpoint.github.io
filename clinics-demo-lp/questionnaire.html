@@ -1,89 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,nofollow">
-  <title>שאלון התאמה אסתטי (60 שניות) | אורורה אסתטיקה</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>שאלון התאמה אסתטי · 60 שניות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles-2027.css" />
 </head>
 <body>
-  <header class="site-hdr">
-    <div class="wrap hdr-inner">
-      <a href="journey.html" class="brand" data-keep>
-        <span class="brand-mark">א</span>
-        <span class="brand-text">
-          <span class="brand-title" data-clinic-short>אורורה אסתטיקה</span>
-          <span class="brand-sub">שאלון התאמה אסתטי חכם</span>
-        </span>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-mark" href="journey.html" data-keep aria-label="Digital Breakpoint">
+        <strong>Digital</strong><span>Breakpoint</span>
       </a>
-      <nav class="nav-pills" aria-label="ניווט תחנות הדמו">
-        <a href="journey.html" class="nav-pill" data-keep><span class="nav-num">1</span>מסע המטופלת</a>
-        <a href="index.html" class="nav-pill" data-keep><span class="nav-num">2</span>דף הנחיתה</a>
-        <a href="welcome.html" class="nav-pill" data-keep><span class="nav-num">3</span>תפריט טיפולים חי</a>
-        <a href="questionnaire.html" class="nav-pill active" data-keep><span class="nav-num">4</span>שאלון התאמה</a>
-        <a href="roi-simple.html" class="nav-pill" data-keep><span class="nav-num">5</span>מחשבון ROI</a>
+      <nav class="header-nav" aria-label="ניווט ראשי">
+        <a href="journey.html" data-keep>מסע המטופלת</a>
+        <a href="index.html" data-keep>דף הנחיתה</a>
+        <a href="welcome.html" data-keep>תפריט הטיפולים</a>
+        <a href="roi-simple.html" data-keep>מחשבון ROI</a>
       </nav>
-      <a href="welcome.html" class="btn btn-gold btn-sm hero-cta-hdr" data-keep>לתפריט הטיפולים החי</a>
+      <a class="btn-header btn-sheen" href="welcome.html" data-keep>לתפריט הטיפולים</a>
     </div>
   </header>
 
   <main>
-    <section class="hero hero-compact">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            <span>אבחון מהיר ב-4 שאלות | ללא התחייבות</span>
-          </div>
-          <h1>איזה טיפול מתאים <span class="hl">בדיוק לעור ולמטרה שלך?</span></h1>
-          <p class="hero-lead">שאלון קצר של 60 שניות למטופלות מתלבטות. בסיום תקבלי המלצה ממוקדת לפרוטוקול המתאים ביותר, כולל מעבר ישיר ליומן או לוואטסאפ עם כל הפרטים מוכנים מראש.</p>
-        </div>
+    <section class="hero" style="padding: 52px 0 44px;">
+      <div class="wrap" style="max-width: 780px; text-align: center;" data-reveal>
+        <p class="eyebrow" style="justify-content: center;">
+          <span class="eyebrow-en">60 Seconds Diagnostic</span>
+          <span class="eyebrow-sep">·</span>
+          <span>שאלון התאמה אסתטי</span>
+        </p>
+        <h1 class="hero-title hero-title-md">איזה טיפול מתאים <span class="accent-word">בדיוק לעור שלך?</span></h1>
+        <p class="hero-lead" style="margin: 0 auto;">4 שאלות קצרות שמאתרות את הפרוטוקול המדויק ומעבירות אותך ישירות ליומן הפתוח או לוואטסאפ עם תקציר מוכן.</p>
+      </div>
+    </section>
 
-        <div class="form-card" id="quizBox">
-          <div class="progress-top">
+    <section class="quiz-stage">
+      <div class="wrap">
+        <div class="quiz-card" data-reveal>
+          <div class="progress-head">
             <span id="qStepLabel">שאלה 1 מתוך 4</span>
-            <span class="num" id="qPct">25%</span>
+            <span class="progress-pct" id="qPct">25%</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="qProgress" style="width: 25%;"></div>
           </div>
-
           <div id="qContent"></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft">
-      <div class="wrap">
-        <div class="grid-3">
-          <div class="card">
-            <h3>התאמה רפואית מדויקת</h3>
-            <p>השאלון ממפה את המטרה האסתטית, הניסיון הקודם והתזמון שלך כדי להמליץ על הפרוטוקול המתאים ביותר.</p>
-          </div>
-          <div class="card">
-            <h3>חיסכון בזמן ובטלפונים</h3>
-            <p>בסיום השאלון נפתח עבורך תפריט הטיפולים החי עם הטיפול המומלץ מוכן לשריון מיידי.</p>
-          </div>
-          <div class="card">
-            <h3>סיכום מוכן לוואטסאפ</h3>
-            <p>אפשר לשלוח את כל תשובות השאלון בקליק אחד לצוות הקליניקה ולהמשיך לשיחה אישית בלי להסביר הכל מחדש.</p>
-          </div>
+  <section class="closing-band closing-band-compact">
+    <div class="wrap">
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <span class="brand-mark"><strong>Digital</strong><span>Breakpoint</span></span>
+          <span>·</span>
+          <span>שיווק וצמיחה לקליניקות אסתטיקה ומד ספא</span>
         </div>
-      </div>
-    </section>
+        <nav class="footer-links" aria-label="קישורי התחנות">
+          <a href="journey.html" data-keep>מסע המטופלת</a>
+          <a href="index.html" data-keep>דף הנחיתה</a>
+          <a href="welcome.html" data-keep>תפריט הטיפולים</a>
+          <a href="questionnaire.html" data-keep>שאלון התאמה</a>
+          <a href="roi-simple.html" data-keep>מחשבון ROI</a>
+        </nav>
+      </footer>
+    </div>
+  </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת צמיחה מבית <strong>Digital Breakpoint</strong></div>
-      <a href="roi-simple.html" class="footer-next" data-keep>תחנה הבאה: 5 מחשבון פוטנציאל הכנסה (ROI)</a>
-    </div>
-  </footer>
-
   <script src="config.js"></script>
+  <script src="motion-2027.js"></script>
   <script>
     (function () {
+      'use strict';
       var cfg = window.MEDSPA_CONFIG;
       var utils = window.MEDSPA_UTILS;
 
@@ -140,17 +135,21 @@
         qPct.textContent = pct + '%';
         qProgress.style.width = pct + '%';
 
-        var html = '<h2 style="margin:0 0 18px;font-size:22px;font-weight:900;">' + q.title + '</h2><div class="option-list">';
-        q.opts.forEach(function (o) {
+        var html = '<div class="quiz-anim"><h2 class="quiz-q-title">' + q.title + '</h2><div class="quiz-options">';
+        q.opts.forEach(function (o, oi) {
           html += '<button type="button" class="quiz-opt" data-val="' + o.val + '" data-label="' + o.title + '">' +
-            '<div><div class="quiz-opt-title">' + o.title + '</div><div class="quiz-opt-sub">' + o.sub + '</div></div>' +
-            '<span aria-hidden="true" style="color:var(--emerald);font-weight:900;">&#8592;</span>' +
+            '<div class="quiz-opt-left">' +
+              '<span class="quiz-opt-idx">0' + (oi + 1) + '</span>' +
+              '<div><div class="quiz-opt-title">' + o.title + '</div><div class="quiz-opt-sub">' + o.sub + '</div></div>' +
+            '</div>' +
+            '<span class="quiz-opt-arrow" aria-hidden="true">←</span>' +
           '</button>';
         });
         html += '</div>';
         if (idx > 0) {
-          html += '<button type="button" id="qBack" class="btn btn-ghost-light btn-sm">חזרה לשאלה הקודמת</button>';
+          html += '<button type="button" id="qBack" class="btn-outline" style="height:44px;padding:0 20px;">חזרה לשאלה הקודמת</button>';
         }
+        html += '</div>';
         qContent.innerHTML = html;
 
         qContent.querySelectorAll('.quiz-opt').forEach(function (btn) {
@@ -190,17 +189,19 @@
         if (keep) welcomeDest += '&' + keep;
 
         qContent.innerHTML =
-          '<div class="sec-kicker" style="margin-bottom:10px;">הפרוטוקול המומלץ עבורך</div>' +
-          '<h2 style="margin:0 0 8px;font-size:24px;font-weight:900;">' + svc.title + '</h2>' +
-          '<p style="margin:0 0 16px;font-size:15px;color:var(--ink-muted);">' + svc.note + '</p>' +
-          '<div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:14px;">' +
-            '<div><strong>משך משוריין:</strong> ' + svc.duration + '</div>' +
-            '<div><strong>משאב קליניקה:</strong> ' + svc.room + ' | ' + svc.device + '</div>' +
-          '</div>' +
-          '<div style="display:flex;flex-direction:column;gap:10px;">' +
-            '<a href="' + welcomeDest + '" class="btn btn-gold btn-lg btn-block">לשריון שעה בתפריט הטיפולים החי</a>' +
-            '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn btn-wa btn-block">שליחת התקציר ישירות לוואטסאפ הקליניקה</a>' +
-            '<button type="button" id="qRestart" class="btn btn-ghost-light btn-sm btn-block">למילוי מחדש</button>' +
+          '<div class="quiz-anim">' +
+            '<p class="eyebrow" style="margin-bottom:10px;"><span class="eyebrow-en">Recommended Protocol</span><span class="eyebrow-sep">·</span><span>הפרוטוקול המומלץ עבורך</span></p>' +
+            '<h2 class="quiz-q-title" style="margin-bottom:10px;">' + svc.title + '</h2>' +
+            '<p style="margin:0;font-size:16px;color:var(--ink-secondary);line-height:1.68;">' + svc.note + '</p>' +
+            '<div class="quiz-result-box">' +
+              '<div><span>משך משוריין</span><strong>' + svc.duration + '</strong></div>' +
+              '<div><span>משאב קליניקה</span><strong>' + svc.room + ' · ' + svc.device + '</strong></div>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;gap:12px;">' +
+              '<a href="' + welcomeDest + '" class="btn-primary btn-sheen btn-block"><span>לשריון שעה בתפריט הטיפולים החי</span><span class="arrow" aria-hidden="true">←</span></a>' +
+              '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn-outline btn-block">שליחת התקציר ישירות לוואטסאפ הקליניקה</a>' +
+              '<button type="button" id="qRestart" class="link-quiet" style="background:none;border:0;border-bottom:1px solid rgba(20,19,18,0.22);align-self:center;margin-top:6px;cursor:pointer;">למילוי מחדש</button>' +
+            '</div>' +
           '</div>';
 
         document.getElementById('qRestart').addEventListener('click', function () {
