@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>תחנה 2: דף נחיתה לתיאום ייעוץ | קליניקת אורורה אסתטיקה (דמו)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+  .lp-hero {
+    padding: 44px 0 56px;
+    background: radial-gradient(circle at 12% 18%, rgba(201, 155, 107, 0.16), transparent 48%),
+                radial-gradient(circle at 88% 82%, rgba(30, 126, 90, 0.08), transparent 45%);
+  }
+  .lp-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .lp-copy h1 {
+    font-size: clamp(2rem, 3.8vw, 2.95rem);
+    margin-bottom: 16px;
+  }
+  .lp-copy h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+  .lp-points {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .lp-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+  }
+  .check-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--gold-bg);
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .trust-item strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .trust-item span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--gold-border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+  }
+  .form-step { display: none; }
+  .form-step.is-on { display: block; animation: fadeUp 0.25s ease; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .form-note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .step2-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  @media (max-width: 900px) {
+    .lp-grid { grid-template-columns: 1fr; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="journey.html" data-keep class="brand">
+      <div class="brand-mark">א</div>
+      <div class="brand-text">
+        <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
+        <span class="brand-sub"><span class="demo-dot"></span>דמו אינטראקטיבי חי מבית Digital Breakpoint</span>
+      </div>
+    </a>
+    <nav class="station-nav" aria-label="תחנות הדמו">
+      <a href="journey.html" data-keep class="station-link"><span class="station-num">1</span>מסע המטופלת</a>
+        <a href="index.html" data-keep class="station-link is-active"><span class="station-num">2</span>דף נחיתה</a>
+        <a href="welcome.html" data-keep class="station-link"><span class="station-num">3</span>תפריט טיפולים</a>
+        <a href="questionnaire.html" data-keep class="station-link"><span class="station-num">4</span>שאלון התאמה</a>
+        <a href="roi-simple.html" data-keep class="station-link"><span class="station-num">5</span>מחשבון ROI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="lp-hero">
+    <div class="container lp-grid">
+      <div class="lp-copy">
+        <div class="eyebrow">תחנה 2 מתוך 5 | חוויית המטופלת בדף הנחיתה</div>
+        <h1>יופי טבעי, תכנית מדויקת <em>וייעוץ אסתטי אישי</em> בהתאמה מלאה לעור שלך</h1>
+        <p class="section-lead" style="margin-bottom:0;">
+          ב-<span data-clinic-short>אורורה אסתטיקה</span> משלבים רופאים מומחים, מכשור מתקדם וליווי אישי בוואטסאפ. השאירי שם וטלפון ונשלח לך מיד גישה לתפריט הטיפולים החי לבחירת שעה נוחה.
+        </p>
+
+        <ul class="lp-points">
+          <li>
+            <span class="check-circle">&#10003;</span>
+            <span><strong>מענה אישי תוך 60 שניות בוואטסאפ:</strong> גם בשעות הערב ובסופי שבוע, בלי להמתין לטלפון למחרת.</span>
+          </li>
+          <li>
+            <span class="check-circle">&#10003;</span>
+            <span><strong>תפריט טיפולים חי 24/7:</strong> בוחרים טיפול, מטפלת ושעה פנויה עם שריון חדר ומכשיר מיידי.</span>
+          </li>
+          <li>
+            <span class="check-circle">&#10003;</span>
+            <span><strong>ייעוץ אבחון מותאם אישית:</strong> הזרקות ובוטוקס, הסרת שיער בלייזר רפואי וטיפולי פנים ומזותרפיה.</span>
+          </li>
+        </ul>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>60 שנ׳</strong>
+            <span>זמן תגובה ממוצע בוואטסאפ</span>
+          </div>
+          <div class="trust-item">
+            <strong>4.9 / 5</strong>
+            <span>דירוג מטופלות בגוגל</span>
+          </div>
+          <div class="trust-item">
+            <strong>24/7</strong>
+            <span>בחירת תור ביומן החי</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="progress-head">
+          <span id="stepLabel">שלב 1 מתוך 2</span>
+          <span class="badge-inline badge-sage">30 שניות להשלמה</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar" style="width:50%;"></div>
+        </div>
+
+        <form id="leadForm" novalidate>
+          <div class="form-error" id="formErr" role="alert"></div>
+
+          <!-- שלב 1: שם וטלפון בלבד ללא חיכוך -->
+          <div class="form-step is-on" id="step1">
+            <h2 style="font-size:1.55rem; margin-bottom:6px;">לתיאום ייעוץ התאמה אישי</h2>
+            <p style="font-size:0.9rem; color:var(--muted); margin:0 0 20px;">
+              מלאי שם וטלפון נייד בלבד, ומיד נעבור לבחירת הטיפול ותפריט השעות הפנויות.
+            </p>
+
+            <div class="field">
+              <label for="leadName">שם מלא</label>
+              <input id="leadName" name="full_name" type="text" class="input" placeholder="לדוגמה: נועה לוי" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="leadPhone">טלפון נייד (לקבלת אישור בוואטסאפ)</label>
+              <input id="leadPhone" name="phone" type="tel" dir="ltr" class="input" placeholder="054-263-9367" autocomplete="tel" style="text-align:right;">
+            </div>
+
+            <button type="button" id="toStep2Btn" class="btn btn-primary btn-full">
+              המשך לבחירת טיפול ושעה &larr;
+            </button>
+
+            <div class="form-note">
+              הפרטים מאובטחים ונשלחים ישירות לקליניקה בלבד. ללא ספאם.
+            </div>
+          </div>
+
+          <!-- שלב 2: העשרה - תחום טיפול ושעה מועדפת -->
+          <div class="form-step" id="step2">
+            <h2 style="font-size:1.45rem; margin-bottom:6px;" id="step2Greet">מעולה! איזה תחום מעניין אותך?</h2>
+            <p style="font-size:0.88rem; color:var(--muted); margin:0 0 16px;">
+              הפרטים שלך כבר התקבלו. בחרי תחום טיפול והעדפת שעה כדי שנציג לך את החלונות המתאימים ביותר.
+            </p>
+
+            <div class="choice-grid" id="treatmentGrid">
+              <button type="button" class="choice-btn" data-treatment="הזרקות ובוטוקס">
+                <span>הזרקות ובוטוקס</span>
+                <span class="choice-sub">רענון טבעי, מילוי ועיצוב</span>
+              </button>
+              <button type="button" class="choice-btn" data-treatment="הסרת שיער בלייזר">
+                <span>הסרת שיער בלייזר</span>
+                <span class="choice-sub">לייזר רפואי 4 אורכי גל</span>
+              </button>
+              <button type="button" class="choice-btn" data-treatment="טיפולי פנים ומזותרפיה">
+                <span>טיפולי פנים ומזותרפיה</span>
+                <span class="choice-sub">זוהר, מרקם ושיקום עור</span>
+              </button>
+              <button type="button" class="choice-btn" data-treatment="ייעוץ התאמה אישי">
+                <span>ייעוץ התאמה אישי</span>
+                <span class="choice-sub">אבחון עור ותכנית מותאמת</span>
+              </button>
+            </div>
+
+            <div style="font-size:0.88rem; font-weight:600; color:var(--ink-soft); margin-bottom:8px;">
+              מתי הכי נוח לך להגיע או לשוחח?
+            </div>
+            <div class="pill-row" id="timePills">
+              <button type="button" class="pill-btn" data-time="בוקר (09:00 עד 12:30)">בוקר</button>
+              <button type="button" class="pill-btn" data-time="צהריים (12:30 עד 16:30)">צהריים</button>
+              <button type="button" class="pill-btn" data-time="ערב (16:30 עד 20:00)">ערב</button>
+            </div>
+
+            <div class="step2-actions">
+              <button type="submit" id="submitBtn" class="btn btn-gold" style="flex:1;">
+                פתיחת תפריט הטיפולים והיומן החי &larr;
+              </button>
+              <button type="button" id="backBtn" class="btn btn-outline" style="padding:14px 16px;">
+                חזרה
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית Digital Breakpoint
+    </div>
+    <div>וואטסאפ הקליניקה בדמו: <strong data-wa-display>055-250-7652</strong></div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script>
+(function(){
+  'use strict';
+  var form = document.getElementById('leadForm');
+  var step1 = document.getElementById('step1');
+  var step2 = document.getElementById('step2');
+  var stepLabel = document.getElementById('stepLabel');
+  var progressBar = document.getElementById('progressBar');
+  var errBox = document.getElementById('formErr');
+  var nameInput = document.getElementById('leadName');
+  var phoneInput = document.getElementById('leadPhone');
+  var toStep2Btn = document.getElementById('toStep2Btn');
+  var backBtn = document.getElementById('backBtn');
+  var step2Greet = document.getElementById('step2Greet');
+  var selectedTreatment = '';
+  var selectedTime = '';
+  var step1Sent = false;
+
+  function showErr(msg) {
+    if (!msg) {
+      errBox.textContent = '';
+      errBox.classList.remove('is-on');
+      return;
+    }
+    errBox.textContent = msg;
+    errBox.classList.add('is-on');
+  }
+
+  document.querySelectorAll('#treatmentGrid .choice-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#treatmentGrid .choice-btn').forEach(function(b){ b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+      selectedTreatment = btn.getAttribute('data-treatment') || '';
+    });
+  });
+
+  document.querySelectorAll('#timePills .pill-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('#timePills .pill-btn').forEach(function(b){ b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+      selectedTime = btn.getAttribute('data-time') || '';
+    });
+  });
+
+  toStep2Btn.addEventListener('click', function(){
+    var n = nameInput.value.trim();
+    var rawPhone = phoneInput.value.trim();
+    if (!n || n.length < 2) {
+      showErr('נא להזין שם מלא כדי להמשיך.');
+      nameInput.focus();
+      return;
+    }
+    if (!rawPhone || !window.MEDSPA_UTILS.isValidIsraeliPhone(rawPhone)) {
+      showErr('נא להזין מספר טלפון ישראלי תקין (לדוגמה: 054-263-9367).');
+      phoneInput.focus();
+      return;
+    }
+    showErr('');
+
+    var normPhone = window.MEDSPA_UTILS.normalizePhone(rawPhone);
+    var firstName = n.split(/\s+/)[0] || n;
+    step2Greet.textContent = 'מעולה, ' + firstName + '! איזה תחום מעניין אותך?';
+
+    // שמירה מקומית ושליחה מיידית של שלב 1 ל-Webhook (אם מוגדר)
+    try {
+      sessionStorage.setItem('medspaDemoLead', JSON.stringify({
+        name: n,
+        phone: normPhone,
+        raw_phone: rawPhone,
+        treatment: selectedTreatment,
+        preferred_time: selectedTime
+      }));
+    } catch (e) {}
+
+    if (!step1Sent) {
+      step1Sent = true;
+      window.MEDSPA_UTILS.fireWebhook({
+        stage: 'step1_lead_capture',
+        full_name: n,
+        first_name: firstName,
+        phone: normPhone,
+        raw_phone: rawPhone,
+        source: window.MEDSPA_CONFIG.DEMO_SOURCE,
+        clinic: window.MEDSPA_CONFIG.CLINIC_NAME,
+        submitted_at: new Date().toISOString()
+      });
+    }
+
+    step1.classList.remove('is-on');
+    step2.classList.add('is-on');
+    stepLabel.textContent = 'שלב 2 מתוך 2';
+    progressBar.style.width = '100%';
+  });
+
+  backBtn.addEventListener('click', function(){
+    showErr('');
+    step2.classList.remove('is-on');
+    step1.classList.add('is-on');
+    stepLabel.textContent = 'שלב 1 מתוך 2';
+    progressBar.style.width = '50%';
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = nameInput.value.trim();
+    var rawPhone = phoneInput.value.trim();
+    if (!n || !window.MEDSPA_UTILS.isValidIsraeliPhone(rawPhone)) {
+      showErr('נא לוודא שמולאו שם וטלפון תקין.');
+      return;
+    }
+    var normPhone = window.MEDSPA_UTILS.normalizePhone(rawPhone);
+    var firstName = n.split(/\s+/)[0] || n;
+    var treatment = selectedTreatment || 'ייעוץ התאמה אישי';
+    var prefTime = selectedTime || 'גמיש';
+
+    try {
+      sessionStorage.setItem('medspaDemoLead', JSON.stringify({
+        name: n,
+        phone: normPhone,
+        raw_phone: rawPhone,
+        treatment: treatment,
+        preferred_time: prefTime
+      }));
+    } catch (ex) {}
+
+    window.MEDSPA_UTILS.fireWebhook({
+      stage: 'step2_enrichment',
+      full_name: n,
+      first_name: firstName,
+      phone: normPhone,
+      raw_phone: rawPhone,
+      treatment: treatment,
+      preferred_time: prefTime,
+      source: window.MEDSPA_CONFIG.DEMO_SOURCE,
+      clinic: window.MEDSPA_CONFIG.CLINIC_NAME,
+      submitted_at: new Date().toISOString()
+    });
+
+    var qOut = new URLSearchParams();
+    qOut.set('name', n);
+    qOut.set('phone', normPhone);
+    qOut.set('treatment', treatment);
+    if (selectedTime) qOut.set('time', selectedTime);
+    var keep = window.MEDSPA_UTILS.keepQueryParams();
+    if (keep) {
+      new URLSearchParams(keep).forEach(function(v, k){ qOut.set(k, v); });
+    }
+    location.href = 'welcome.html?' + qOut.toString();
+  });
+})();
+</script>
+</body>
+</html>

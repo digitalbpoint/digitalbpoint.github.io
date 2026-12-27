@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>תחנה 4: שאלון התאמה חכם למטופלת | קליניקת אורורה אסתטיקה (דמו)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+  .quiz-wrap {
+    padding: 40px 0 56px;
+  }
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--gold-border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+  }
+  .quiz-q {
+    font-family: var(--font-serif);
+    font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+    margin: 0 0 8px;
+  }
+  .quiz-sub {
+    font-size: 0.94rem;
+    color: var(--muted);
+    margin: 0 0 24px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .quiz-opt {
+    text-align: right;
+    padding: 18px 18px;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-tint);
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .quiz-opt:hover {
+    border-color: var(--gold);
+    background: #FFFFFF;
+    transform: translateY(-1px);
+  }
+  .quiz-opt strong {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .quiz-opt span {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .quiz-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+  }
+  .tier-A { background: var(--sage-bg); color: var(--sage-dark); border: 1px solid rgba(30, 126, 90, 0.25); }
+  .tier-B { background: var(--gold-bg); color: #8A6136; border: 1px solid var(--gold-border); }
+  .tier-C { background: var(--bg-soft); color: var(--ink-soft); border: 1px solid var(--border); }
+  .summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 24px;
+  }
+  @media (max-width: 640px) {
+    .quiz-card { padding: 22px; }
+    .quiz-options { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="journey.html" data-keep class="brand">
+      <div class="brand-mark">א</div>
+      <div class="brand-text">
+        <span class="brand-name" data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span>
+        <span class="brand-sub"><span class="demo-dot"></span>דמו אינטראקטיבי חי מבית Digital Breakpoint</span>
+      </div>
+    </a>
+    <nav class="station-nav" aria-label="תחנות הדמו">
+      <a href="journey.html" data-keep class="station-link"><span class="station-num">1</span>מסע המטופלת</a>
+        <a href="index.html" data-keep class="station-link"><span class="station-num">2</span>דף נחיתה</a>
+        <a href="welcome.html" data-keep class="station-link"><span class="station-num">3</span>תפריט טיפולים</a>
+        <a href="questionnaire.html" data-keep class="station-link is-active"><span class="station-num">4</span>שאלון התאמה</a>
+        <a href="roi-simple.html" data-keep class="station-link"><span class="station-num">5</span>מחשבון ROI</a>
+    </nav>
+  </div>
+</header>
+
+<main class="quiz-wrap">
+  <div class="container-narrow">
+    <div class="eyebrow">תחנה 4 מתוך 5 | סינון חכם ודירוג בשלות (A / B / C) לפני ייעוץ</div>
+    <h1 class="section-title" style="margin-bottom:8px;">שאלון התאמה אישי ב-4 שאלות קצרות</h1>
+    <p class="section-lead" style="margin-bottom:24px;">
+      עוזר למטופלת להבין מה הכי מתאים לה, ונותן לצוות הקליניקה דירוג מוכנות מדויק עוד לפני שהשיחה מתחילה.
+    </p>
+
+    <div class="quiz-card">
+      <div id="quizFlow">
+        <div class="progress-head">
+          <span id="qCounter">שאלה 1 מתוך 4</span>
+          <span class="badge-inline badge-gold" id="qTag">מטרת הטיפול</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar" id="qBar" style="width:25%;"></div>
+        </div>
+
+        <h2 class="quiz-q" id="qTitle"></h2>
+        <p class="quiz-sub" id="qSub"></p>
+        <div class="quiz-options" id="qOptions"></div>
+
+        <div class="quiz-footer">
+          <button type="button" id="qBackBtn" class="btn btn-outline" style="padding:10px 18px; font-size:0.88rem;" hidden>
+            &rarr; לשאלה הקודמת
+          </button>
+          <span style="font-size:0.82rem; color:var(--muted);">לחיצה על תשובה ממשיכה אוטומטית</span>
+        </div>
+      </div>
+
+      <div id="quizResult" hidden>
+        <div id="tierBadge" class="tier-badge"></div>
+        <h2 class="quiz-q" id="resTitle" style="margin-bottom:10px;"></h2>
+        <p id="resDesc" style="font-size:1rem; color:var(--ink-soft); margin:0 0 14px;"></p>
+
+        <div class="summary-chips" id="resChips"></div>
+
+        <div class="card" style="background:var(--surface-tint); padding:20px; margin-bottom:22px;">
+          <strong style="display:block; margin-bottom:6px; font-size:0.95rem;">מה קורה במערכת מור דן מאחורי הקלעים?</strong>
+          <span id="resCrmNote" style="font-size:0.88rem; color:var(--muted);"></span>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <a id="resBookBtn" href="welcome.html" data-keep class="btn btn-primary">לקביעת תור בתפריט הטיפולים &larr;</a>
+          <a id="resWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">שליחת התוצאה בוואטסאפ</a>
+          <button type="button" id="qRestartBtn" class="btn btn-outline">מילוי מחדש</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>
+      <strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת יומן מלא והכפלת ערך מטופלת מבית Digital Breakpoint
+    </div>
+    <div>וואטסאפ הקליניקה בדמו: <strong data-wa-display>055-250-7652</strong></div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script>
+(function(){
+  'use strict';
+  var QUESTIONS = [
+    {
+      key: 'goal',
+      tag: 'מטרת הטיפול',
+      title: 'איזה שינוי או תחום הכי חשוב לך כרגע?',
+      sub: 'בחרי את הכיוון המרכזי כדי שנתאים לך את הרופא או המטפלת המדויקים.',
+      options: [
+        { label: 'הזרקות ובוטוקס לרענון טבעי', sub: 'החלקת קמטים, שפתיים או פיסול עדין', score: 3 },
+        { label: 'הסרת שיער בלייזר רפואי', sub: 'סדרת טיפולים במכשיר מתקדם', score: 3 },
+        { label: 'טיפולי פנים, זוהר ומזותרפיה', sub: 'שיקום מרקם, פיגמנטציה או חידוש עור', score: 2 },
+        { label: 'אבחון עור ובניית תכנית כוללת', sub: 'עדיין מתלבטת ורוצה המלצה מקצועית', score: 2 }
+      ]
+    },
+    {
+      key: 'experience',
+      tag: 'ניסיון קודם',
+      title: 'האם כבר עברת טיפול אסתטי דומה בעבר?',
+      sub: 'זה עוזר לנו לדעת כמה זמן להקדיש להסבר ואבחון מקדים.',
+      options: [
+        { label: 'כן, אני מטופלת קבועה ומחפשת קליניקה חדשה', sub: 'מכירה את התהליך ורוצה תוצאה מדויקת', score: 3 },
+        { label: 'עברתי בעבר ורוצה לחזור לרענון', sub: 'עברו כמה חודשים מהטיפול האחרון', score: 3 },
+        { label: 'זו הפעם הראשונה שלי ואני מתרגשת', sub: 'חשוב לי הסבר רגוע וליווי אישי', score: 2 },
+        { label: 'רק בודקת אפשרויות ומחירים כרגע', sub: 'עדיין בשלב איסוף מידע', score: 1 }
+      ]
+    },
+    {
+      key: 'timing',
+      tag: 'מועד התחלה',
+      title: 'מתי תרצי להתחיל את הטיפול או הייעוץ?',
+      sub: 'כדי שנוכל לשריין לך חדר ומכשיר בחלון הזמן המתאים.',
+      options: [
+        { label: 'כבר השבוע או בשבוע הקרוב', sub: 'רוצה לקבוע מועד בהקדם', score: 4 },
+        { label: 'במהלך החודש הקרוב', sub: 'מחפשת שעה נוחה ביומן', score: 3 },
+        { label: 'בעוד חודשיים או לקראת אירוע', sub: 'מתכננת מראש', score: 2 },
+        { label: 'עדיין אין מועד מוגדר', sub: 'בודקת לעתיד', score: 1 }
+      ]
+    },
+    {
+      key: 'hours',
+      tag: 'העדפת שעות',
+      title: 'באילו שעות הכי נוח לך להגיע לקליניקה?',
+      sub: 'נתעדף עבורך את החלונות הרלוונטיים בתפריט הטיפולים.',
+      options: [
+        { label: 'שעות הבוקר (09:00 עד 12:30)', sub: 'זמינות גבוהה ויומן רגוע', score: 2 },
+        { label: 'שעות הצהריים (12:30 עד 16:30)', sub: 'נוח באמצע היום', score: 2 },
+        { label: 'שעות הערב (16:30 עד 20:00)', sub: 'אחרי העבודה', score: 2 },
+        { label: 'ימי שישי בבוקר', sub: 'חלונות מבוקשים במיוחד', score: 2 }
+      ]
+    }
+  ];
+
+  var idx = 0;
+  var answers = [];
+
+  var quizFlow = document.getElementById('quizFlow');
+  var quizResult = document.getElementById('quizResult');
+  var qCounter = document.getElementById('qCounter');
+  var qTag = document.getElementById('qTag');
+  var qBar = document.getElementById('qBar');
+  var qTitle = document.getElementById('qTitle');
+  var qSub = document.getElementById('qSub');
+  var qOptions = document.getElementById('qOptions');
+  var qBackBtn = document.getElementById('qBackBtn');
+
+  function renderQuestion() {
+    var item = QUESTIONS[idx];
+    qCounter.textContent = 'שאלה ' + (idx + 1) + ' מתוך ' + QUESTIONS.length;
+    qTag.textContent = item.tag;
+    qBar.style.width = (((idx + 1) / QUESTIONS.length) * 100) + '%';
+    qTitle.textContent = item.title;
+    qSub.textContent = item.sub;
+    qBackBtn.hidden = idx === 0;
+
+    qOptions.innerHTML = '';
+    item.options.forEach(function(opt){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt';
+      btn.innerHTML = '<strong>' + opt.label + '</strong><span>' + opt.sub + '</span>';
+      btn.addEventListener('click', function(){
+        answers[idx] = { key: item.key, tag: item.tag, label: opt.label, score: opt.score };
+        if (idx < QUESTIONS.length - 1) {
+          idx += 1;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+      qOptions.appendChild(btn);
+    });
+  }
+
+  function showResult() {
+    var total = answers.reduce(function(sum, a){ return sum + (a ? a.score : 0); }, 0);
+    var tier = 'C';
+    var badgeText = '';
+    var resTitle = '';
+    var resDesc = '';
+    var crmNote = '';
+
+    if (total >= 11) {
+      tier = 'A';
+      badgeText = 'דרגת בשלות A | התאמה גבוהה ומיידית לייעוץ';
+      resTitle = 'מומלץ לשריין ייעוץ והתאמה כבר לשבוע הקרוב';
+      resDesc = 'על פי התשובות שלך יש לך מטרה ברורה ומועד קרוב. מומלץ לבחור מועד ישירות בתפריט הטיפולים החי כדי שנשריין עבורך את הרופא, החדר והמכשיר המתאימים.';
+      crmNote = 'במור דן הליד מקבל תגית TIER-A, קופץ לראש הפייפליין, שולח התראה למנהלת הקליניקה ומציע קביעת תור מיידית ב-Service Menu.';
+    } else if (total >= 8) {
+      tier = 'B';
+      badgeText = 'דרגת בשלות B | מתעניינת רצינית בחודש הקרוב';
+      resTitle = 'הצעד הנכון עבורך: שיחת התאמה קצרה ואבחון';
+      resDesc = 'נשמח לענות על כל שאלה בוואטסאפ ולהציע לך תכנית טיפול מסודרת לפי התקציב והלו"ז שלך, בלי לחץ.';
+      crmNote = 'במור דן הליד מקבל תגית TIER-B ונכנס לרצף חימום עדין בוואטסאפ עם מידע על הטיפול שנבחר וקישור פתוח ליומן.';
+    } else {
+      tier = 'C';
+      badgeText = 'דרגת בשלות C | שלב בדיקה והיכרות';
+      resTitle = 'שמחים שהתעניינת! נשמור לך את ההמלצות לרגע שיתאים';
+      resDesc = 'כרגע הכי נכון לקבל מאיתנו הסבר קצר בוואטסאפ על אפשרויות הטיפול והעלויות, ולהתקדם בקצב שנוח לך.';
+      crmNote = 'במור דן הליד מקבל תגית TIER-C ונשמר אוטומטית למאגר החימום והחייאת המאגר, בלי לשרוף זמן יקר של הצוות בטלפון.';
+    }
+
+    var badgeEl = document.getElementById('tierBadge');
+    badgeEl.className = 'tier-badge tier-' + tier;
+    badgeEl.textContent = badgeText;
+    document.getElementById('resTitle').textContent = resTitle;
+    document.getElementById('resDesc').textContent = resDesc;
+    document.getElementById('resCrmNote').textContent = crmNote;
+
+    var chips = document.getElementById('resChips');
+    chips.innerHTML = '';
+    answers.forEach(function(a){
+      var sp = document.createElement('span');
+      sp.className = 'badge-inline';
+      sp.textContent = a.tag + ': ' + a.label;
+      chips.appendChild(sp);
+    });
+
+    var waSummary = 'היי, מילאתי את שאלון ההתאמה בדמו (דירוג ' + tier + '). תחום: ' +
+      answers[0].label + ', מועד: ' + answers[2].label + ', שעות נוחות: ' + answers[3].label + '.';
+    document.getElementById('resWaBtn').href = window.MEDSPA_UTILS.buildWaLink(waSummary);
+
+    var bookUrl = 'welcome.html?treatment=' + encodeURIComponent(answers[0].label);
+    var keep = window.MEDSPA_UTILS.keepQueryParams();
+    if (keep) bookUrl += '&' + keep;
+    document.getElementById('resBookBtn').href = bookUrl;
+
+    quizFlow.hidden = true;
+    quizResult.hidden = false;
+  }
+
+  qBackBtn.addEventListener('click', function(){
+    if (idx > 0) {
+      idx -= 1;
+      renderQuestion();
+    }
+  });
+
+  document.getElementById('qRestartBtn').addEventListener('click', function(){
+    idx = 0;
+    answers = [];
+    quizResult.hidden = true;
+    quizFlow.hidden = false;
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+</body>
+</html>
