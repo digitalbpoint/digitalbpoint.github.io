@@ -1882,3 +1882,8 @@ h3 {
   }
   .rv { opacity: 1; transform: none; }
 }
+
+@media (max-width: 440px) {
+  .hdr .btn--sm { white-space: nowrap; padding: 0 13px; font-size: 13px; min-height: 36px; }
+  .logo-txt small { display: none; }
+}
