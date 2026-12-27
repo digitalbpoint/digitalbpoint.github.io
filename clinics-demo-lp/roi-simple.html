@@ -4,134 +4,117 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>מחשבון פוטנציאל הכנסה לקליניקת אסתטיקה | Digital Breakpoint</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>מחשבון פוטנציאל הכנסה לקליניקות אסתטיקה (ROI) | Digital Breakpoint</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="journey.html" class="brand-lockup" data-keep>
-        <span class="brand-en latin">AURORA</span>
-        <span class="brand-sep">|</span>
-        <span class="brand-he" data-clinic-short>אורורה אסתטיקה</span>
-        <span class="brand-sub">מבית Digital Breakpoint</span>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a href="journey.html" class="brand" data-keep>
+        <span class="brand-mark">DB</span>
+        <span class="brand-text">
+          <span class="brand-title">Digital Breakpoint</span>
+          <span class="brand-sub">מחשבון ROI לבעלות קליניקות אסתטיקה ומד ספא</span>
+        </span>
       </a>
-      <nav class="station-nav" aria-label="תחנות הדמו">
-        <a href="journey.html" class="station-link" data-keep><span class="station-num">01</span> מסע המטופלת</a>
-        <a href="index.html" class="station-link" data-keep><span class="station-num">02</span> הרשמה</a>
-        <a href="welcome.html" class="station-link" data-keep><span class="station-num">03</span> תפריט טיפולים</a>
-        <a href="questionnaire.html" class="station-link" data-keep><span class="station-num">04</span> שאלון התאמה</a>
-        <a href="roi-simple.html" class="station-link active" data-keep><span class="station-num">05</span> מחשבון ROI</a>
+      <nav class="nav-pills" aria-label="ניווט תחנות הדמו">
+        <a href="journey.html" class="nav-pill" data-keep><span class="nav-num">1</span>מסע המטופלת</a>
+        <a href="index.html" class="nav-pill" data-keep><span class="nav-num">2</span>דף הנחיתה</a>
+        <a href="welcome.html" class="nav-pill" data-keep><span class="nav-num">3</span>תפריט טיפולים חי</a>
+        <a href="questionnaire.html" class="nav-pill" data-keep><span class="nav-num">4</span>שאלון התאמה</a>
+        <a href="roi-simple.html" class="nav-pill active" data-keep><span class="nav-num">5</span>מחשבון ROI</a>
       </nav>
+      <a href="index.html" class="btn btn-gold btn-sm hero-cta-hdr" data-keep>לדמו החי</a>
     </div>
   </header>
 
   <main>
-    <section class="section-tight">
-      <div class="container">
-        <div class="section-head" style="margin-bottom: 40px;">
-          <div class="section-head-copy">
-            <div class="eyebrow">
-              <span class="eyebrow-num">05</span>
-              <span class="eyebrow-rule"></span>
-              <span>DIGITAL BREAKPOINT | מחשבון פוטנציאל הכנסה</span>
+    <section class="hero hero-compact">
+      <div class="wrap">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span>כלי הערכה לשיחת האסטרטגיה | Digital Breakpoint</span>
+        </div>
+        <h1>כמה הכנסה חודשית <span class="hl">נשארת היום על הרצפה</span> בקליניקה שלך?</h1>
+        <p class="hero-lead">הזיזי את 4 הסליידרים לפי הנתונים האמיתיים של הקליניקה וראי מיד את פוטנציאל ההכנסה מהחייאת המאגר הקיים, מענה מהיר ללידים וצמצום ביטולים.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="wrap grid-2" style="align-items: start;">
+        <div class="form-card">
+          <h2 style="margin: 0 0 22px; font-size: 22px; font-weight: 900;">נתוני הקליניקה שלך</h2>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label class="slider-label" for="sLeads">פניות (לידים) חדשות בחודש</label>
+              <span class="slider-val num" id="vLeads">120</span>
             </div>
-            <h1>כמה הכנסה נשארת היום על השולחן בקליניקה שלך?</h1>
-            <p class="lead" style="margin-top: 12px; font-size: 16.5px;">
-              הזיזי את ארבעת הנתונים של הקליניקה וראי מיד כמה כסף דולף היום מביטולים וממענה איטי, וכמה ניתן להכניס כבר בשבוע הראשון מהחייאת המאגר הקיים בלי להוסיף שקל לתקציב המדיה.
-            </p>
+            <input type="range" id="sLeads" min="30" max="400" step="10" value="120">
           </div>
-          <p class="section-head-note">חישוב שמרני מבוסס נתוני שוק אסתטיקה ומד ספא. כל ההנחות שקופות ומוצגות למטה.</p>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label class="slider-label" for="sTicket">שווי ממוצע לטיפול / סדרה (ש״ח)</label>
+              <span class="slider-val num" id="vTicket">1,450 ₪</span>
+            </div>
+            <input type="range" id="sTicket" min="450" max="4500" step="50" value="1450">
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <label class="slider-label" for="sNoShow">ביטולים וכיסאות ריקים בחודש</label>
+              <span class="slider-val num" id="vNoShow">14</span>
+            </div>
+            <input type="range" id="sNoShow" min="2" max="50" step="1" value="14">
+          </div>
+
+          <div class="slider-row" style="margin-bottom: 6px;">
+            <div class="slider-head">
+              <label class="slider-label" for="sDb">מטופלות עבר במאגר (טלפונים קיימים)</label>
+              <span class="slider-val num" id="vDb">600</span>
+            </div>
+            <input type="range" id="sDb" min="100" max="3000" step="50" value="600">
+          </div>
         </div>
 
-        <div class="roi-grid">
-          <div class="roi-inputs-panel">
-            <div class="slider-block">
-              <div class="slider-top">
-                <label class="slider-label" for="inLeads">פניות חדשות בחודש</label>
-                <span class="slider-val tabular" id="outLeads">80</span>
-              </div>
-              <input class="editorial-range" id="inLeads" type="range" min="20" max="300" step="5" value="80">
-              <div class="slider-hint">לידים מקמפיינים, אינסטגרם, אתר והפניות</div>
-            </div>
+        <div class="roi-result-panel">
+          <div class="hero-badge" style="margin-bottom: 10px;">
+            <span class="hero-badge-dot"></span>
+            <span>תוספת הכנסה חודשית משוערת (שמרני)</span>
+          </div>
+          <div class="roi-big num" id="rMonthlyTotal">0 ₪</div>
+          <p style="margin: 0; font-size: 15px; color: rgba(255,255,255,0.8);">בנוסף להחזר מהיר כבר בשבוע הראשון מהחייאת המאגר הקיים בלי להוסיף שקל למדיה.</p>
 
-            <div class="slider-block">
-              <div class="slider-top">
-                <label class="slider-label" for="inAvg">שווי טיפול או סדרה ממוצעת (₪)</label>
-                <span class="slider-val tabular" id="outAvg">₪1,400</span>
-              </div>
-              <input class="editorial-range" id="inAvg" type="range" min="400" max="5000" step="100" value="1400">
-              <div class="slider-hint">ממוצע בין הזרקות, סדרות לייזר וטיפולי פנים רפואיים</div>
+          <div class="roi-breakdown">
+            <div class="roi-mini">
+              <div class="roi-mini-val num" id="rSpeed">0 ₪</div>
+              <div class="roi-mini-lbl">סגירת לידים נוספים ממענה תוך 60 שנ׳</div>
             </div>
-
-            <div class="slider-block">
-              <div class="slider-top">
-                <label class="slider-label" for="inNoShow">שיעור אי-הגעה וביטולים (No-Show)</label>
-                <span class="slider-val tabular" id="outNoShow">25%</span>
-              </div>
-              <input class="editorial-range" id="inNoShow" type="range" min="5" max="50" step="1" value="25">
-              <div class="slider-hint">הממוצע בענף ללא תזכורות 72/24/2 ומקדמה נע סביב 22% עד 30%</div>
+            <div class="roi-mini">
+              <div class="roi-mini-val num" id="rNoShow">0 ₪</div>
+              <div class="roi-mini-lbl">חיסכון מביטולים (רצף 3 תזכורות)</div>
             </div>
-
-            <div class="slider-block">
-              <div class="slider-top">
-                <label class="slider-label" for="inDb">גודל מאגר מטופלות ולידים קיים</label>
-                <span class="slider-val tabular" id="outDb">400</span>
-              </div>
-              <input class="editorial-range" id="inDb" type="range" min="50" max="3000" step="50" value="400">
-              <div class="slider-hint">מטופלות עבר ולידים שלא ביקרו 4 עד 6 חודשים ומעלה</div>
+            <div class="roi-mini">
+              <div class="roi-mini-val num" id="rReact">0 ₪</div>
+              <div class="roi-mini-lbl">פוטנציאל מיידי מהחייאת המאגר (4%)</div>
+            </div>
+            <div class="roi-mini">
+              <div class="roi-mini-val num" id="rAnnual">0 ₪</div>
+              <div class="roi-mini-lbl">פוטנציאל תוספת שנתי משוער</div>
             </div>
           </div>
 
-          <div class="roi-results-panel">
-            <div class="eyebrow" style="margin-bottom: 18px;">
-              <span class="eyebrow-num">ROI</span>
-              <span class="eyebrow-rule"></span>
-              <span>תמונת מצב חודשית ושבוע ראשון</span>
-            </div>
-
-            <div class="kpi-row">
-              <div class="kpi-label">דליפת הכנסה חודשית מוערכת היום (ביטולים + דליפת ערב)</div>
-              <div class="kpi-num loss tabular" id="resMonthlyLoss">₪0</div>
-              <div class="kpi-sub" id="resLossSub"></div>
-            </div>
-
-            <div class="kpi-row">
-              <div class="kpi-label">תוספת הכנסה חודשית צפויה עם מערכת Digital Breakpoint</div>
-              <div class="kpi-num tabular" id="resMonthlyUplift">₪0</div>
-              <div class="kpi-sub" id="resUpliftSub"></div>
-            </div>
-
-            <div class="kpi-highlight-box">
-              <div class="kpi-label">פוטנציאל הכנסה בשבוע הראשון מהחייאת המאגר הקיים</div>
-              <div class="kpi-num tabular" id="resWeek1">₪0</div>
-              <div class="kpi-sub" id="resWeek1Sub">ללא תוספת של שקל אחד לתקציב המדיה.</div>
-            </div>
-
-            <div class="btn-row" style="margin-top: 26px;">
-              <a id="roiWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
-                לתיאום הדגמה אישית על המספרים של הקליניקה שלך
-              </a>
-            </div>
-
-            <p class="roi-assumptions">
-              הנחות שמרניות בחישוב: 35% מהלידים קובעים ייעוץ כיום; מענה ב-60 שניות ויומן חי מוסיפים 10% קביעות מפניות ערב; רצף תזכורות 72/24/2 ומקדמה חוסכים 55% ממקרי ה-No-Show; קמפיין החייאת מאגר בשבוע הראשון ממיר שמרנית 4% מהמאגר הקיים לטיפול חוזר.
-            </p>
-          </div>
+          <a id="roiWaCta" href="#" target="_blank" rel="noopener" class="btn btn-gold btn-lg btn-block">לשלוח את הסימולציה לשיחת אסטרטגיה</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-credit">
-        <strong>Digital Breakpoint</strong> | סוכנות שיווק וצמיחה המתמחה בקליניקות אסתטיקה ומד ספא
-      </div>
-      <a href="journey.html" class="footer-next" data-keep>חזרה לתחנה 01: מסע המטופלת</a>
+    <div class="wrap footer-inner">
+      <div><strong>Digital Breakpoint</strong> | הערכה שמרנית להמחשה בשיחת אסטרטגיה לקליניקות אסתטיקה ומד ספא</div>
+      <a href="journey.html" class="footer-next" data-keep>חזרה לתחנה 1: מסע המטופלת</a>
     </div>
   </footer>
 
@@ -139,61 +122,49 @@
   <script>
     (function () {
       var utils = window.MEDSPA_UTILS;
+      var sLeads = document.getElementById('sLeads');
+      var sTicket = document.getElementById('sTicket');
+      var sNoShow = document.getElementById('sNoShow');
+      var sDb = document.getElementById('sDb');
 
-      var inLeads = document.getElementById('inLeads');
-      var inAvg = document.getElementById('inAvg');
-      var inNoShow = document.getElementById('inNoShow');
-      var inDb = document.getElementById('inDb');
-
-      function nis(n) {
-        return '₪' + Math.round(n).toLocaleString('he-IL');
+      function fmt(n) {
+        return Math.round(n).toLocaleString('he-IL') + ' ₪';
       }
 
-      function recalc() {
-        var leads = Number(inLeads.value);
-        var avg = Number(inAvg.value);
-        var noShowPct = Number(inNoShow.value) / 100;
-        var db = Number(inDb.value);
+      function calc() {
+        var leads = Number(sLeads.value);
+        var ticket = Number(sTicket.value);
+        var noshow = Number(sNoShow.value);
+        var db = Number(sDb.value);
 
-        document.getElementById('outLeads').textContent = leads.toLocaleString('he-IL');
-        document.getElementById('outAvg').textContent = nis(avg);
-        document.getElementById('outNoShow').textContent = Math.round(noShowPct * 100) + '%';
-        document.getElementById('outDb').textContent = db.toLocaleString('he-IL');
+        document.getElementById('vLeads').textContent = leads.toLocaleString('he-IL');
+        document.getElementById('vTicket').textContent = fmt(ticket);
+        document.getElementById('vNoShow').textContent = noshow.toLocaleString('he-IL');
+        document.getElementById('vDb').textContent = db.toLocaleString('he-IL');
 
-        var bookedNow = leads * 0.35;
-        var noShowLostAppointments = bookedNow * noShowPct;
-        var eveningLeakAppointments = leads * 0.10;
-        var closeRate = 0.55;
+        // Conservative modeling: +8% lead-to-booking lift from 60s response, 55% no-show recovery, 4% one-time database reactivation
+        var speedLift = leads * 0.08 * ticket;
+        var noshowSaved = noshow * 0.55 * ticket;
+        var reactPotential = db * 0.04 * ticket;
+        var monthly = speedLift + noshowSaved;
+        var annual = monthly * 12 + reactPotential;
 
-        var monthlyLoss = (noShowLostAppointments + eveningLeakAppointments) * closeRate * avg;
+        document.getElementById('rSpeed').textContent = fmt(speedLift);
+        document.getElementById('rNoShow').textContent = fmt(noshowSaved);
+        document.getElementById('rReact').textContent = fmt(reactPotential);
+        document.getElementById('rMonthlyTotal').textContent = fmt(monthly) + ' / חודש';
+        document.getElementById('rAnnual').textContent = fmt(annual);
 
-        var rescuedNoShows = noShowLostAppointments * 0.55;
-        var addedSpeedBookings = leads * 0.10;
-        var monthlyUplift = (rescuedNoShows + addedSpeedBookings) * closeRate * avg;
-
-        var reactivatedPatients = Math.max(1, Math.round(db * 0.04));
-        var week1Rev = reactivatedPatients * avg;
-
-        document.getElementById('resMonthlyLoss').textContent = nis(monthlyLoss);
-        document.getElementById('resLossSub').textContent =
-          'כ-' + Math.round(noShowLostAppointments + eveningLeakAppointments) + ' תורים פוטנציאליים שאובדים מדי חודש.';
-
-        document.getElementById('resMonthlyUplift').textContent = '+' + nis(monthlyUplift);
-        document.getElementById('resUpliftSub').textContent =
-          'תוספת שנתית מוערכת: ' + nis(monthlyUplift * 12) + ' (לפני הכפלת שימור 90/180 יום).';
-
-        document.getElementById('resWeek1').textContent = nis(week1Rev);
-        document.getElementById('resWeek1Sub').textContent =
-          'לפי ' + reactivatedPatients + ' מטופלות חוזרות בלבד (4% מהמאגר הקיים) ללא תוספת שקל למדיה.';
-
-        var waText = 'היי Digital Breakpoint, בדקתי במחשבון ה-ROI לקליניקות (פניות: ' + leads + ', טיפול ממוצע: ' + nis(avg) + ', מאגר: ' + db + ') ואשמח להדגמה חיה.';
-        document.getElementById('roiWaBtn').href = utils.buildWaLink(waText);
+        var msg = 'היי Digital Breakpoint, הרצתי את מחשבון ה-ROI לקליניקה שלי: ' +
+          leads + ' פניות בחודש, שווי ממוצע ' + fmt(ticket) + ', ' + noshow + ' ביטולים ומאגר של ' + db +
+          ' מטופלות. התוצאה: תוספת חודשית משוערת של ' + fmt(monthly) + ' ועוד ' + fmt(reactPotential) + ' מהחייאת מאגר. אשמח לשיחת אסטרטגיה.';
+        document.getElementById('roiWaCta').href = utils.buildWaLink(msg);
       }
 
-      [inLeads, inAvg, inNoShow, inDb].forEach(function (el) {
-        el.addEventListener('input', recalc);
+      [sLeads, sTicket, sNoShow, sDb].forEach(function (el) {
+        el.addEventListener('input', calc);
       });
-      recalc();
+      calc();
     })();
   </script>
 </body>

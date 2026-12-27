@@ -4,88 +4,80 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
-  <title>שאלון התאמה אישי | אורורה אסתטיקה</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;500&family=Frank+Ruhl+Libre:wght@300;400;500&display=swap" rel="stylesheet">
+  <title>שאלון התאמה אסתטי (60 שניות) | אורורה אסתטיקה</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="journey.html" class="brand-lockup" data-keep>
-        <span class="brand-en latin">AURORA</span>
-        <span class="brand-sep">|</span>
-        <span class="brand-he" data-clinic-short>אורורה אסתטיקה</span>
+  <header class="site-hdr">
+    <div class="wrap hdr-inner">
+      <a href="journey.html" class="brand" data-keep>
+        <span class="brand-mark">א</span>
+        <span class="brand-text">
+          <span class="brand-title" data-clinic-short>אורורה אסתטיקה</span>
+          <span class="brand-sub">שאלון התאמה אסתטי חכם</span>
+        </span>
       </a>
-      <nav class="station-nav" aria-label="תחנות הדמו">
-        <a href="journey.html" class="station-link" data-keep><span class="station-num">01</span> מסע המטופלת</a>
-        <a href="index.html" class="station-link" data-keep><span class="station-num">02</span> הרשמה</a>
-        <a href="welcome.html" class="station-link" data-keep><span class="station-num">03</span> תפריט טיפולים</a>
-        <a href="questionnaire.html" class="station-link active" data-keep><span class="station-num">04</span> שאלון התאמה</a>
-        <a href="roi-simple.html" class="station-link" data-keep><span class="station-num">05</span> מחשבון ROI</a>
+      <nav class="nav-pills" aria-label="ניווט תחנות הדמו">
+        <a href="journey.html" class="nav-pill" data-keep><span class="nav-num">1</span>מסע המטופלת</a>
+        <a href="index.html" class="nav-pill" data-keep><span class="nav-num">2</span>דף הנחיתה</a>
+        <a href="welcome.html" class="nav-pill" data-keep><span class="nav-num">3</span>תפריט טיפולים חי</a>
+        <a href="questionnaire.html" class="nav-pill active" data-keep><span class="nav-num">4</span>שאלון התאמה</a>
+        <a href="roi-simple.html" class="nav-pill" data-keep><span class="nav-num">5</span>מחשבון ROI</a>
       </nav>
+      <a href="welcome.html" class="btn btn-gold btn-sm hero-cta-hdr" data-keep>לתפריט הטיפולים החי</a>
     </div>
   </header>
 
   <main>
-    <div class="container">
-      <div class="quiz-shell">
-        <div class="eyebrow">
-          <span class="eyebrow-num">04</span>
-          <span class="eyebrow-rule"></span>
-          <span>אבחון התאמה אישי | 60 שניות</span>
+    <section class="hero hero-compact">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>אבחון מהיר ב-4 שאלות | ללא התחייבות</span>
+          </div>
+          <h1>איזה טיפול מתאים <span class="hl">בדיוק לעור ולמטרה שלך?</span></h1>
+          <p class="hero-lead">שאלון קצר של 60 שניות למטופלות מתלבטות. בסיום תקבלי המלצה ממוקדת לפרוטוקול המתאים ביותר, כולל מעבר ישיר ליומן או לוואטסאפ עם כל הפרטים מוכנים מראש.</p>
         </div>
-        <h1>איזה פרוטוקול טיפול מתאים בדיוק לעור ולמטרות שלך?</h1>
-        <p class="lead" style="margin-top: 12px; font-size: 16.5px;">
-          ארבע שאלות קצרות שמאפשרות לנו לדייק את משך הפגישה, סוג הטיפול והמטפלת המתאימה עוד לפני שנפגשנו בקליניקה.
-        </p>
 
-        <div class="quiz-card" id="quizCard">
-          <div class="step-meta">
-            <span id="qCounter">שאלה 01 מתוך 04</span>
-            <span class="latin" id="qPct">25%</span>
+        <div class="form-card" id="quizBox">
+          <div class="progress-top">
+            <span id="qStepLabel">שאלה 1 מתוך 4</span>
+            <span class="num" id="qPct">25%</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="qProgress" style="width: 25%;"></div>
           </div>
 
-          <h2 id="qTitle" style="font-size: clamp(24px, 2.6vw, 32px);"></h2>
-          <div class="quiz-options" id="qOptions"></div>
-
-          <div class="quiz-nav-row">
-            <button type="button" id="qBack" class="btn btn-subtle" style="visibility: hidden;">חזרה לשאלה הקודמת</button>
-            <span style="font-size: 13px; color: var(--muted);">אבחון דיסקרטי ללא התחייבות</span>
-          </div>
+          <div id="qContent"></div>
         </div>
+      </div>
+    </section>
 
-        <div class="quiz-card" id="resultCard" style="display: none;">
-          <div class="tier-tag" id="resTierTag"></div>
-          <h2 id="resTitle" style="font-size: clamp(26px, 2.8vw, 36px); margin-bottom: 12px;"></h2>
-          <p id="resDesc" style="font-size: 16px; color: var(--ink-soft); line-height: 1.7;"></p>
-
-          <div class="result-summary-box">
-            <div style="font-size: 12px; letter-spacing: 0.08em; color: var(--clay); margin-bottom: 6px;">הטיפול המומלץ עבורך</div>
-            <div id="resService" style="font-family: var(--font-serif); font-size: 22px; color: var(--ink); margin-bottom: 4px;"></div>
-            <div id="resMeta" style="font-size: 14px; color: var(--muted);"></div>
+    <section class="section section-soft">
+      <div class="wrap">
+        <div class="grid-3">
+          <div class="card">
+            <h3>התאמה רפואית מדויקת</h3>
+            <p>השאלון ממפה את המטרה האסתטית, הניסיון הקודם והתזמון שלך כדי להמליץ על הפרוטוקול המתאים ביותר.</p>
           </div>
-
-          <div class="btn-row">
-            <a id="resBookBtn" href="welcome.html" class="btn btn-primary" data-keep>לשריון הפרוטוקול ביומן החי</a>
-            <a id="resWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">להתייעצות ישירה בוואטסאפ</a>
-            <button type="button" id="resRestart" class="btn btn-subtle">התחלה מחדש</button>
+          <div class="card">
+            <h3>חיסכון בזמן ובטלפונים</h3>
+            <p>בסיום השאלון נפתח עבורך תפריט הטיפולים החי עם הטיפול המומלץ מוכן לשריון מיידי.</p>
+          </div>
+          <div class="card">
+            <h3>סיכום מוכן לוואטסאפ</h3>
+            <p>אפשר לשלוח את כל תשובות השאלון בקליק אחד לצוות הקליניקה ולהמשיך לשיחה אישית בלי להסביר הכל מחדש.</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-credit">
-        <span data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</span> | הדגמת מערכת צמיחה מבית <strong>Digital Breakpoint</strong> (התמחות בשיווק לקליניקות אסתטיקה)
-      </div>
-      <a href="roi-simple.html" class="footer-next" data-keep>תחנה הבאה: 05 מחשבון ROI לבעלי קליניקות</a>
+    <div class="wrap footer-inner">
+      <div><strong data-clinic-name>קליניקת אורורה אסתטיקה (דמו)</strong> | מערכת צמיחה מבית <strong>Digital Breakpoint</strong></div>
+      <a href="roi-simple.html" class="footer-next" data-keep>תחנה הבאה: 5 מחשבון פוטנציאל הכנסה (ROI)</a>
     </div>
   </footer>
 
@@ -95,138 +87,128 @@
       var cfg = window.MEDSPA_CONFIG;
       var utils = window.MEDSPA_UTILS;
 
-      var QUESTIONS = [
+      var questions = [
         {
-          title: 'מה המטרה המרכזית שחשובה לך כרגע?',
-          options: [
-            { label: 'רענון טבעי, ריכוך קמטי הבעה או עיצוב עדין (הזרקות ובוטוקס)', svcIdx: 0, score: 3 },
-            { label: 'הסרת שיער בלייזר רפואי בצורה מסודרת ובטוחה', svcIdx: 1, score: 3 },
-            { label: 'שיפור מרקם, זוהר ולחות עמוקה לעור הפנים (מזותרפיה / פנים רפואי)', svcIdx: 2, score: 2 },
-            { label: 'עדיין מתלבטת ורוצה אבחון רפואי מקיף לפני החלטה', svcIdx: 2, score: 1 }
+          id: 'goal',
+          title: 'מה התוצאה שהכי חשוב לך להשיג עכשיו?',
+          opts: [
+            { val: 'injections', title: 'ריענון טבעי והחלקת קמטי הבעה', sub: 'מראה רגוע, פרופורציונלי ולא עשוי' },
+            { val: 'laser', title: 'עור חלק והסרת שיער בלייזר רפואי', sub: 'סדרה מסודרת במכשור מתקדם עם תוצאות ארוכות טווח' },
+            { val: 'facial', title: 'זוהר, מיצוק וחידוש מרקם העור', sub: 'טיפול פנים רפואי ומזותרפיה לעור חיוני' }
           ]
         },
         {
-          title: 'מה הניסיון הקודם שלך בטיפולי אסתטיקה?',
-          options: [
-            { label: 'מבצעת טיפולי תחזוקה קבועים ומחפשת קליניקה מדויקת ואמינה', score: 3 },
-            { label: 'עשיתי טיפול בעבר ורוצה לחזור לרענון עדין וטבעי', score: 3 },
-            { label: 'זו הפעם הראשונה שלי וחשוב לי ליווי רגוע והסבר מלא', score: 2 },
-            { label: 'כרגע רק בודקת אפשרויות ומחירים לעתיד', score: 1 }
+          id: 'experience',
+          title: 'האם ביצעת טיפול דומה בעבר?',
+          opts: [
+            { val: 'first', title: 'זו הפעם הראשונה שלי', sub: 'חשוב לי הסבר רגוע, אבחון מדויק ותוצאה עדינה' },
+            { val: 'returning', title: 'כן, אני מחפשת קליניקה קבועה לתחזוקה', sub: 'חשוב לי זמינות נוחה ורצף טיפולים מסודר' },
+            { val: 'unsure', title: 'ניסיתי בעבר אבל לא הייתי בטוחה בתוצאה', sub: 'רוצה אבחון אישי לפני שמחליטים על פרוטוקול' }
           ]
         },
         {
-          title: 'מתי היית רוצה להתחיל את הטיפול?',
-          options: [
-            { label: 'כבר השבוע או בשבוע הקרוב', score: 3 },
-            { label: 'במהלך החודש הקרוב (לקראת אירוע או רענון עונתי)', score: 2 },
-            { label: 'בעוד חודשיים או יותר', score: 1 }
+          id: 'timing',
+          title: 'מתי נוח לך להגיע לפגישת האבחון והטיפול?',
+          opts: [
+            { val: 'this_week', title: 'כבר השבוע הקרוב', sub: 'מעדיפה לשריין מועד קרוב בתפריט החי' },
+            { val: 'next_two', title: 'בשבועיים הקרובים', sub: 'גמישה בין בוקר לערב' },
+            { val: 'event', title: 'לקראת אירוע קרוב', sub: 'רוצה לתכנן לוח זמנים מדויק מראש' }
           ]
         },
         {
+          id: 'pref',
           title: 'מה הכי חשוב לך בחוויית הקליניקה?',
-          options: [
-            { label: 'תוצאה טבעית מאוד שלא נראית מוגזמת וליווי של רופא/ה מומחה', score: 3 },
-            { label: 'עמידה בזמנים, פרטיות מלאה ותיאום קל בלי רדיפות בטלפון', score: 3 },
-            { label: 'הבנה ברורה של תכנית הטיפול והעלות מראש לפני שמתחילים', score: 2 }
+          opts: [
+            { val: 'natural', title: 'דיוק רפואי ותוצאה טבעית בלבד', sub: 'אבחון פרופורציות ותכנית אישית' },
+            { val: 'fast', title: 'זמינות מהירה ושירות בלי המתנה', sub: 'קביעת תור דיגיטלית ומענה מהיר בוואטסאפ' },
+            { val: 'followup', title: 'ליווי אישי ומעקב גם אחרי הטיפול', sub: 'תזכורות רענון ושיח ישיר עם הצוות' }
           ]
         }
       ];
 
+      var answers = {};
       var idx = 0;
-      var answers = [];
-
-      var quizCard = document.getElementById('quizCard');
-      var resultCard = document.getElementById('resultCard');
-      var qCounter = document.getElementById('qCounter');
+      var qContent = document.getElementById('qContent');
+      var qStepLabel = document.getElementById('qStepLabel');
       var qPct = document.getElementById('qPct');
       var qProgress = document.getElementById('qProgress');
-      var qTitle = document.getElementById('qTitle');
-      var qOptions = document.getElementById('qOptions');
-      var qBack = document.getElementById('qBack');
 
       function renderQuestion() {
-        var q = QUESTIONS[idx];
-        var pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
-        qCounter.textContent = 'שאלה 0' + (idx + 1) + ' מתוך 0' + QUESTIONS.length;
+        var q = questions[idx];
+        var pct = Math.round(((idx + 1) / questions.length) * 100);
+        qStepLabel.textContent = 'שאלה ' + (idx + 1) + ' מתוך ' + questions.length;
         qPct.textContent = pct + '%';
         qProgress.style.width = pct + '%';
-        qTitle.textContent = q.title;
-        qBack.style.visibility = idx === 0 ? 'hidden' : 'visible';
 
-        qOptions.innerHTML = '';
-        q.options.forEach(function (opt, oi) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'quiz-option';
-          btn.innerHTML = '<span>' + opt.label + '</span><span class="quiz-option-idx">0' + (oi + 1) + '</span>';
+        var html = '<h2 style="margin:0 0 18px;font-size:22px;font-weight:900;">' + q.title + '</h2><div class="option-list">';
+        q.opts.forEach(function (o) {
+          html += '<button type="button" class="quiz-opt" data-val="' + o.val + '" data-label="' + o.title + '">' +
+            '<div><div class="quiz-opt-title">' + o.title + '</div><div class="quiz-opt-sub">' + o.sub + '</div></div>' +
+            '<span aria-hidden="true" style="color:var(--emerald);font-weight:900;">&#8592;</span>' +
+          '</button>';
+        });
+        html += '</div>';
+        if (idx > 0) {
+          html += '<button type="button" id="qBack" class="btn btn-ghost-light btn-sm">חזרה לשאלה הקודמת</button>';
+        }
+        qContent.innerHTML = html;
+
+        qContent.querySelectorAll('.quiz-opt').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            answers[idx] = opt;
-            if (idx < QUESTIONS.length - 1) {
+            answers[q.id] = { val: btn.getAttribute('data-val'), label: btn.getAttribute('data-label') };
+            if (idx < questions.length - 1) {
               idx += 1;
               renderQuestion();
             } else {
-              showResult();
+              renderResult();
             }
           });
-          qOptions.appendChild(btn);
+        });
+
+        var backBtn = document.getElementById('qBack');
+        if (backBtn) {
+          backBtn.addEventListener('click', function () {
+            idx -= 1;
+            renderQuestion();
+          });
+        }
+      }
+
+      function renderResult() {
+        var goalKey = answers.goal ? answers.goal.val : 'injections';
+        var svc = cfg.SERVICES.find(function (s) { return s.id === goalKey; }) || cfg.SERVICES[0];
+        qStepLabel.textContent = 'ההתאמה שלך מוכנה';
+        qPct.textContent = '100%';
+        qProgress.style.width = '100%';
+
+        var waSummary = 'היי ' + cfg.CLINIC_SHORT + ', מילאתי את שאלון ההתאמה. ההמלצה שקיבלתי: ' +
+          svc.title + ' (' + svc.duration + '). מטרה: ' + (answers.goal ? answers.goal.label : '') +
+          '. תזמון מועדף: ' + (answers.timing ? answers.timing.label : '') + '. אשמח לתאם תור!';
+        var waLink = utils.buildWaLink(waSummary);
+        var welcomeDest = 'welcome.html?treatment=' + encodeURIComponent(svc.category + ' (' + svc.duration + ')');
+        var keep = utils.keepQueryParams();
+        if (keep) welcomeDest += '&' + keep;
+
+        qContent.innerHTML =
+          '<div class="sec-kicker" style="margin-bottom:10px;">הפרוטוקול המומלץ עבורך</div>' +
+          '<h2 style="margin:0 0 8px;font-size:24px;font-weight:900;">' + svc.title + '</h2>' +
+          '<p style="margin:0 0 16px;font-size:15px;color:var(--ink-muted);">' + svc.note + '</p>' +
+          '<div style="background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:20px;font-size:14px;">' +
+            '<div><strong>משך משוריין:</strong> ' + svc.duration + '</div>' +
+            '<div><strong>משאב קליניקה:</strong> ' + svc.room + ' | ' + svc.device + '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-direction:column;gap:10px;">' +
+            '<a href="' + welcomeDest + '" class="btn btn-gold btn-lg btn-block">לשריון שעה בתפריט הטיפולים החי</a>' +
+            '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn btn-wa btn-block">שליחת התקציר ישירות לוואטסאפ הקליניקה</a>' +
+            '<button type="button" id="qRestart" class="btn btn-ghost-light btn-sm btn-block">למילוי מחדש</button>' +
+          '</div>';
+
+        document.getElementById('qRestart').addEventListener('click', function () {
+          idx = 0;
+          answers = {};
+          renderQuestion();
         });
       }
-
-      function showResult() {
-        var total = answers.reduce(function (sum, a) { return sum + (a ? a.score : 0); }, 0);
-        var svcIdx = answers[0] && typeof answers[0].svcIdx === 'number' ? answers[0].svcIdx : 0;
-        var svc = cfg.SERVICES[svcIdx] || cfg.SERVICES[0];
-
-        var tierTag, title, desc;
-        if (total >= 10) {
-          tierTag = 'פרוטוקול A | מוכנות מיידית לטיפול';
-          title = 'את מוכנה לפגישת אבחון וטיפול ישירה בקליניקה';
-          desc = 'לפי התשובות שלך, הדבר המדויק ביותר הוא לשריין חלון פנוי כבר לשבוע הקרוב בתפריט הטיפולים החי, כך שגם האבחון וגם ההתאמה יתבצעו ברוגע וללא המתנה.';
-        } else if (total >= 7) {
-          tierTag = 'פרוטוקול B | אבחון והתאמה אישית';
-          title = 'פגישת ייעוץ אישית לבניית תכנית עור מדויקת';
-          desc = 'נמליץ להתחיל בפגישת אבחון רגועה ומסודרת שבה נבחן את מרקם העור, נתאים פרוטוקול טבעי ושקוף ונציג לך לוח זמנים ותקציב ברור מראש.';
-        } else {
-          tierTag = 'פרוטוקול C | הכנה וייעוץ ראשוני';
-          title = 'שיחת הכוונה קצרה בוואטסאפ לפני שריון תור';
-          desc = 'מעולה שאת בודקת בקצב שלך. אפשר לשלוח לנו שאלה קצרה בוואטסאפ או לשריין שיחת התאמה ראשונית ללא התחייבות כשתרגישי שזה הזמן הנכון.';
-        }
-
-        document.getElementById('resTierTag').textContent = tierTag;
-        document.getElementById('resTitle').textContent = title;
-        document.getElementById('resDesc').textContent = desc;
-        document.getElementById('resService').textContent = svc.title + ' (' + svc.duration + ')';
-        document.getElementById('resMeta').textContent = svc.room + ' | ' + svc.device;
-
-        var bookQs = new URLSearchParams();
-        bookQs.set('treatment', svc.category + ' (' + svc.duration + ')');
-        var keep = utils.keepQueryParams();
-        if (keep) {
-          new URLSearchParams(keep).forEach(function (v, k) { bookQs.set(k, v); });
-        }
-        document.getElementById('resBookBtn').href = 'welcome.html?' + bookQs.toString();
-
-        var waMsg = 'היי ' + cfg.CLINIC_SHORT + ', מילאתי את שאלון ההתאמה וקיבלתי המלצה ל-' + svc.title + ' (' + tierTag + '). אשמח לתאם.';
-        document.getElementById('resWaBtn').href = utils.buildWaLink(waMsg);
-
-        quizCard.style.display = 'none';
-        resultCard.style.display = 'block';
-      }
-
-      qBack.addEventListener('click', function () {
-        if (idx > 0) {
-          idx -= 1;
-          renderQuestion();
-        }
-      });
-
-      document.getElementById('resRestart').addEventListener('click', function () {
-        idx = 0;
-        answers = [];
-        resultCard.style.display = 'none';
-        quizCard.style.display = 'block';
-        renderQuestion();
-      });
 
       renderQuestion();
     })();
