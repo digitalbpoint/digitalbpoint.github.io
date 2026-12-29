@@ -772,3 +772,9 @@ html{scroll-padding-top:84px}
   .tone-swatch{width:54px;height:54px}
   .tone-lbl{font-size:13px}
 }
+
+
+.sc-q legend{float:inline-start;width:100%;margin-bottom:10px;padding:0}
+.sc-q .seg{clear:both}
+.fcard.done .meta-welcome,.fcard.done .progress,.fcard.done .step-head{display:none}
+.ok-wa-num span[dir="ltr"]{white-space:nowrap;font-weight:700;color:var(--ink)}
