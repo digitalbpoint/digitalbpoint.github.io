@@ -4,12 +4,41 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>שאלון התאמה אסתטי · אורורה אסתטיקה</title>
+  <title>שאלון התאמה וסינון רפואי · אורורה אסתטיקה</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121010'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%235E2336'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121010'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%235E2336'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles-2027.css" />
+  <style>
+    .med-status-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .med-status-ok { background: rgba(22, 163, 74, 0.12); color: #166534; border: 1px solid rgba(22, 163, 74, 0.28); }
+    .med-status-flag { background: rgba(180, 83, 9, 0.12); color: #92400e; border: 1px solid rgba(180, 83, 9, 0.32); }
+    .med-form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .med-form-group label { font-size: 14px; font-weight: 600; color: var(--ink-primary, #121010); }
+    .med-form-group input, .med-form-group textarea {
+      width: 100%; box-sizing: border-box; padding: 12px 14px;
+      border: 1.5px solid rgba(18, 16, 16, 0.16); border-radius: 12px;
+      font-family: inherit; font-size: 15px; background: #fff; color: #121010;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .med-form-group input:focus, .med-form-group textarea:focus {
+      outline: none; border-color: #5E2336; box-shadow: 0 0 0 3px rgba(94, 35, 54, 0.12);
+    }
+    .med-err { color: #b91c1c; font-size: 13.5px; margin: 4px 0 12px; display: none; }
+    .med-summary-list {
+      margin: 14px 0 18px; padding: 14px 16px; border-radius: 14px;
+      background: rgba(18, 16, 16, 0.035); border: 1px solid rgba(18, 16, 16, 0.08);
+      font-size: 14px; line-height: 1.7;
+    }
+    .med-summary-list div { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+    .med-summary-list span { color: var(--ink-secondary, #5c5350); }
+    .med-summary-list strong { color: var(--ink-primary, #121010); text-align: left; }
+  </style>
 </head>
 <body>
   <div class="demo-topbar" role="region" aria-label="סרגל תצוגת דמו">
@@ -22,7 +51,7 @@
         <a href="journey.html" data-keep>מסע המטופלת</a>
         <a href="index.html" data-keep>דף הנחיתה</a>
         <a href="welcome.html" data-keep>תפריט הטיפולים</a>
-        <a href="questionnaire.html" class="is-active" data-keep>שאלון התאמה</a>
+        <a href="questionnaire.html" class="is-active" data-keep>שאלון רפואי</a>
         <a href="roi-simple.html" data-keep>מחשבון ROI</a>
       </nav>
     </div>
@@ -39,7 +68,7 @@
       <nav class="header-nav" aria-label="ניווט הקליניקה">
         <a href="index.html" data-keep>תיאום ייעוץ</a>
         <a href="welcome.html" data-keep>תפריט טיפולים חי</a>
-        <a href="questionnaire.html" class="is-active" data-keep>אבחון התאמה</a>
+        <a href="questionnaire.html" class="is-active" data-keep>שאלון רפואי והתאמה</a>
       </nav>
       <a class="btn-header btn-sheen" id="hdrWaBtn" href="https://wa.me/972552507652" target="_blank" rel="noopener">שיחה בוואטסאפ</a>
     </div>
@@ -49,31 +78,31 @@
     <section class="hero" style="padding: 48px 0 72px;">
       <div class="wrap">
         <div class="section-head" style="margin-bottom: 34px;" data-reveal>
-          <p class="kicker-he">אבחון התאמה קצר ב-60 שניות</p>
-          <h1 class="hero-title hero-title-md">איזה טיפול מתאים בדיוק לעור שלך?</h1>
+          <p class="kicker-he">שאלון התאמה וסינון רפואי (60 שניות)</p>
+          <h1 class="hero-title hero-title-md">בדיקת התאמה רפואית לפני הטיפול</h1>
           <p class="hero-lead" style="margin-bottom:0;">
-            4 שאלות קצרות שמתאימות לך פרוטוקול טיפול מדויק, משך תור ומשאבי קליניקה ומעבירות אותך ישירות לשריון ביומן החי.
+            כמה שאלות קצרות וברורות שמוודאות שהטיפול בטוח ומתאים לך. התשובות נשמרות אוטומטית בתיק שלך בקליניקה ומסייעות לצוות להתכונן לפגישה.
           </p>
         </div>
 
         <div class="quiz-split">
           <div class="quiz-card" data-reveal>
             <div class="quiz-progress-head">
-              <span id="qStepLabel">שאלה 1 מתוך 4</span>
-              <span id="qStepPct">25%</span>
+              <span id="qStepLabel">שלב 1 מתוך 7</span>
+              <span id="qStepPct">14%</span>
             </div>
             <div class="step-bar-track" aria-hidden="true">
-              <div class="step-bar-fill" id="qProgress" style="width: 25%;"></div>
+              <div class="step-bar-fill" id="qProgress" style="width: 14%;"></div>
             </div>
             <div id="qContent"></div>
           </div>
 
           <aside class="quiz-editorial-panel" data-reveal data-delay="120">
             <div class="quiz-editorial-card" data-spotlight>
-              <img src="assets/diagnostic-editorial.svg" alt="עמדת אבחון עור אסתטית עם מכשיר אבחון וסרומים" width="1152" height="864" />
+              <img src="assets/diagnostic-editorial.svg" alt="עמדת אבחון עור אסתטית" width="1152" height="864" />
               <div class="quiz-editorial-body">
-                <h3>אבחון חכם לפני בחירת התור</h3>
-                <p>בסיום 4 השאלות המערכת מתאימה את סוג הטיפול, החדר והמכשיר הנכונים כדי שהפגישה הראשונה שלך תהיה מדויקת מהרגע הראשון.</p>
+                <h3>כל תשובה נשמרת ישר ב-CRM</h3>
+                <p>השאלון שומר כל תשובה בשדה מסודר בכרטיס המטופלת ומוסיף אוטומטית תגית «תקין» או «התווית נגד - לבדיקה» עם משימה לצוות הקליניקה.</p>
               </div>
             </div>
           </aside>
@@ -93,7 +122,7 @@
           <a href="journey.html" data-keep>מסע המטופלת</a>
           <a href="index.html" data-keep>דף הנחיתה</a>
           <a href="welcome.html" data-keep>תפריט הטיפולים</a>
-          <a href="questionnaire.html" data-keep>שאלון התאמה</a>
+          <a href="questionnaire.html" data-keep>שאלון רפואי</a>
           <a href="roi-simple.html" data-keep>מחשבון ROI</a>
         </nav>
       </footer>
@@ -108,9 +137,10 @@
       'use strict';
       var cfg = window.MEDSPA_CONFIG;
       var utils = window.MEDSPA_UTILS;
+      var params = new URLSearchParams(location.search);
 
       var hdrWa = document.getElementById('hdrWaBtn');
-      if (hdrWa) hdrWa.href = utils.buildWaLink('היי ' + cfg.CLINIC_SHORT + ', אשמח לעזרה בהתאמת טיפול.');
+      if (hdrWa) hdrWa.href = utils.buildWaLink('היי ' + cfg.CLINIC_SHORT + ', אשמח לעזרה בנוגע לשאלון ההתאמה הרפואי.');
 
       var arrowIcon = '<svg class="ico-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M3 8L7 4M3 8L7 12" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -118,60 +148,90 @@
         spark: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5l1.8 4.7L16.5 9l-4.7 1.8L10 15.5l-1.8-4.7L3.5 9l4.7-1.8L10 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
         laser: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v2.5M10 15v2.5M2.5 10H5M15 10h2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
         drop: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3s5 5.6 5 9a5 5 0 11-10 0c0-3.4 5-9 5-9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-        clock: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.5V10l2.5 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
-        check: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 10.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        check: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M7 10.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        alert: '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6.5v4.2M10 13.5h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
       };
 
       var QUESTIONS = [
         {
           id: 'goal',
-          title: 'מה המטרה המרכזית שלך בטיפול הקרוב?',
+          title: 'איזה טיפול מעניין אותך כרגע?',
           options: [
-            { val: 'injections', label: 'רענון קמטים, פיסול עדין או שפתיים טבעיות', sub: 'הזרקות ובוטוקס בליווי רופא', icon: icons.spark },
-            { val: 'laser', label: 'הסרת שיער לצמיתות בלייזר רפואי', sub: 'סדרה מותאמת עם מכשיר ייעודי', icon: icons.laser },
-            { val: 'facial', label: 'זוהר, מרקם חלק, פיגמנטציה או שיקום עור', sub: 'טיפול פנים רפואי ומזותרפיה', icon: icons.drop }
+            { val: 'injections', label: 'הזרקות ובוטוקס', sub: 'ייעוץ רפואי, רענון קמטים ופיסול עדין', icon: icons.spark, flag: false },
+            { val: 'laser', label: 'הסרת שיער בלייזר רפואי', sub: 'סדרת טיפולים מותאמת עם מכשיר ייעודי', icon: icons.laser, flag: false },
+            { val: 'facial', label: 'טיפול פנים רפואי ומזותרפיה', sub: 'חידוש עור, זוהר, מרקם ופיגמנטציה', icon: icons.drop, flag: false }
           ]
         },
         {
-          id: 'experience',
-          title: 'האם ביצעת טיפול דומה בעבר?',
+          id: 'pregnancy',
+          title: 'האם את בהריון או מניקה כרגע?',
           options: [
-            { val: 'first', label: 'פעם ראשונה שלי', sub: 'רוצה אבחון רגוע והסבר מלא לפני שמתחילים', icon: icons.spark },
-            { val: 'returning', label: 'כן, מכירה את הטיפול', sub: 'מחפשת קליניקה ברמה גבוהה ותוצאה מדויקת', icon: icons.check },
-            { val: 'maintenance', label: 'בתחזוקה שוטפת', sub: 'מחפשת שריון מהיר ושמירה על התוצאה', icon: icons.clock }
+            { val: 'לא בהריון ולא מניקה', label: 'לא בהריון ולא מניקה', sub: 'אין מניעה מבחינה זו', icon: icons.check, flag: false },
+            { val: 'בהריון כרגע', label: 'כן, בהריון כרגע', sub: 'דורש אישור והתאמה של צוות הקליניקה', icon: icons.alert, flag: true },
+            { val: 'מניקה כרגע', label: 'כן, מניקה כרגע', sub: 'חלק מהטיפולים דורשים התאמה מיוחדת', icon: icons.alert, flag: true }
           ]
         },
         {
-          id: 'timing',
-          title: 'מתי תרצי להגיע לטיפול או לייעוץ?',
+          id: 'medications',
+          title: 'האם את נוטלת רואקוטן, מדללי דם או תרופות קבועות?',
           options: [
-            { val: 'this_week', label: 'כבר השבוע', sub: 'זמינות מהירה בשעות הבוקר או הערב', icon: icons.clock },
-            { val: 'two_weeks', label: 'בשבועיים הקרובים', sub: 'גמישה לתאם יום שנוח לי ביומן', icon: icons.check },
-            { val: 'event', label: 'לקראת אירוע קרוב', sub: 'חשוב לי לתזמן נכון את ההחלמה והתוצאה', icon: icons.spark }
+            { val: 'ללא תרופות רלוונטיות', label: 'לא נוטלת תרופות כאלה', sub: 'לא רואקוטן ולא מדללי דם', icon: icons.check, flag: false },
+            { val: 'רואקוטן (כרגע או בחצי השנה האחרונה)', label: 'רואקוטן כרגע או בחצי השנה האחרונה', sub: 'חשוב לבדיקה רפואית לפני לייזר או פילינג', icon: icons.alert, flag: true },
+            { val: 'מדללי דם או תרופות קבועות אחרות', label: 'מדללי דם או תרופה קבועה אחרת', sub: 'הצוות יבדוק התאמה לפני הטיפול', icon: icons.alert, flag: true }
           ]
         },
         {
-          id: 'window',
-          title: 'איזו מסגרת שעות הכי נוחה לך?',
+          id: 'skin_conditions',
+          title: 'האם יש מחלת עור פעילה, פצע פתוח או הרפס באזור הטיפול?',
           options: [
-            { val: 'בוקר (09:00-13:00)', label: 'שעות הבוקר (09:00 עד 13:00)', sub: 'קליניקה שקטה וזמינות גבוהה', icon: icons.clock },
-            { val: 'צהריים (13:00-17:00)', label: 'שעות הצהריים (13:00 עד 17:00)', sub: 'נוח לשלב באמצע היום', icon: icons.clock },
-            { val: 'ערב (17:00-20:30)', label: 'שעות הערב (17:00 עד 20:30)', sub: 'אחרי שעות העבודה', icon: icons.clock }
+            { val: 'אין מחלת עור פעילה', label: 'לא, העור תקין ושקט באזור הטיפול', sub: 'ללא פצע פתוח, פריחה או דלקת פעילה', icon: icons.check, flag: false },
+            { val: 'פצע פתוח, הרפס או דלקת פעילה', label: 'יש פצע פתוח, הרפס או דלקת פעילה', sub: 'נסמן לבדיקת מטפלת לפני שריון הטיפול', icon: icons.alert, flag: true },
+            { val: 'פסוריאזיס, אקזמה או נטייה לצלקת קלואידית', label: 'יש פסוריאזיס, אקזמה או נטייה לצלקת קלואידית', sub: 'דורש תכנון פרוטוקול עדין ומותאם', icon: icons.alert, flag: true }
+          ]
+        },
+        {
+          id: 'allergies',
+          title: 'האם ידועות לך אלרגיות לחומרי אלחוש, לטקס או חומרים קוסמטיים?',
+          options: [
+            { val: 'אין אלרגיות ידועות', label: 'לא, אין אלרגיות ידועות', sub: 'לא ידועה רגישות לחומרי אלחוש או קוסמטיקה', icon: icons.check, flag: false },
+            { val: 'קיימת אלרגיה (אלחוש / לטקס / חומר פעיל)', label: 'כן, יש לי אלרגיה לחומר אלחוש, לטקס או חומר פעיל', sub: 'תוכלי לפרט בשלב הבא והצוות ייערך בהתאם', icon: icons.alert, flag: true }
+          ]
+        },
+        {
+          id: 'recent_treatments',
+          title: 'האם עברת טיפול אסתטי או חשיפה חזקה לשמש בשבועיים האחרונים?',
+          options: [
+            { val: 'ללא טיפולים אחרונים וללא חשיפה חזקה לשמש', label: 'לא, ללא טיפולים וללא שיזוף חזק לאחרונה', sub: 'העור מוכן להתחלת טיפול בצורה בטוחה', icon: icons.check, flag: false },
+            { val: 'טיפול פילינג, לייזר או הזרקה בשבועיים האחרונים', label: 'כן, עברתי פילינג, לייזר או הזרקה לאחרונה', sub: 'נוודא מרווח זמן בטוח בין הטיפולים', icon: icons.alert, flag: true },
+            { val: 'חשיפה משמעותית לשמש או שיזוף לאחרונה', label: 'כן, הייתה חשיפה חזקה לשמש או שיזוף', sub: 'חשוב במיוחד לפני טיפולי לייזר וחידוש עור', icon: icons.alert, flag: true }
           ]
         }
       ];
 
+      var totalSteps = QUESTIONS.length + 1;
       var idx = 0;
       var answers = {};
+      var contactInfo = {
+        full_name: params.get('name') || '',
+        phone: params.get('phone') || '',
+        notes: ''
+      };
+
       var qContent = document.getElementById('qContent');
       var qStepLabel = document.getElementById('qStepLabel');
       var qStepPct = document.getElementById('qStepPct');
       var qProgress = document.getElementById('qProgress');
 
+      function hasContraindication() {
+        return ['pregnancy', 'medications', 'skin_conditions', 'allergies', 'recent_treatments'].some(function (k) {
+          return answers[k] && answers[k].flag === true;
+        });
+      }
+
       function renderQuestion() {
         var q = QUESTIONS[idx];
-        var pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
-        qStepLabel.textContent = 'שאלה ' + (idx + 1) + ' מתוך ' + QUESTIONS.length;
+        var pct = Math.round(((idx + 1) / totalSteps) * 100);
+        qStepLabel.textContent = 'שלב ' + (idx + 1) + ' מתוך ' + totalSteps;
         qStepPct.textContent = pct + '%';
         qProgress.style.width = pct + '%';
 
@@ -205,9 +265,9 @@
                 idx += 1;
                 renderQuestion();
               } else {
-                renderAnalyzing();
+                renderContactStep();
               }
-            }, 220);
+            }, 180);
           });
         });
 
@@ -220,45 +280,131 @@
         }
       }
 
-      function renderAnalyzing() {
-        qStepLabel.textContent = 'אבחון והתאמת פרוטוקול';
+      function renderContactStep() {
+        qStepLabel.textContent = 'שלב ' + totalSteps + ' מתוך ' + totalSteps;
         qStepPct.textContent = '100%';
         qProgress.style.width = '100%';
+
+        var html = '<div class="quiz-anim-rtl">' +
+          '<h2 class="quiz-q-title" style="margin-bottom:8px;">פרטים לשמירת השאלון בתיק שלך</h2>' +
+          '<p style="margin:0 0 18px;color:var(--ink-secondary);font-size:14.5px;">המערכת תשייך את התשובות אוטומטית לכרטיס שלך לפי מספר הטלפון.</p>' +
+          '<form id="medSubmitForm" novalidate>' +
+            '<div class="med-form-group">' +
+              '<label for="medName">שם מלא</label>' +
+              '<input id="medName" name="full_name" type="text" required placeholder="למשל: נועה לוי" value="' + (contactInfo.full_name || '').replace(/"/g, '&quot;') + '" />' +
+            '</div>' +
+            '<div class="med-form-group">' +
+              '<label for="medPhone">טלפון נייד (לשיוך לתיק בקליניקה)</label>' +
+              '<input id="medPhone" name="phone" type="tel" dir="ltr" required placeholder="054-000-0000" value="' + (contactInfo.phone || '').replace(/"/g, '&quot;') + '" />' +
+            '</div>' +
+            '<div class="med-form-group">' +
+              '<label for="medNotes">פירוט או הערה לצוות הרפואי (לא חובה)</label>' +
+              '<textarea id="medNotes" name="notes" rows="2" placeholder="שם תרופה, סוג אלרגיה או כל פרט שחשוב שנדע">' + (contactInfo.notes || '') + '</textarea>' +
+            '</div>' +
+            '<div id="medErr" class="med-err"></div>' +
+            '<button type="submit" class="btn-primary btn-sheen btn-block"><span>שליחת השאלון וקבלת תוצאת ההתאמה</span>' + arrowIcon + '</button>' +
+            '<button type="button" id="qBackFromForm" class="link-subtle-inline" style="margin-top:14px;">חזרה לשאלה הקודמת</button>' +
+          '</form>' +
+        '</div>';
+
+        qContent.innerHTML = html;
+
+        document.getElementById('qBackFromForm').addEventListener('click', function () {
+          idx = QUESTIONS.length - 1;
+          renderQuestion();
+        });
+
+        document.getElementById('medSubmitForm').addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          var nameVal = (document.getElementById('medName').value || '').trim();
+          var phoneVal = (document.getElementById('medPhone').value || '').trim();
+          var notesVal = (document.getElementById('medNotes').value || '').trim();
+          var errEl = document.getElementById('medErr');
+
+          if (nameVal.length < 2) {
+            errEl.textContent = 'נא להזין שם מלא.';
+            errEl.style.display = 'block';
+            return;
+          }
+          if (!utils.isValidIsraeliPhone(phoneVal)) {
+            errEl.textContent = 'נא להזין מספר טלפון ישראלי תקין (למשל 054-263-9367).';
+            errEl.style.display = 'block';
+            return;
+          }
+          errEl.style.display = 'none';
+          contactInfo = { full_name: nameVal, phone: utils.normalizePhone(phoneVal), notes: notesVal };
+          submitAndRender();
+        });
+      }
+
+      function submitAndRender() {
+        var goalVal = (answers.goal && answers.goal.val) || 'facial';
+        var svc = cfg.SERVICES.filter(function (s) { return s.id === goalVal; })[0] || cfg.SERVICES[0];
+        var isFlagged = hasContraindication();
+        var medStatus = isFlagged ? 'התווית נגד - לבדיקה' : 'תקין';
+
+        var payload = {
+          full_name: contactInfo.full_name,
+          phone: contactInfo.phone,
+          pregnancy: (answers.pregnancy && answers.pregnancy.val) || '',
+          medications: (answers.medications && answers.medications.val) || '',
+          skin_conditions: (answers.skin_conditions && answers.skin_conditions.val) || '',
+          allergies: (answers.allergies && answers.allergies.val) || '',
+          recent_treatments: (answers.recent_treatments && answers.recent_treatments.val) || '',
+          medical_status: medStatus,
+          medical_notes: contactInfo.notes || ('טיפול מבוקש: ' + svc.title),
+          recommended_treatment: svc.title,
+          source: 'clinics-demo-medical-questionnaire'
+        };
+
+        qStepLabel.textContent = 'שומר בתיק המטופלת...';
         qContent.innerHTML =
           '<div class="quiz-analyzing quiz-anim-rtl">' +
             '<div class="quiz-spinner" aria-hidden="true"></div>' +
-            '<h2 class="quiz-q-title" style="margin-bottom:8px;">מחשב פרוטוקול מותאם אישית...</h2>' +
-            '<p style="margin:0;color:var(--ink-secondary);font-size:15px;">מתאים משך תור, חדר טיפול וזמינות ביומן החי.</p>' +
+            '<h2 class="quiz-q-title" style="margin-bottom:8px;">שומר את השאלון הרפואי ב-CRM...</h2>' +
+            '<p style="margin:0;color:var(--ink-secondary);font-size:15px;">מעדכן את כל השדות בכרטיס ומסמן את סטטוס ההתאמה.</p>' +
           '</div>';
-        setTimeout(renderResult, 600);
+
+        var done = function () { renderResult(svc, isFlagged, medStatus, payload); };
+        utils.fireMedicalWebhook(payload).then(function () {
+          setTimeout(done, 450);
+        }).catch(function () {
+          setTimeout(done, 450);
+        });
       }
 
-      function renderResult() {
-        var goalVal = (answers.goal && answers.goal.val) || 'facial';
-        var svc = cfg.SERVICES.filter(function (s) { return s.id === goalVal; })[0] || cfg.SERVICES[0];
-        var winLabel = (answers.window && answers.window.val) || 'בוקר (09:00-13:00)';
-
-        var waMsg = 'היי ' + cfg.CLINIC_SHORT + ', מילאתי את שאלון ההתאמה. הפרוטוקול שהומלץ לי: ' +
-          svc.title + ' (' + svc.duration + '), מסגרת שעות מועדפת: ' + winLabel + '. אשמח לשריין תור.';
+      function renderResult(svc, isFlagged, medStatus, payload) {
+        var waMsg = 'היי ' + cfg.CLINIC_SHORT + ', מילאתי את השאלון הרפואי (סטטוס: ' + medStatus + ') עבור ' + svc.title + '. אשמח להמשיך לתיאום.';
         var waLink = utils.buildWaLink(waMsg);
 
         var welcomeDest = 'welcome.html?treatment=' + encodeURIComponent(svc.category + ' (' + svc.duration + ')');
         var keep = utils.keepQueryParams();
         if (keep) welcomeDest += '&' + keep;
 
-        qStepLabel.textContent = 'האבחון הושלם';
+        var badgeHtml = isFlagged
+          ? '<div class="med-status-badge med-status-flag">סטטוס: התווית נגד - לבדיקת צוות רפואי</div>'
+          : '<div class="med-status-badge med-status-ok">סטטוס: תקין - ניתן להתקדם לתיאום</div>';
+
+        var subText = isFlagged
+          ? 'התשובות נשמרו בכרטיס שלך בקליניקה ונוצרה משימה לצוות לעבור עליהן לפני תחילת הטיפול.'
+          : 'השאלון הרפואי נשמר בכרטיס שלך ב-CRM עם תגית «תקין». אפשר לשריין שעה כבר עכשיו ביומן החי.';
+
+        qStepLabel.textContent = 'השאלון הרפואי נשמר';
         qContent.innerHTML =
           '<div class="quiz-anim-rtl">' +
-            '<p class="kicker-he" style="margin-bottom:12px;">הפרוטוקול המומלץ עבורך</p>' +
-            '<h2 class="quiz-q-title" style="margin-bottom:10px;">' + svc.title + '</h2>' +
-            '<p style="margin:0;font-size:15.5px;color:var(--ink-secondary);line-height:1.68;">' + svc.note + '</p>' +
-            '<div class="quiz-result-box">' +
-              '<div><span>משך משוריין</span><strong>' + svc.duration + '</strong></div>' +
-              '<div><span>משאב קליניקה</span><strong>' + svc.room + ' · ' + svc.device + '</strong></div>' +
+            badgeHtml +
+            '<h2 class="quiz-q-title" style="margin-bottom:8px;">' + svc.title + '</h2>' +
+            '<p style="margin:0;font-size:15px;color:var(--ink-secondary);line-height:1.68;">' + subText + '</p>' +
+            '<div class="med-summary-list">' +
+              '<div><span>הריון והנקה</span><strong>' + payload.pregnancy + '</strong></div>' +
+              '<div><span>תרופות</span><strong>' + payload.medications + '</strong></div>' +
+              '<div><span>מצב העור</span><strong>' + payload.skin_conditions + '</strong></div>' +
+              '<div><span>אלרגיות</span><strong>' + payload.allergies + '</strong></div>' +
+              '<div><span>טיפולים אחרונים</span><strong>' + payload.recent_treatments + '</strong></div>' +
             '</div>' +
             '<div style="display:flex;flex-direction:column;gap:12px;">' +
               '<a href="' + welcomeDest + '" class="btn-primary btn-sheen btn-block"><span>לשריון שעה בתפריט הטיפולים החי</span>' + arrowIcon + '</a>' +
-              '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn-outline btn-block"><span>שליחת התקציר ישירות לוואטסאפ הקליניקה</span>' + arrowIcon + '</a>' +
+              '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn-outline btn-block"><span>פנייה לצוות בוואטסאפ</span>' + arrowIcon + '</a>' +
               '<button type="button" id="qRestart" class="link-subtle-inline" style="align-self:center;margin-top:4px;">למילוי השאלון מחדש</button>' +
             '</div>' +
           '</div>';

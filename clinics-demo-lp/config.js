@@ -32,6 +32,7 @@
     WHATSAPP_NUMBER: '972552507652',
     WHATSAPP_DISPLAY: '055-250-7652',
     WEBHOOK_URL: 'https://services.leadconnectorhq.com/hooks/0uyXH0Y2zl8uD8Boz1GW/webhook-trigger/a3e155cc-cdba-58d4-95e4-b2c4630fe9c8',
+    MEDICAL_WEBHOOK_URL: 'https://services.leadconnectorhq.com/hooks/0uyXH0Y2zl8uD8Boz1GW/webhook-trigger/ae91cecc-6583-4517-ad0d-d604fc4020e8',
     SERVICE_MENU_URL: 'https://link.morethan.co.il/widget/group/W3AlGz7Ha4ATFzGswNOV',
     DEMO_SOURCE: 'clinics-demo-lp',
     SERVICES: [
@@ -81,6 +82,7 @@
     WHATSAPP_NUMBER: waOverride || DEFAULTS.WHATSAPP_NUMBER,
     WHATSAPP_DISPLAY: waOverride ? formatPhoneDisplay(waOverride) : DEFAULTS.WHATSAPP_DISPLAY,
     WEBHOOK_URL: httpsUrl(q.get('webhook')) || DEFAULTS.WEBHOOK_URL,
+    MEDICAL_WEBHOOK_URL: httpsUrl(q.get('med_webhook')) || DEFAULTS.MEDICAL_WEBHOOK_URL,
     SERVICE_MENU_URL: httpsUrl(q.get('menu')) || DEFAULTS.SERVICE_MENU_URL,
     DEMO_SOURCE: DEFAULTS.DEMO_SOURCE,
     SERVICES: DEFAULTS.SERVICES
@@ -106,8 +108,8 @@
     return 'https://wa.me/' + CONFIG.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text || '');
   }
 
-  function fireWebhook(payload) {
-    var url = CONFIG.WEBHOOK_URL;
+  function fireWebhook(payload, urlOverride) {
+    var url = urlOverride || CONFIG.WEBHOOK_URL;
     if (!url || !/^https:\/\//.test(url)) {
       return Promise.resolve({ ok: true, mode: 'demo' });
     }
@@ -164,6 +166,7 @@
     formatPhoneDisplay: formatPhoneDisplay,
     buildWaLink: buildWaLink,
     fireWebhook: fireWebhook,
+    fireMedicalWebhook: function (payload) { return fireWebhook(payload, CONFIG.MEDICAL_WEBHOOK_URL); },
     keepQueryParams: keepQueryParams
   };
 
