@@ -1926,3 +1926,14 @@ h3 {
 .lead + .lead { margin-top: 10px; }
 .hero h1 { text-wrap: balance; }
 .hero h1 em { font-size: 0.6em; line-height: 1.15; margin-top: 10px; }
+
+/* ---------- v3.2: Digital Breakpoint logo ---------- */
+.hdr .logo { flex: none; }
+.hdr .logo .logo-img {
+  display: block;
+  width: auto;
+  height: 52px;
+  aspect-ratio: 259 / 252;
+  object-fit: contain;
+  flex: none;
+}
