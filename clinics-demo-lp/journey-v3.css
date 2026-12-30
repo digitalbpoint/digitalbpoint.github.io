@@ -1887,3 +1887,42 @@ h3 {
   .hdr .btn--sm { white-space: nowrap; padding: 0 13px; font-size: 13px; min-height: 36px; }
   .logo-txt small { display: none; }
 }
+
+/* ---------- v3.1: intro + station explainers ---------- */
+.intro {
+  display: grid;
+  gap: 10px;
+  max-width: 560px;
+  margin-bottom: 30px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(230, 192, 123, 0.22);
+}
+.intro p {
+  font-size: clamp(15.5px, 1.7vw, 17.5px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.84);
+  text-wrap: pretty;
+}
+.intro b { color: var(--gold-2); font-weight: 800; }
+
+.st-why {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(124, 35, 66, 0.055);
+  border-inline-start: 3px solid var(--wine);
+}
+.st-why p {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.st-why b { color: var(--wine); font-weight: 800; }
+.lead + .lead { margin-top: 10px; }
+.hero h1 { text-wrap: balance; }
+.hero h1 em { font-size: 0.6em; line-height: 1.15; margin-top: 10px; }
