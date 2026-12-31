@@ -1,9 +1,12 @@
 (function () {
   "use strict";
 
-  const cfg = window.DBI_CHAT_CONFIG;
+  // Single switch for all three pages. Change to "live" only after Omer approves launch.
+  const mode = "test";
+
+  const cfg = window.DB_CHAT_CONFIG;
   if (!cfg) {
-    console.error("DBI_CHAT_CONFIG is missing");
+    console.error("DB_CHAT_CONFIG is missing");
     return;
   }
 
@@ -36,14 +39,14 @@
 
   function generateEventId() {
     const rand = Math.random().toString(36).slice(2, 10);
-    return "dbi_" + cfg.id + "_" + Date.now() + "_" + rand;
+    return "db_" + cfg.id + "_" + Date.now() + "_" + rand;
   }
 
-  // Optional Meta Pixel loader: STRICTLY INACTIVE when pixelId is empty
+  // Meta Pixel loader: inactive unless mode is "live" and pixelId is set
   let pixelLoaded = false;
   function initPixelIfConfigured() {
     const pid = (cfg.pixelId || "").trim();
-    if (!pid || pixelLoaded) return;
+    if (mode !== "live" || !pid || pixelLoaded) return;
     pixelLoaded = true;
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
@@ -67,7 +70,7 @@
 
   function firePixelEvent(eventName, extraData, eventId) {
     const pid = (cfg.pixelId || "").trim();
-    if (!pid || typeof window.fbq !== "function") return;
+    if (mode !== "live" || !pid || !pixelLoaded || typeof window.fbq !== "function") return;
     window.fbq(
       "trackCustom",
       eventName,
@@ -232,6 +235,19 @@
     return false;
   }
 
+  // Normalization for Meta Conversions API. Make hashes these values with SHA-256.
+  function normalizeNamePart(value) {
+    return String(value || "").trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, "");
+  }
+  function normalizedIdentity() {
+    const parts = state.fullName.trim().split(/\s+/).filter(Boolean);
+    return {
+      phone: String(state.phoneE164 || "").replace(/\D/g, "").replace(/^0+/, ""),
+      fn: normalizeNamePart(parts[0] || ""),
+      ln: parts.length > 1 ? normalizeNamePart(parts[parts.length - 1]) : ""
+    };
+  }
+
   function getActiveQuestions() {
     if (typeof cfg.getQuestions === "function") {
       return cfg.getQuestions(state.answers, attribution);
@@ -249,6 +265,7 @@
 
   function buildPayload(statusOverride) {
     const st = statusOverride || state.status;
+    const identity = normalizedIdentity();
     const summary = state.answersOrdered
       .map((item) => item.label + ": " + item.value)
       .join(" | ");
@@ -259,6 +276,9 @@
       full_name: state.fullName,
       phone: state.phone,
       phone_e164: state.phoneE164,
+      capi_phone: identity.phone,
+      capi_fn: identity.fn,
+      capi_ln: identity.ln,
       status: st,
       status_he: statusToHebrew(st),
       disqualify_reason: state.reason || "",
@@ -273,7 +293,9 @@
       utm_summary: buildUtmSummary(),
       page_url: window.location.href,
       submitted_at: new Date().toISOString(),
-      capi_enabled: "false",
+      mode: mode,
+      pixel_id: cfg.pixelId || "",
+      capi_enabled: mode === "live" ? "live" : "false",
     };
   }
 
@@ -430,7 +452,7 @@
     }
   });
 
-  window.__dbiChat = {
+  window.__dbChat = {
     getState: () => Object.assign({}, state),
     triggerDropoff: () => sendDropoffIfNeeded(),
   };

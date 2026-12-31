@@ -1,11 +1,11 @@
-window.DBI_CHAT_CONFIG = {
+window.DB_CHAT_CONFIG = {
   id: "shay_hadad",
   displayName: "חשיבה נכונה",
   headerSubtitle: "מוזילים את הוצאות הביטוח",
   avatarText: "חנ",
   repLabel: "סוכן ביטוח מחשיבה נכונה",
   webhookUrl: "https://hook.eu1.make.com/ieke93v3lan5f4ucsybwep0xwlqfl6at",
-  pixelId: "",
+  pixelId: "1902532517425791",
   theme: {
     brand: "#0F4C3A",
     brandSoft: "#E8F5F0",

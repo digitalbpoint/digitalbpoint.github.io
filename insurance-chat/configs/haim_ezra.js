@@ -1,11 +1,11 @@
-window.DBI_CHAT_CONFIG = {
+window.DB_CHAT_CONFIG = {
   id: "haim_ezra",
   displayName: "חיים עזרא סוכנות לביטוח ופיננסים",
   headerSubtitle: "בדיקת ביטוחים קצרה",
   avatarText: "חע",
   repLabel: "נציג חיים עזרא סוכנות לביטוח ופיננסים",
   webhookUrl: "https://hook.eu1.make.com/ieke93v3lan5f4ucsybwep0xwlqfl6at",
-  pixelId: "",
+  pixelId: "1902532517425791",
   theme: {
     brand: "#0F2B46",
     brandSoft: "#EBF2F8",

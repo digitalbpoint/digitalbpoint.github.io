@@ -1,11 +1,11 @@
-window.DBI_CHAT_CONFIG = {
+window.DB_CHAT_CONFIG = {
   id: "oshri_solidari",
   displayName: "קבוצת סולידר סוכנות לביטוח",
   headerSubtitle: "בדיקת תיק וכיסויים",
   avatarText: "קס",
   repLabel: "נציג קבוצת סולידר",
   webhookUrl: "https://hook.eu1.make.com/ieke93v3lan5f4ucsybwep0xwlqfl6at",
-  pixelId: "",
+  pixelId: "1902532517425791",
   theme: {
     brand: "#1E293B",
     brandSoft: "#EDF2FC",
