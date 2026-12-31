@@ -281,11 +281,7 @@
     const url = cfg.webhookUrl;
     if (!url) return Promise.resolve();
     const body = JSON.stringify(payload);
-    if (useBeacon && navigator.sendBeacon) {
-      const blob = new Blob([body], { type: "application/json" });
-      navigator.sendBeacon(url, blob);
-      return Promise.resolve();
-    }
+    // Use fetch with keepalive: true (works reliably across CORS & pagehide without sendBeacon Blob CORS preflight block)
     return fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
