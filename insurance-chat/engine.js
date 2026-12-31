@@ -7,7 +7,6 @@
     return;
   }
 
-  // Apply client theme tokens
   const root = document.documentElement;
   if (cfg.theme) {
     if (cfg.theme.brand) root.style.setProperty("--brand", cfg.theme.brand);
@@ -15,7 +14,6 @@
     if (cfg.theme.accent) root.style.setProperty("--brand-accent", cfg.theme.accent);
   }
 
-  // Parse URL attribution params
   const params = new URLSearchParams(window.location.search);
   const attribution = {
     utm_source: params.get("utm_source") || "",
@@ -80,7 +78,6 @@
 
   initPixelIfConfigured();
 
-  // State
   const state = {
     eventId: generateEventId(),
     step: "intro",
@@ -96,7 +93,6 @@
     dropoffSent: false,
   };
 
-  // DOM refs
   const messagesEl = document.getElementById("chat-messages");
   const composerEl = document.getElementById("chat-composer");
   const formEl = document.getElementById("composer-form");
@@ -144,7 +140,7 @@
 
   function botSay(text, delayMs) {
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const wait = reduced ? 40 : (typeof delayMs === "number" ? delayMs : 380);
+    const wait = reduced ? 40 : (typeof delayMs === "number" ? delayMs : 360);
     return new Promise((resolve) => {
       const row = document.createElement("div");
       row.className = "msg-row bot";
@@ -212,14 +208,14 @@
   }
 
   function normalizePhone(raw) {
-    const cleaned = raw.replace(/[s-().]/g, "");
+    const cleaned = raw.replace(/[\s\-().]/g, "");
     let digits = cleaned;
     if (digits.startsWith("+972")) {
       digits = "0" + digits.slice(4);
     } else if (digits.startsWith("972") && digits.length === 12) {
       digits = "0" + digits.slice(3);
     }
-    if (!/^05d{8}$/.test(digits)) return null;
+    if (!/^05\d{8}$/.test(digits)) return null;
     return {
       local: digits,
       e164: "972" + digits.slice(1),
@@ -229,9 +225,9 @@
   function isSuspiciousSpamName(name) {
     const trimmed = name.trim();
     if (trimmed.length > 42) return true;
-    if (/https?://|www.|.com|.co.il|@/i.test(trimmed)) return true;
+    if (/https?:\/\/|www\.|\.com|\.co\.il|@/i.test(trimmed)) return true;
     if (/(מבצע|הלוואה|קזינו|לחץ כאן|רווח מהיר|השקעה מובטחת|וואטסאפ|טלגרם|לפרטים נוספים)/i.test(trimmed)) return true;
-    const words = trimmed.split(/s+/).filter(Boolean);
+    const words = trimmed.split(/\s+/).filter(Boolean);
     if (words.length > 5) return true;
     return false;
   }
@@ -329,7 +325,6 @@
     }
 
     const q = questions[state.qIndex];
-    // Skip topic question if pre-supplied via URL
     if (q.autoFromAttribution && attribution.topic && q.topicMap && q.topicMap[attribution.topic]) {
       const mappedVal = q.topicMap[attribution.topic];
       state.answers[q.key] = mappedVal;
@@ -384,8 +379,8 @@
 
     if (finalStatus === "qualified") {
       const msg = cfg.qualifiedMessage
-        .replace(/{name}/g, state.fullName)
-        .replace(/{rep}/g, cfg.repLabel);
+        .replace(/\{name\}/g, state.fullName)
+        .replace(/\{rep\}/g, cfg.repLabel);
       await botSay(msg);
       firePixelEvent("QualifiedLead", {}, state.eventId);
       const card = document.createElement("div");
@@ -395,7 +390,7 @@
     } else if (finalStatus === "review") {
       await botSay("תודה, הפרטים התקבלו. נבדוק אותם ונחזור אליך במידת הצורך.");
     } else {
-      const msg = cfg.disqualifiedMessage.replace(/{name}/g, state.fullName);
+      const msg = cfg.disqualifiedMessage.replace(/\{name\}/g, state.fullName);
       await botSay(msg);
       firePixelEvent("DisqualifiedLead", { disqualify_reason: finalReason }, state.eventId);
     }
@@ -439,13 +434,11 @@
     }
   });
 
-  // Expose read-only inspection + dropoff test hook
   window.__dbiChat = {
     getState: () => Object.assign({}, state),
     triggerDropoff: () => sendDropoffIfNeeded(),
   };
 
-  // Start chat
   async function start() {
     setProgress(10);
     await botSay(cfg.greeting, 240);
