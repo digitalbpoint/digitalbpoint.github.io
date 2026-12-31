@@ -2,7 +2,7 @@
   "use strict";
 
   // Single switch for all three pages. Change to "live" only after Omer approves launch.
-  const mode = "test";
+  const mode = "live";
 
   const cfg = window.DB_CHAT_CONFIG;
   if (!cfg) {
@@ -42,11 +42,18 @@
     return "db_" + cfg.id + "_" + Date.now() + "_" + rand;
   }
 
-  // Meta Pixel loader: inactive unless mode is "live" and pixelId is set
+  // Test phone must never load or fire the pixel.
+  const TEST_PHONE = "0542639367";
+  function isTestPhone() {
+    return state.phone === TEST_PHONE;
+  }
+
+  // Meta Pixel loader: inactive unless mode is "live", pixelId is set, and the phone is known and is not the test phone.
   let pixelLoaded = false;
   function initPixelIfConfigured() {
     const pid = (cfg.pixelId || "").trim();
     if (mode !== "live" || !pid || pixelLoaded) return;
+    if (!state.phone || isTestPhone()) return;
     pixelLoaded = true;
     !(function (f, b, e, v, n, t, s) {
       if (f.fbq) return;
@@ -70,7 +77,7 @@
 
   function firePixelEvent(eventName, extraData, eventId) {
     const pid = (cfg.pixelId || "").trim();
-    if (mode !== "live" || !pid || !pixelLoaded || typeof window.fbq !== "function") return;
+    if (mode !== "live" || !pid || !pixelLoaded || isTestPhone() || typeof window.fbq !== "function") return;
     window.fbq(
       "trackCustom",
       eventName,
@@ -79,7 +86,7 @@
     );
   }
 
-  initPixelIfConfigured();
+  // Pixel starts only after a real phone is entered, so the test phone never sends PageView.
 
   const state = {
     eventId: generateEventId(),
@@ -295,7 +302,8 @@
       submitted_at: new Date().toISOString(),
       mode: mode,
       pixel_id: cfg.pixelId || "",
-      capi_enabled: mode === "live" ? "live" : "false",
+      is_test: isTestPhone() ? "true" : "false",
+      capi_enabled: (mode === "live" && !isTestPhone()) ? "live" : "false",
     };
   }
 
@@ -445,6 +453,7 @@
       appendMessage(parsed.local, "user");
       state.phone = parsed.local;
       state.phoneE164 = parsed.e164;
+      initPixelIfConfigured();
       state.step = "questions";
       hideComposer();
       setProgress(48);
