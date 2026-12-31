@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>חיים עזרא סוכנות לביטוח ופיננסים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./chat.css">
+</head>
+<body>
+  <main class="chat-shell" aria-label="צ'אט בדיקת התאמה">
+    <header class="chat-header">
+      <div class="chat-avatar" id="header-avatar" aria-hidden="true">DB</div>
+      <div class="chat-header-info">
+        <h1 class="chat-header-title" id="header-title">חיים עזרא סוכנות לביטוח ופיננסים</h1>
+        <p class="chat-header-sub" id="header-sub">זמין כעת</p>
+      </div>
+    </header>
+    <div class="chat-progress-track" aria-hidden="true">
+      <div class="chat-progress-bar" id="chat-progress-bar"></div>
+    </div>
+    <section class="chat-messages" id="chat-messages" role="log" aria-live="polite"></section>
+    <div class="chat-composer hidden" id="chat-composer">
+      <form class="composer-form" id="composer-form" novalidate>
+        <input class="composer-input" id="composer-input" type="text" autocomplete="off" required aria-label="הקלד תשובה">
+        <button class="composer-submit" type="submit" aria-label="שליחה">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+      <div class="composer-error" id="composer-error" role="alert"></div>
+    </div>
+    <footer class="chat-footer">הפרטים משמשים לבדיקת ההתאמה בלבד</footer>
+  </main>
+  <script src="./configs/haim_ezra.js"></script>
+  <script src="./engine.js"></script>
+</body>
+</html>
